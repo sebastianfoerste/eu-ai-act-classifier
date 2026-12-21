@@ -5,7 +5,14 @@ pull requests.
 
 ## Unreleased
 
-Nothing yet.
+### A failed playground deploy can be re-run
+
+#### Fixed
+
+- The `deploy` job in `.github/workflows/ci.yml` names its Pages artifact
+  after the run attempt. Before, a re-run uploaded a second artifact called
+  `github-pages` next to the one of the first attempt, and `deploy-pages`
+  stopped because it found two.
 
 ## 0.4.0 (2026-11-24)
 
