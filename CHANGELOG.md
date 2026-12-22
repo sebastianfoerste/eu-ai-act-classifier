@@ -21,7 +21,16 @@ pull requests.
   `requires_review` result never agrees with an expected `determined`. The
   existing `guidance_results` and `compliance_checker_comparison` are
   unchanged.
-- The engine agrees with all 20 entries on every field.
+- The engine agrees with all 20 entries on every field. This is weak
+  evidence: each profile names its point, and the engine reads only that
+  field, so the agreement checks the point-to-citation mapping and not the
+  exceptions or prohibition boundaries the notes discuss. The report's
+  `annex_iii_benchmark` section states this under `limits`, and its notice
+  now covers the benchmark and its review status.
+- Regulation (EU) 2026/1744 does not amend the wording of Annex III, but it
+  redefines "safety component" (Art. 3(14)) and adds Art. 6(1a) and (1b). The
+  benchmark's amendment check records this, and the point 2 entry applies the
+  amended wording.
 - `docs/coverage.md` lists the benchmark as an example for the 20 points.
 
 ### A failed playground deploy can be re-run

@@ -4,7 +4,9 @@ The corpus is nonbinding evidence. It checks whether Commission-derived examples
 still line up with the deterministic classifier and highlights manual-review
 differences. The synthetic Annex III benchmark adds one profile per Annex III
 point that has no bundled example; its expectations come from the Official
-Journal text, not from the classifier, and await review by counsel.
+Journal text, not from the classifier, and await review by counsel. Each profile
+names its point and the engine reads only that field from it, so agreement checks
+the point-to-citation mapping, not the exceptions or boundaries the notes discuss.
 """
 
 from __future__ import annotations
@@ -52,9 +54,16 @@ def _annex_iii_citation(citations: list[str]) -> str | None:
     return "; ".join(annex) if annex else None
 
 
-def evaluate_annex_iii_benchmark() -> list[dict[str, Any]]:
+def evaluate_annex_iii_benchmark(
+    entries: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Score each benchmark entry, by default the bundled ones. An entry agrees only
+    when every field it scores agrees."""
+
+    if entries is None:
+        entries = load_annex_iii_benchmark()["entries"]
     rows: list[dict[str, Any]] = []
-    for entry in load_annex_iii_benchmark()["entries"]:
+    for entry in entries:
         report = classify(SystemProfile.model_validate(entry["profile"]))
         actual = {
             "risk_tier": report.risk_tier.value,
@@ -148,19 +157,23 @@ def evaluate_guidance_examples() -> list[dict[str, Any]]:
 def build_comparison_report() -> dict[str, Any]:
     guidance_results = evaluate_guidance_examples()
     benchmark = load_annex_iii_benchmark()
-    benchmark_rows = evaluate_annex_iii_benchmark()
+    benchmark_rows = evaluate_annex_iii_benchmark(benchmark["entries"])
     return {
         "guidance_results": guidance_results,
         "compliance_checker_comparison": load_checker_comparison(),
         "annex_iii_benchmark": {
             "expected_basis": benchmark["expected_basis"],
             "review_status": benchmark["review_status"],
+            "limits": benchmark["limits"],
             "results": benchmark_rows,
         },
         "agreement": summarize_agreement(_guidance_rows(guidance_results) + benchmark_rows),
         "notice": (
-            "Commission-derived examples and beta checker comparisons are nonbinding "
-            "evidence for review. They do not override Regulation (EU) 2024/1689."
+            "Commission-derived examples, beta checker comparisons and the synthetic "
+            "Annex III benchmark are nonbinding evidence for review. The benchmark's "
+            "expectations have review status "
+            f"'{benchmark['review_status']}', and its agreement counts check only the "
+            "point-to-citation mapping. None of them override Regulation (EU) 2024/1689."
         ),
     }
 

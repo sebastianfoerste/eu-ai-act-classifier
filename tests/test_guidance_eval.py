@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 from eu_ai_act_classifier import AnnexIII, SystemProfile, classify
-from eu_ai_act_classifier.catalog import ANNEX_III
 from eu_ai_act_classifier.guidance_eval import (
+    _guidance_rows,
     build_comparison_report,
     evaluate_annex_iii_benchmark,
     evaluate_guidance_examples,
@@ -28,6 +29,18 @@ def _load(name: str, path: Path):
 
 compare_sources = _load("compare_sources", ROOT / "scripts" / "compare_sources.py")
 
+PINPOINT = re.compile(r"Annex III, point (\d+)(?:\(([a-z])\))?")
+# The value of an Annex III point, as opposed to the unsettled-point sentinel.
+POINT_VALUE = re.compile(r"III\.\d+(?:\.[a-z])?")
+
+
+def _pinpoint(pinpoint: str) -> tuple[int, str | None]:
+    """The area number and point letter (None for point 2) of an entry's pinpoint."""
+
+    match = PINPOINT.fullmatch(pinpoint)
+    assert match, pinpoint
+    return int(match[1]), match[2]
+
 
 def test_guidance_examples_match_expected_results() -> None:
     results = evaluate_guidance_examples()
@@ -41,6 +54,9 @@ def test_compliance_checker_comparison_is_nonbinding_review_evidence() -> None:
 
     assert report["compliance_checker_comparison"]
     assert "nonbinding" in report["notice"]
+    # The notice covers the synthetic benchmark and says it awaits counsel.
+    assert "synthetic Annex III benchmark" in report["notice"]
+    assert "'PENDING counsel'" in report["notice"]
     assert all(
         item["checker_status"] == "nonbinding_beta" and item["manual_review_note"]
         for item in report["compliance_checker_comparison"]
@@ -78,24 +94,63 @@ def test_annex_iii_benchmark_loads_with_basis_and_review_status() -> None:
         SystemProfile.model_validate(entry["profile"])
 
 
-def test_each_annex_iii_benchmark_quote_occurs_verbatim_in_its_snapshot() -> None:
+def test_each_annex_iii_benchmark_quote_is_a_whole_point_of_its_snapshot() -> None:
+    # Each quote between its own marker and the next one, inside its own area, so a
+    # quote cut short at either end fails: one that drops the exception of point
+    # 1(a), 7(d) or 8(b), say.
     texts: dict[str, str] = {}
     for entry in load_annex_iii_benchmark()["entries"]:
-        if entry["source"] not in texts:
-            texts[entry["source"]] = compare_sources.body_text(
-                (ROOT / entry["source"]).read_bytes()
-            )
-        assert entry["legal_text"] in texts[entry["source"]], entry["id"]
-        assert entry["area_text"] in texts[entry["source"]], entry["id"]
+        source = entry["source"]
+        if source not in texts:
+            texts[source] = compare_sources.body_text((ROOT / source).read_bytes())
+        area, letter = _pinpoint(entry["pinpoint"])
+        next_area = f"{area + 1}. " if area < 8 else "ANNEX IV "
+        start = texts[source].index(f" {area}. {entry['area_text']} ")
+        stop = texts[source].index(f" {next_area}", start)
+        block = texts[source][start : stop + 1 + len(next_area)]
+        if letter is None:
+            assert entry["legal_text"] == entry["area_text"], entry["id"]
+            assert block == f" {area}. {entry['area_text']} {next_area}", entry["id"]
+        else:
+            assert block.startswith(f" {area}. {entry['area_text']} (a) "), entry["id"]
+            ends = (f"({chr(ord(letter) + 1)}) ", next_area)
+            assert any(f" ({letter}) {entry['legal_text']} {end}" in block for end in ends), entry[
+                "id"
+            ]
 
 
 def test_each_benchmark_expectation_cites_its_annex_iii_point() -> None:
+    # The expected citation follows from the entry's own pinpoint, not from the
+    # engine's citation catalog (rule 8): a wrong catalog citation shows up as
+    # disagreement in the benchmark run, not as a wrong expectation here.
     for entry in load_annex_iii_benchmark()["entries"]:
-        area = AnnexIII(entry["annex_iii_point"])
-        cited, _label = ANNEX_III[area]
+        area, letter = _pinpoint(entry["pinpoint"])
+        point = f"III.{area}" + (f".{letter}" if letter else "")
+        citation = f"Annex III({area})" + (f"({letter})" if letter else "") + " AIA"
 
-        assert entry["profile"]["annex_iii_area"] == area.value
-        assert entry["expected"]["finding_citation"] == cited.render()
+        assert entry["annex_iii_point"] == point
+        assert entry["profile"]["annex_iii_area"] == point
+        assert entry["expected"]["finding_citation"] == citation
+
+
+def test_the_point_2_entry_applies_the_safety_component_definition_as_amended() -> None:
+    # Regulation (EU) 2026/1744 leaves the wording of Annex III alone but redefines
+    # "safety component" (Art. 3(14)) and adds Art. 6(1a) and (1b).
+    benchmark = load_annex_iii_benchmark()
+    amending = compare_sources.body_text(
+        (ROOT / "sources" / "oj" / "32026R1744.en.xhtml").read_bytes()
+    )
+    for article in ("Art. 3(14)", "Art. 6(1a)", "Art. 6(1b)"):
+        assert article in benchmark["amendment_check"]
+    (entry,) = [entry for entry in benchmark["entries"] if entry["id"] == "annex-iii-2"]
+    for words in (
+        "its intended purpose is to prevent or mitigate risks to health and safety of "
+        "persons or property",
+        "AI systems the failure or malfunctioning of which would endanger health and "
+        "safety shall qualify as safety components",
+    ):
+        assert f"'{words}'" in entry["note"]
+        assert words in amending
 
 
 def test_benchmark_covers_exactly_the_annex_iii_points_without_a_bundled_example() -> None:
@@ -104,7 +159,7 @@ def test_benchmark_covers_exactly_the_annex_iii_points_without_a_bundled_example
         data = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(data, dict) and data.get("annex_iii_area"):
             used.add(data["annex_iii_area"])
-    uncovered = {area.value for area in AnnexIII if area is not AnnexIII.UNSURE} - used
+    uncovered = {area.value for area in AnnexIII if POINT_VALUE.fullmatch(area.value)} - used
     points = [entry["annex_iii_point"] for entry in load_annex_iii_benchmark()["entries"]]
 
     assert len(points) == len(set(points))
@@ -148,6 +203,94 @@ def test_requires_review_never_counts_as_agreement_with_determined() -> None:
     assert summary["synthetic"]["fields"]["disposition"] == {"scored": 1, "agree": 0}
 
 
+def _fixture_entry(roles: list[str], disposition: str) -> dict:
+    return {
+        "id": roles[0],
+        "annex_iii_point": "III.8.a",
+        "source_status": "fixture",
+        "expected": {
+            "risk_tier": "high_risk",
+            "disposition": disposition,
+            "finding_citation": "Annex III(8)(a) AIA",
+        },
+        "profile": {"name": "x", "roles": roles, "annex_iii_area": "III.8.a"},
+    }
+
+
+def test_a_benchmark_entry_agrees_only_when_every_field_agrees() -> None:
+    # A deployer that does not state deployer_public_authority gets an open question;
+    # a provider does not. Each is scored against the other's disposition.
+    rows = evaluate_annex_iii_benchmark(
+        [
+            _fixture_entry(["deployer"], "determined"),
+            _fixture_entry(["provider"], "requires_review"),
+        ]
+    )
+
+    assert [row["actual"]["disposition"] for row in rows] == ["requires_review", "determined"]
+    assert [row["fields"] for row in rows] == [
+        {"risk_tier": True, "disposition": False, "finding_citation": True}
+    ] * 2
+    assert [row["matches"] for row in rows] == [False, False]
+    summary = summarize_agreement(rows)["fixture"]
+    assert (summary["agree"], summary["disagree"]) == (0, ["deployer", "provider"])
+    assert summary["fields"]["disposition"] == {"scored": 2, "agree": 0}
+
+
+def test_a_guidance_example_agrees_only_when_tier_and_disposition_agree() -> None:
+    result = {
+        "id": "review",
+        "source_status": "nonbinding_guidance",
+        "authority_status": "nonbinding",
+        "expected_risk_tier": "high_risk",
+        "actual_risk_tier": "high_risk",
+        "expected_disposition": "determined",
+        "actual_disposition": "requires_review",
+        "matches": False,
+    }
+    agreeing = {**result, "id": "agree", "actual_disposition": "determined", "matches": True}
+
+    assert _guidance_rows([result, agreeing]) == [
+        {
+            "id": "review",
+            "source_status": "nonbinding_guidance",
+            "fields": {"risk_tier": True, "disposition": False},
+            "matches": False,
+        },
+        {
+            "id": "agree",
+            "source_status": "nonbinding_guidance",
+            "fields": {"risk_tier": True, "disposition": True},
+            "matches": True,
+        },
+    ]
+
+
+def test_the_benchmark_limits_are_reported_and_hold() -> None:
+    benchmark = load_annex_iii_benchmark()
+    report = build_comparison_report()
+
+    assert report["annex_iii_benchmark"]["limits"] == benchmark["limits"]
+    assert "point-to-citation mapping" in benchmark["limits"]
+    # What the limits say: a bare profile with the point alone gives every entry's
+    # result. Once the engine reads more of these profiles this fails, and the
+    # limits (and the CHANGELOG's caveat) need revising.
+    bare = [
+        {
+            **entry,
+            "profile": {
+                "name": "x",
+                "roles": entry["profile"]["roles"],
+                "annex_iii_area": entry["annex_iii_point"],
+            },
+        }
+        for entry in benchmark["entries"]
+    ]
+    assert [row["actual"] for row in evaluate_annex_iii_benchmark(bare)] == [
+        row["actual"] for row in report["annex_iii_benchmark"]["results"]
+    ]
+
+
 def test_annex_iii_benchmark_agreement_is_reported_per_source_and_field() -> None:
     # The compare step found no disagreement: every entry is high_risk, determined,
     # with its Annex III citation. No engine defect is recorded.
@@ -177,5 +320,29 @@ def test_annex_iii_benchmark_agreement_is_reported_per_source_and_field() -> Non
             "disposition": {"scored": 3, "agree": 3},
         },
     }
-    # The existing results keep their shape.
-    assert report["guidance_results"] == evaluate_guidance_examples()
+    # The report's sections, and the existing results keep their shape.
+    assert list(report) == [
+        "guidance_results",
+        "compliance_checker_comparison",
+        "annex_iii_benchmark",
+        "agreement",
+        "notice",
+    ]
+    assert list(report["annex_iii_benchmark"]) == [
+        "expected_basis",
+        "review_status",
+        "limits",
+        "results",
+    ]
+    assert report["guidance_results"]
+    for row in report["guidance_results"]:
+        assert list(row) == [
+            "id",
+            "source_status",
+            "authority_status",
+            "expected_risk_tier",
+            "actual_risk_tier",
+            "expected_disposition",
+            "actual_disposition",
+            "matches",
+        ]
