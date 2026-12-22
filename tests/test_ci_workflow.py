@@ -115,7 +115,19 @@ def test_deploy_job_publishes_docs_to_the_github_pages_environment() -> None:
     actions = [str(step["uses"]).split("@")[0] for step in steps if "uses" in step]
     assert actions == ["actions/checkout", "actions/upload-pages-artifact", "actions/deploy-pages"]
     upload = next(step for step in steps if "upload-pages-artifact" in str(step.get("uses")))
-    assert upload["with"] == {"path": "docs"}
+    assert upload["with"]["path"] == "docs"
+
+
+def test_a_re_run_of_the_deploy_job_does_not_meet_its_earlier_artifact() -> None:
+    # A re-run keeps the artifacts of the earlier attempt, and deploy-pages fails when two
+    # share the name it looks for (run 47836083125, attempt 2). Both steps must name the
+    # artifact of the attempt that is running.
+    steps = _steps(_jobs()["deploy"])
+    upload = next(step for step in steps if "upload-pages-artifact" in str(step.get("uses")))
+    publish = next(step for step in steps if "deploy-pages" in str(step.get("uses")))
+    name = upload["with"].get("name", "github-pages")
+    assert "${{ github.run_attempt }}" in name
+    assert publish["with"].get("artifact_name", "github-pages") == name
 
 
 def test_every_action_is_pinned_to_a_commit_sha() -> None:
