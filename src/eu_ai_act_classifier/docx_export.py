@@ -2,9 +2,13 @@
 
 The writer covers the Markdown that ``artifacts.render_artifact`` and
 ``dossier.render_review_dossier_markdown`` emit: ``#`` and ``##`` headings, plain
-paragraphs (one line each), ``- `` bullets and ``  - `` nested bullets. The draft notice
-is the first paragraph of every document and the core properties comment, and the core
-properties title starts with "DRAFT: ".
+lines (one paragraph per block, a line break per line), ``- `` bullets and ``  - ``
+nested bullets. Lines are split on ``\\n`` only, as the renderers join them. The draft
+notice is the first paragraph of every document and the core properties comment, and the
+core properties title starts with "DRAFT: ", cut to the 255 characters a core property
+holds. Characters XML cannot hold (control characters other than tab and newline, which
+free text in a profile may carry) become U+FFFD, so such a profile renders instead of
+failing.
 
 python-docx comes from the optional ``[docx]`` extra and is imported only when a
 document is written, so the core package never imports ``docx``.
@@ -13,6 +17,7 @@ document is written, so the core package never imports ``docx``.
 from __future__ import annotations
 
 import io
+import re
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +26,12 @@ from .dossier import _write_dossier_data, build_review_dossier, render_review_do
 from .models import ClassificationReport
 
 DOCX_INSTALL_HINT = "pip install 'eu-ai-act-classifier[docx]'"
+
+# python-docx rejects a core property longer than this.
+CORE_PROPERTY_LIMIT = 255
+# Everything outside the XML 1.0 character range, and carriage return, which python-docx
+# would turn into a line break the Markdown does not have.
+_NOT_XML = re.compile("[^\t\n\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
 
 
 class MissingDocxExtraError(ImportError):
@@ -48,9 +59,17 @@ def require_docx() -> Any:
     return Document
 
 
+def _xml_safe(text: str) -> str:
+    return _NOT_XML.sub("\ufffd", text)
+
+
 def render_docx(markdown: str, title: str) -> bytes:
     document = require_docx()()
-    document.core_properties.title = f"DRAFT: {title}"
+    markdown = _xml_safe(markdown)
+    core_title = _xml_safe(f"DRAFT: {title}")
+    if len(core_title) > CORE_PROPERTY_LIMIT:
+        core_title = core_title[: CORE_PROPERTY_LIMIT - 1] + "\u2026"
+    document.core_properties.title = core_title
     document.core_properties.comments = DRAFT_NOTICE
     # Rule 7: the notice opens the document, ahead of the heading.
     document.add_paragraph().add_run(DRAFT_NOTICE).bold = True
@@ -66,7 +85,7 @@ def render_docx(markdown: str, title: str) -> bytes:
                     run.add_break()
             lines.clear()
 
-    for line in markdown.splitlines():
+    for line in markdown.split("\n"):
         if line.startswith(("# ", "## ", "- ", "  - ")) or not line.strip():
             flush()
         if line.startswith("# "):
@@ -92,13 +111,14 @@ def write_artifacts_docx(
     """The DOCX counterpart of ``artifacts.write_artifacts``."""
     require_docx()
     directory.mkdir(parents=True, exist_ok=True)
-    written: list[Path] = []
+    documents: list[tuple[Path, bytes]] = []
     for artifact_name in selected_artifacts(selection):
         path = directory / f"{_slug(report.system)}.{artifact_name}.docx"
         markdown = render_artifact(artifact_name, report)
-        path.write_bytes(render_docx(markdown, _heading(markdown)))
-        written.append(path)
-    return written
+        documents.append((path, render_docx(markdown, _heading(markdown))))
+    for path, data in documents:
+        path.write_bytes(data)
+    return [path for path, _ in documents]
 
 
 def write_review_dossier_docx(
@@ -122,22 +142,27 @@ def write_review_dossier_docx(
             ]
         }
     )
-    paths = _write_dossier_data(directory, dossier, report)
-
+    # Render every document before writing anything, so a failure cannot leave a
+    # dossier.json that names .docx files that were never written.
     markdown = render_review_dossier_markdown(dossier)
-    path = directory / "dossier.docx"
-    path.write_bytes(render_docx(markdown, _heading(markdown)))
-    paths.append(path)
-
+    documents = [(directory / "dossier.docx", render_docx(markdown, _heading(markdown)))]
     for artifact in dossier.artifacts:
-        path = directory / artifact.filename
-        path.write_bytes(render_docx(artifact.content, _heading(artifact.content)))
+        documents.append(
+            (
+                directory / artifact.filename,
+                render_docx(artifact.content, _heading(artifact.content)),
+            )
+        )
+
+    paths = _write_dossier_data(directory, dossier, report)
+    for path, data in documents:
+        path.write_bytes(data)
         paths.append(path)
     return paths
 
 
 def _heading(markdown: str) -> str:
-    return next(line[2:] for line in markdown.splitlines() if line.startswith("# "))
+    return next(line[2:] for line in markdown.split("\n") if line.startswith("# "))
 
 
 __all__ = [
