@@ -5,6 +5,25 @@ pull requests.
 
 ## Unreleased
 
+### Annex III synthetic benchmark (S5)
+
+#### Added
+
+- `examples/guidance/annex_iii_synthetic_benchmark.json` has one synthetic
+  profile for each of the 20 Annex III points without a bundled example. Each
+  entry quotes its point from the pinned Official Journal text and states the
+  expected tier, disposition and Annex III citation. The expectations were
+  written from the legal text, not from the classifier. Counsel has not
+  reviewed them yet (`PENDING counsel`).
+- `guidance_eval` scores the benchmark too. Its report has a new
+  `annex_iii_benchmark` section and an `agreement` section with counts per
+  source and per field. Tier and disposition are scored separately, so a
+  `requires_review` result never agrees with an expected `determined`. The
+  existing `guidance_results` and `compliance_checker_comparison` are
+  unchanged.
+- The engine agrees with all 20 entries on every field.
+- `docs/coverage.md` lists the benchmark as an example for the 20 points.
+
 ### A failed playground deploy can be re-run
 
 #### Fixed

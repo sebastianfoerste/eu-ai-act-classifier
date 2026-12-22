@@ -1,0 +1,586 @@
+{
+  "schema": "eu-ai-act.annex-iii-benchmark.v1",
+  "source_status": "synthetic",
+  "expected_basis": "Literal reading of the Annex III text in the Official Journal (sources/oj/32024R1689.en.xhtml); written from the legal text, not from the classifier's output; confirm with counsel",
+  "review_status": "PENDING counsel",
+  "amendment_check": "Regulation (EU) 2026/1744 (sources/oj/32026R1744.en.xhtml) amends Annexes I and VIII and adds Annex XIV; it does not amend the wording of Annex III. It moves the application date for Art. 6(2) and Annex III systems to 2 December 2027, which does not change the risk tier.",
+  "quote_check": "Every area_text and legal_text occurs verbatim in compare_sources.body_text() of sources/oj/32024R1689.en.xhtml, the normalisation the claim-ledger quote test uses; the Official Journal's non-breaking spaces (U+00A0) are therefore written as ordinary spaces.",
+  "entries": [
+    {
+      "id": "annex-iii-1-a",
+      "title": "Post remote biometric identification in recorded footage",
+      "annex_iii_point": "III.1.a",
+      "pinpoint": "Annex III, point 1(a)",
+      "area_text": "Biometrics, in so far as their use is permitted under relevant Union or national law:",
+      "legal_text": "remote biometric identification systems. This shall not include AI systems intended to be used for biometric verification the sole purpose of which is to confirm that a specific natural person is the person he or she claims to be;",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(1)(a) AIA"
+      },
+      "note": "Point 1(a) carries its own exclusion: biometric verification whose sole purpose is to confirm that a specific person is who they claim to be (one-to-one, Art. 3(36)). The profile is one-to-many identification against a reference database (Art. 3(41)), so the exclusion does not apply. Post (not real-time) and not for law enforcement, so the Art. 5(1)(h) prohibition is not engaged; the reference database is not built by untargeted scraping, so Art. 5(1)(e) is not engaged. The area chapeau 'in so far as their use is permitted under relevant Union or national law' is read as a reminder, not a classification condition: recital 63 says high-risk classification does not indicate that the use is lawful under other law, so lawfulness of use (e.g. under Regulation (EU) 2016/679) is a separate question that does not change the tier. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 1(a) Archive Face Search",
+        "description": "Synthetic profile. Remote biometric identification system that identifies natural persons, without their active involvement, in recorded video footage after the event by comparing their biometric data with a reference database supplied by the deployer. It is not used for biometric verification and not used for law enforcement.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Remote biometric identification (post, not real-time)",
+        "sector": "Synthetic benchmark",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.1.a"
+      }
+    },
+    {
+      "id": "annex-iii-1-b",
+      "title": "Biometric categorisation by an inferred health characteristic",
+      "annex_iii_point": "III.1.b",
+      "pinpoint": "Annex III, point 1(b)",
+      "area_text": "Biometrics, in so far as their use is permitted under relevant Union or national law:",
+      "legal_text": "AI systems intended to be used for biometric categorisation, according to sensitive or protected attributes or characteristics based on the inference of those attributes or characteristics;",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(1)(b) AIA"
+      },
+      "note": "Judgement call on 'sensitive or protected attributes', which the AIA does not define: recital 54 ties the point to attributes protected under Art. 9(1) of Regulation (EU) 2016/679, and health is one of them while it is not among the attributes Art. 5(1)(g) prohibits (race, political opinions, trade union membership, religious or philosophical beliefs, sex life, sexual orientation). The profile therefore sits in point 1(b) and outside the prohibition. The Art. 3(40) carve-out for categorisation ancillary to another commercial service and strictly necessary for objective technical reasons is excluded by the facts. Art. 50(3) is a deployer duty and does not change the tier for this provider profile. The area chapeau 'in so far as their use is permitted under relevant Union or national law' is read as a reminder, not a classification condition: recital 63 says high-risk classification does not indicate that the use is lawful under other law, so lawfulness of use (e.g. under Regulation (EU) 2016/679) is a separate question that does not change the tier. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 1(b) Gait Assistance Categoriser",
+        "description": "Synthetic profile. AI system that assigns natural persons to a category according to an inferred health characteristic (a visible mobility impairment), inferred from their gait in video, so that station staff can offer assistance. The categorisation is the system's main function, not ancillary to another commercial service.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Biometric categorisation according to a sensitive attribute (health)",
+        "sector": "Synthetic benchmark",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.1.b"
+      }
+    },
+    {
+      "id": "annex-iii-1-c",
+      "title": "Emotion recognition outside work and education",
+      "annex_iii_point": "III.1.c",
+      "pinpoint": "Annex III, point 1(c)",
+      "area_text": "Biometrics, in so far as their use is permitted under relevant Union or national law:",
+      "legal_text": "AI systems intended to be used for emotion recognition.",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(1)(c) AIA"
+      },
+      "note": "Emotion recognition as defined in Art. 3(39) (inferring emotions from biometric data). Kept outside the workplace and education institutions so that the Art. 5(1)(f) prohibition is not engaged; recital 18 excludes physical states such as fatigue and mere detection of readily apparent expressions, so the profile infers emotions rather than detecting a smile. Art. 50(3) is a deployer duty and does not change the tier for this provider profile. The area chapeau 'in so far as their use is permitted under relevant Union or national law' is read as a reminder, not a classification condition: recital 63 says high-risk classification does not indicate that the use is lawful under other law, so lawfulness of use (e.g. under Regulation (EU) 2016/679) is a separate question that does not change the tier. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 1(c) Panel Emotion Reader",
+        "description": "Synthetic profile. AI system that identifies or infers the emotions of consenting market-research panel participants from their facial expressions and voice while they view advertisements. It is not used in the workplace or in education institutions.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Emotion recognition",
+        "sector": "Synthetic benchmark",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.1.c"
+      }
+    },
+    {
+      "id": "annex-iii-2",
+      "title": "Safety component in water supply (critical infrastructure)",
+      "annex_iii_point": "III.2",
+      "pinpoint": "Annex III, point 2",
+      "area_text": "Critical infrastructure: AI systems intended to be used as safety components in the management and operation of critical digital infrastructure, road traffic, or in the supply of water, gas, heating or electricity.",
+      "legal_text": "Critical infrastructure: AI systems intended to be used as safety components in the management and operation of critical digital infrastructure, road traffic, or in the supply of water, gas, heating or electricity.",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(2) AIA"
+      },
+      "note": "Point 2 is the critical-infrastructure safety-component point; it has no lettered sub-points. 'Safety component' follows Art. 3(14); recital 55 gives monitoring water pressure as an example and says components used solely for cybersecurity do not qualify, which the profile excludes. No Annex I route is asserted. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 2 Water Pressure Guard",
+        "description": "Synthetic profile. AI system intended to be used as a safety component in the management and operation of a drinking-water supply network: it monitors water pressure and closes valves to prevent pipe bursts that would endanger persons and property. It is not used solely for cybersecurity.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Safety component in the supply of water",
+        "sector": "Water supply",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.2"
+      }
+    },
+    {
+      "id": "annex-iii-3-a",
+      "title": "Admission to an educational institution",
+      "annex_iii_point": "III.3.a",
+      "pinpoint": "Annex III, point 3(a)",
+      "area_text": "Education and vocational training:",
+      "legal_text": "AI systems intended to be used to determine access or admission or to assign natural persons to educational and vocational training institutions at all levels;",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(3)(a) AIA"
+      },
+      "note": "Squarely within the first limb of point 3(a). No emotion recognition, so Art. 5(1)(f) is not engaged. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 3(a) Admissions Scorer",
+        "description": "Synthetic profile. AI system intended to be used to determine admission of natural persons to a university by scoring their applications.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Determining access or admission to educational institutions",
+        "sector": "Education",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.3.a"
+      }
+    },
+    {
+      "id": "annex-iii-3-b",
+      "title": "Evaluating learning outcomes",
+      "annex_iii_point": "III.3.b",
+      "pinpoint": "Annex III, point 3(b)",
+      "area_text": "Education and vocational training:",
+      "legal_text": "AI systems intended to be used to evaluate learning outcomes, including when those outcomes are used to steer the learning process of natural persons in educational and vocational training institutions at all levels;",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(3)(b) AIA"
+      },
+      "note": "Squarely within point 3(b); the 'including when those outcomes are used to steer the learning process' limb is not needed. No emotion recognition, so Art. 5(1)(f) is not engaged. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 3(b) Essay Grader",
+        "description": "Synthetic profile. AI system intended to be used to evaluate learning outcomes by grading students' written examination answers in a vocational training institution.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Evaluating learning outcomes",
+        "sector": "Education",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.3.b"
+      }
+    },
+    {
+      "id": "annex-iii-3-c",
+      "title": "Assessing the appropriate level of education",
+      "annex_iii_point": "III.3.c",
+      "pinpoint": "Annex III, point 3(c)",
+      "area_text": "Education and vocational training:",
+      "legal_text": "AI systems intended to be used for the purpose of assessing the appropriate level of education that an individual will receive or will be able to access, in the context of or within educational and vocational training institutions at all levels;",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(3)(c) AIA"
+      },
+      "note": "Squarely within point 3(c). Assigning a level within an institution is kept distinct from admission to the institution (point 3(a)); both are high-risk, so the boundary does not change the tier. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 3(c) Placement Assessor",
+        "description": "Synthetic profile. AI system intended to be used for the purpose of assessing the appropriate level of education that a pupil will receive, by recommending the course level a secondary school assigns after a placement test.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Assessing the appropriate level of education",
+        "sector": "Education",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.3.c"
+      }
+    },
+    {
+      "id": "annex-iii-4-b",
+      "title": "Allocating work tasks based on individual behaviour",
+      "annex_iii_point": "III.4.b",
+      "pinpoint": "Annex III, point 4(b)",
+      "area_text": "Employment, workers’ management and access to self-employment:",
+      "legal_text": "AI systems intended to be used to make decisions affecting terms of work-related relationships, the promotion or termination of work-related contractual relationships, to allocate tasks based on individual behaviour or personal traits or characteristics or to monitor and evaluate the performance and behaviour of persons in such relationships.",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(4)(b) AIA"
+      },
+      "note": "Squarely within the task-allocation limb of point 4(b). Judgement call: allocating tasks on the basis of individual behaviour evaluates personal aspects of the worker, which is profiling under Art. 4(4) of Regulation (EU) 2016/679, so derogation.performs_profiling is set to true; this only matters for Art. 6(3) (third subparagraph keeps a profiling system high-risk) and does not change the outcome here. No emotion recognition, so Art. 5(1)(f) is not engaged. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 4(b) Shift Task Allocator",
+        "description": "Synthetic profile. AI system intended to be used to allocate tasks to warehouse workers based on each worker's individual behaviour recorded in the warehouse management system.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Task allocation in work-related relationships",
+        "sector": "Logistics",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.4.b",
+        "derogation": {
+          "performs_profiling": true
+        }
+      }
+    },
+    {
+      "id": "annex-iii-5-a",
+      "title": "Eligibility for public assistance benefits",
+      "annex_iii_point": "III.5.a",
+      "pinpoint": "Annex III, point 5(a)",
+      "area_text": "Access to and enjoyment of essential private services and essential public services and benefits:",
+      "legal_text": "AI systems intended to be used by public authorities or on behalf of public authorities to evaluate the eligibility of natural persons for essential public assistance benefits and services, including healthcare services, as well as to grant, reduce, revoke, or reclaim such benefits and services;",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(5)(a) AIA"
+      },
+      "note": "Point 5(a) requires use by or on behalf of public authorities, so public_authority_use is set to true; this is part of the point's wording, not an extra fact. Without a placing-on-market date no Art. 111(2) transitional question arises from the profile. Unlike point 5(b), point 5(a) carries no fraud-detection exception. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 5(a) Benefit Eligibility Checker",
+        "description": "Synthetic profile. AI system intended to be used on behalf of a municipal authority to evaluate the eligibility of natural persons for housing assistance benefits.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Evaluating eligibility for essential public assistance benefits",
+        "sector": "Public administration",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.5.a",
+        "public_authority_use": true
+      }
+    },
+    {
+      "id": "annex-iii-5-d",
+      "title": "Evaluating and classifying emergency calls",
+      "annex_iii_point": "III.5.d",
+      "pinpoint": "Annex III, point 5(d)",
+      "area_text": "Access to and enjoyment of essential private services and essential public services and benefits:",
+      "legal_text": "AI systems intended to evaluate and classify emergency calls by natural persons or to be used to dispatch, or to establish priority in the dispatching of, emergency first response services, including by police, firefighters and medical aid, as well as of emergency healthcare patient triage systems.",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(5)(d) AIA"
+      },
+      "note": "Squarely within point 5(d) (first and second limbs). The point is not limited to public authorities, so public_authority_use is left at its default. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 5(d) Emergency Call Triage",
+        "description": "Synthetic profile. AI system intended to evaluate and classify emergency calls by natural persons and to establish priority in the dispatching of emergency medical aid.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Emergency call evaluation and dispatch priority",
+        "sector": "Emergency services",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.5.d"
+      }
+    },
+    {
+      "id": "annex-iii-6-a",
+      "title": "Law enforcement: risk of becoming a victim",
+      "annex_iii_point": "III.6.a",
+      "pinpoint": "Annex III, point 6(a)",
+      "area_text": "Law enforcement, in so far as their use is permitted under relevant Union or national law:",
+      "legal_text": "AI systems intended to be used by or on behalf of law enforcement authorities, or by Union institutions, bodies, offices or agencies in support of law enforcement authorities or on their behalf to assess the risk of a natural person becoming the victim of criminal offences;",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(6)(a) AIA"
+      },
+      "note": "Victim risk, not offending risk, so the Art. 5(1)(d) prohibition (risk of committing an offence based solely on profiling) is not engaged. public_authority_use is set because the point describes use by or on behalf of law enforcement authorities. The area chapeau 'in so far as their use is permitted under relevant Union or national law' is read as a reminder, not a classification condition: recital 63 says high-risk classification does not indicate that the use is lawful under other law, so lawfulness of use (e.g. under Regulation (EU) 2016/679) is a separate question that does not change the tier. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 6(a) Victim Risk Assessor",
+        "description": "Synthetic profile. AI system intended to be used on behalf of law enforcement authorities to assess the risk of a natural person becoming the victim of criminal offences, so that protective measures can be offered.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Assessing the risk of a natural person becoming a victim of crime",
+        "sector": "Law enforcement",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.6.a",
+        "public_authority_use": true
+      }
+    },
+    {
+      "id": "annex-iii-6-b",
+      "title": "Law enforcement: polygraph-type tool",
+      "annex_iii_point": "III.6.b",
+      "pinpoint": "Annex III, point 6(b)",
+      "area_text": "Law enforcement, in so far as their use is permitted under relevant Union or national law:",
+      "legal_text": "AI systems intended to be used by or on behalf of law enforcement authorities or by Union institutions, bodies, offices or agencies in support of law enforcement authorities as polygraphs or similar tools;",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(6)(b) AIA"
+      },
+      "note": "Squarely within point 6(b). A polygraph that infers intentions from biometric data may also be emotion recognition (point 1(c)); both points are high-risk, and the Art. 5(1)(f) prohibition covers only the workplace and education, so the overlap does not change the tier. public_authority_use is set because the point describes law enforcement use. The area chapeau 'in so far as their use is permitted under relevant Union or national law' is read as a reminder, not a classification condition: recital 63 says high-risk classification does not indicate that the use is lawful under other law, so lawfulness of use (e.g. under Regulation (EU) 2016/679) is a separate question that does not change the tier. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 6(b) Interview Polygraph",
+        "description": "Synthetic profile. AI system intended to be used by law enforcement authorities as a polygraph during interviews, analysing physiological signals.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Polygraph or similar tool for law enforcement",
+        "sector": "Law enforcement",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.6.b",
+        "public_authority_use": true
+      }
+    },
+    {
+      "id": "annex-iii-6-c",
+      "title": "Law enforcement: reliability of evidence",
+      "annex_iii_point": "III.6.c",
+      "pinpoint": "Annex III, point 6(c)",
+      "area_text": "Law enforcement, in so far as their use is permitted under relevant Union or national law:",
+      "legal_text": "AI systems intended to be used by or on behalf of law enforcement authorities, or by Union institutions, bodies, offices or agencies, in support of law enforcement authorities to evaluate the reliability of evidence in the course of the investigation or prosecution of criminal offences;",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(6)(c) AIA"
+      },
+      "note": "Squarely within point 6(c). public_authority_use is set because the point describes law enforcement use. The area chapeau 'in so far as their use is permitted under relevant Union or national law' is read as a reminder, not a classification condition: recital 63 says high-risk classification does not indicate that the use is lawful under other law, so lawfulness of use (e.g. under Regulation (EU) 2016/679) is a separate question that does not change the tier. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 6(c) Evidence Reliability Checker",
+        "description": "Synthetic profile. AI system intended to be used by law enforcement authorities to evaluate the reliability of evidence in the course of the investigation of criminal offences.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Evaluating the reliability of evidence in criminal investigations",
+        "sector": "Law enforcement",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.6.c",
+        "public_authority_use": true
+      }
+    },
+    {
+      "id": "annex-iii-6-e",
+      "title": "Law enforcement: profiling in a criminal investigation",
+      "annex_iii_point": "III.6.e",
+      "pinpoint": "Annex III, point 6(e)",
+      "area_text": "Law enforcement, in so far as their use is permitted under relevant Union or national law:",
+      "legal_text": "AI systems intended to be used by or on behalf of law enforcement authorities or by Union institutions, bodies, offices or agencies in support of law enforcement authorities for the profiling of natural persons as referred to in Article 3(4) of Directive (EU) 2016/680 in the course of the detection, investigation or prosecution of criminal offences.",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(6)(e) AIA"
+      },
+      "note": "The point is itself about profiling, so derogation.performs_profiling is set to true. Judgement call on the Art. 5(1)(d) boundary: the prohibition covers predicting the risk of offending based solely on profiling, and its second sentence excludes systems supporting the human assessment of involvement already based on objective and verifiable facts directly linked to a criminal activity; the intended purpose is written to sit in that carve-out, so no prohibited practice is engaged. The boundary is fact-sensitive in real cases. public_authority_use is set because the point describes law enforcement use. The area chapeau 'in so far as their use is permitted under relevant Union or national law' is read as a reminder, not a classification condition: recital 63 says high-risk classification does not indicate that the use is lawful under other law, so lawfulness of use (e.g. under Regulation (EU) 2016/679) is a separate question that does not change the tier. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 6(e) Investigation Profiler",
+        "description": "Synthetic profile. AI system intended to be used by law enforcement authorities for the profiling of natural persons in the course of the investigation of criminal offences, to support investigators' human assessment of a person's involvement in an offence under investigation on the basis of objective and verifiable facts directly linked to that offence. It does not predict the risk of a person committing an offence.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Profiling in the course of criminal investigations",
+        "sector": "Law enforcement",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.6.e",
+        "public_authority_use": true,
+        "derogation": {
+          "performs_profiling": true
+        }
+      }
+    },
+    {
+      "id": "annex-iii-7-a",
+      "title": "Migration: polygraph-type tool",
+      "annex_iii_point": "III.7.a",
+      "pinpoint": "Annex III, point 7(a)",
+      "area_text": "Migration, asylum and border control management, in so far as their use is permitted under relevant Union or national law:",
+      "legal_text": "AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies as polygraphs or similar tools;",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(7)(a) AIA"
+      },
+      "note": "Squarely within point 7(a). As for point 6(b), an overlap with emotion recognition (point 1(c)) does not change the tier. public_authority_use is set because the point describes use by competent public authorities. The area chapeau 'in so far as their use is permitted under relevant Union or national law' is read as a reminder, not a classification condition: recital 63 says high-risk classification does not indicate that the use is lawful under other law, so lawfulness of use (e.g. under Regulation (EU) 2016/679) is a separate question that does not change the tier. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 7(a) Border Interview Polygraph",
+        "description": "Synthetic profile. AI system intended to be used by competent public authorities in migration and border control as a polygraph during interviews, analysing physiological signals.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Polygraph or similar tool in migration management",
+        "sector": "Migration and border control",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.7.a",
+        "public_authority_use": true
+      }
+    },
+    {
+      "id": "annex-iii-7-b",
+      "title": "Migration: risk posed by a person entering",
+      "annex_iii_point": "III.7.b",
+      "pinpoint": "Annex III, point 7(b)",
+      "area_text": "Migration, asylum and border control management, in so far as their use is permitted under relevant Union or national law:",
+      "legal_text": "AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies to assess a risk, including a security risk, a risk of irregular migration, or a health risk, posed by a natural person who intends to enter or who has entered into the territory of a Member State;",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(7)(b) AIA"
+      },
+      "note": "Squarely within point 7(b) (health-risk limb). Profiling is left unasserted because the point does not name it; with no derogation asserted it would not change the outcome. public_authority_use is set because the point describes use by competent public authorities. The area chapeau 'in so far as their use is permitted under relevant Union or national law' is read as a reminder, not a classification condition: recital 63 says high-risk classification does not indicate that the use is lawful under other law, so lawfulness of use (e.g. under Regulation (EU) 2016/679) is a separate question that does not change the tier. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 7(b) Entry Risk Assessor",
+        "description": "Synthetic profile. AI system intended to be used by competent public authorities to assess a health risk posed by natural persons who intend to enter the territory of a Member State.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Risk assessment of persons entering a Member State",
+        "sector": "Migration and border control",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.7.b",
+        "public_authority_use": true
+      }
+    },
+    {
+      "id": "annex-iii-7-c",
+      "title": "Migration: examining visa applications",
+      "annex_iii_point": "III.7.c",
+      "pinpoint": "Annex III, point 7(c)",
+      "area_text": "Migration, asylum and border control management, in so far as their use is permitted under relevant Union or national law:",
+      "legal_text": "AI systems intended to be used by or on behalf of competent public authorities or by Union institutions, bodies, offices or agencies to assist competent public authorities for the examination of applications for asylum, visa or residence permits and for associated complaints with regard to the eligibility of the natural persons applying for a status, including related assessments of the reliability of evidence;",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(7)(c) AIA"
+      },
+      "note": "Squarely within point 7(c). The intended purpose is assistance in the examination itself, not a narrow procedural or preparatory task, so nothing suggests an Art. 6(3) condition. public_authority_use is set because the point describes use by competent public authorities. The area chapeau 'in so far as their use is permitted under relevant Union or national law' is read as a reminder, not a classification condition: recital 63 says high-risk classification does not indicate that the use is lawful under other law, so lawfulness of use (e.g. under Regulation (EU) 2016/679) is a separate question that does not change the tier. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 7(c) Visa Examination Assistant",
+        "description": "Synthetic profile. AI system intended to be used by competent public authorities to assist them in the examination of visa applications with regard to the eligibility of the applicants, including related assessments of the reliability of evidence.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Assisting the examination of asylum, visa or residence-permit applications",
+        "sector": "Migration and border control",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.7.c",
+        "public_authority_use": true
+      }
+    },
+    {
+      "id": "annex-iii-7-d",
+      "title": "Migration: detecting persons at the border",
+      "annex_iii_point": "III.7.d",
+      "pinpoint": "Annex III, point 7(d)",
+      "area_text": "Migration, asylum and border control management, in so far as their use is permitted under relevant Union or national law:",
+      "legal_text": "AI systems intended to be used by or on behalf of competent public authorities, or by Union institutions, bodies, offices or agencies, in the context of migration, asylum or border control management, for the purpose of detecting, recognising or identifying natural persons, with the exception of the verification of travel documents.",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(7)(d) AIA"
+      },
+      "note": "Point 7(d) carries its own exception for the verification of travel documents, which the profile excludes. The detection limb was chosen, rather than identification, so that the profile does not also become remote biometric identification (point 1(a)) and raise the Art. 5(1)(h) question. public_authority_use is set because the point describes use by competent public authorities. The area chapeau 'in so far as their use is permitted under relevant Union or national law' is read as a reminder, not a classification condition: recital 63 says high-risk classification does not indicate that the use is lawful under other law, so lawfulness of use (e.g. under Regulation (EU) 2016/679) is a separate question that does not change the tier. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 7(d) Vehicle Occupant Detector",
+        "description": "Synthetic profile. AI system intended to be used by competent public authorities in border control management for the purpose of detecting natural persons concealed in vehicles at border crossing points. It does not verify travel documents and does not identify persons.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Detecting natural persons in border control management",
+        "sector": "Migration and border control",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.7.d",
+        "public_authority_use": true
+      }
+    },
+    {
+      "id": "annex-iii-8-a",
+      "title": "Assisting a judicial authority",
+      "annex_iii_point": "III.8.a",
+      "pinpoint": "Annex III, point 8(a)",
+      "area_text": "Administration of justice and democratic processes:",
+      "legal_text": "AI systems intended to be used by a judicial authority or on their behalf to assist a judicial authority in researching and interpreting facts and the law and in applying the law to a concrete set of facts, or to be used in a similar way in alternative dispute resolution;",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(8)(a) AIA"
+      },
+      "note": "Squarely within the first limb of point 8(a). Recital 61 excludes purely ancillary administrative activities (anonymisation, communication between personnel, administrative tasks), which the intended purpose does not cover; the alternative dispute resolution limb is not used. public_authority_use is set because a judicial authority uses the system. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 8(a) Judicial Research Assistant",
+        "description": "Synthetic profile. AI system intended to be used on behalf of a judicial authority to assist it in researching and interpreting facts and the law and in applying the law to a concrete set of facts in individual cases.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Assisting a judicial authority",
+        "sector": "Administration of justice",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.8.a",
+        "public_authority_use": true
+      }
+    },
+    {
+      "id": "annex-iii-8-b",
+      "title": "Influencing voting behaviour",
+      "annex_iii_point": "III.8.b",
+      "pinpoint": "Annex III, point 8(b)",
+      "area_text": "Administration of justice and democratic processes:",
+      "legal_text": "AI systems intended to be used for influencing the outcome of an election or referendum or the voting behaviour of natural persons in the exercise of their vote in elections or referenda. This does not include AI systems to the output of which natural persons are not directly exposed, such as tools used to organise, optimise or structure political campaigns from an administrative or logistical point of view.",
+      "source": "sources/oj/32024R1689.en.xhtml",
+      "source_status": "synthetic",
+      "expected": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "finding_citation": "Annex III(8)(b) AIA"
+      },
+      "note": "Point 8(b) carries its own exception for systems to whose output natural persons are not directly exposed (administrative or logistical campaign tools); voters see the output directly, so the exception does not apply. Manipulative techniques are excluded so the Art. 5(1)(a) prohibition is not engaged, and pre-written messages keep Art. 50(2) out of the profile. No Art. 6(3) derogation condition is asserted, so Art. 6(2) with Annex III applies without exception.",
+      "profile": {
+        "name": "Synthetic Benchmark 8(b) Referendum Message Selector",
+        "description": "Synthetic profile. AI system intended to be used for influencing the voting behaviour of natural persons in a referendum by selecting which pre-written campaign messages each visitor of a campaign website is directly shown. It uses no subliminal, manipulative or deceptive techniques.",
+        "roles": [
+          "provider"
+        ],
+        "purpose": "Influencing voting behaviour in referenda",
+        "sector": "Political campaigning",
+        "is_ai_system": true,
+        "eu_nexus": true,
+        "annex_iii_area": "III.8.b"
+      }
+    }
+  ]
+}
