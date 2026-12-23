@@ -11,7 +11,7 @@
     },
     {
       "source_id": "oj-reg-2026-1744",
-      "pinpoint": "Art. 1, point (19): Art. 43(3) replaced, last subparagraph"
+      "pinpoint": "Art. 1, point (19): Art. 43(3) replaced, first, third and last subparagraphs"
     }
   ],
   "interpretations": [
@@ -149,7 +149,7 @@
     {
       "id": "art43-3-point-1-with-section-a-product",
       "matrix": "element_fails",
-      "facts": "A remote biometric identification system (Annex III, point 1(a)) that is also a safety component of a medical device (Annex I, Section A, point 11) needing third-party conformity assessment. Art. 43(3), last subparagraph, as replaced by Regulation (EU) 2026/1744, sends it to the medical-device procedure, so the Art. 43(1) choice does not arise.",
+      "facts": "A remote biometric identification system (Annex III, point 1(a)) that is also a safety component of a medical device (Annex I, Section A, point 11) needing third-party conformity assessment. Art. 43(3), last subparagraph, as replaced by Regulation (EU) 2026/1744, sends it to the medical-device procedure, so the Art. 43(1) choice does not arise; the item states that procedure with the Art. 17 quality management system assessment (Art. 43(3), first and third subparagraphs).",
       "profile": {
         "annex_iii_area": "III.1.a",
         "annex_i_safety_component": true,
@@ -157,12 +157,79 @@
         "annex_i_legislation": "I.A.11"
       },
       "expect": {
+        "graph_requirement_contains": {
+          "Art. 43 AIA": [
+            "Complete the applicable conformity assessment. For a product covered by Annex I, Section A legislation, the provider follows the conformity assessment procedure required under that legislation",
+            "the Art. 17 quality management system is also assessed",
+            "(Art. 43(3) AIA)"
+          ]
+        },
+        "graph_requirement_excludes": {
+          "Art. 43 AIA": [
+            "Art. 43(1)",
+            "Annex VI)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "art43-3-section-a-product-on-the-art-6-1-route",
+      "matrix": "applies",
+      "facts": "A safety component of a medical device (Annex I, Section A, point 11) needing third-party conformity assessment, in no Annex III area. Art. 43(3), first and third subparagraphs: the provider follows the medical-device procedure, the Section 2 requirements are part of it, the Art. 17 quality management system is also assessed, and the Art. 6(1) classification alone does not require a third-party procedure.",
+      "profile": {
+        "annex_i_safety_component": true,
+        "annex_i_third_party_assessment": true,
+        "annex_i_legislation": "I.A.11"
+      },
+      "expect": {
+        "graph_requirement_contains": {
+          "Art. 43 AIA": [
+            "For a product covered by Annex I, Section A legislation, the provider follows",
+            "points 3, 4.3, 4.4 and 4.5, the fifth paragraph of point 4.6 and point 5",
+            "does not affect the choice of conformity assessment procedure",
+            "only because the product includes a high-risk AI system as a safety component"
+          ]
+        }
+      }
+    },
+    {
+      "id": "art43-3-section-not-named",
+      "matrix": "unknown_input",
+      "facts": "An Annex I safety component needing third-party conformity assessment whose legislation and section are not given. The report keeps the Section A duties for review, so the Art. 43(3) procedure is stated on the condition that the legislation is in Section A.",
+      "profile": {
+        "annex_i_safety_component": true,
+        "annex_i_third_party_assessment": true
+      },
+      "expect": {
+        "graph_requirement_contains": {
+          "Art. 43 AIA": [
+            "If the product is covered by Annex I, Section A legislation (the Annex I legislation is not named), the provider follows"
+          ]
+        }
+      }
+    },
+    {
+      "id": "art43-3-section-b-product-in-annex-iii",
+      "matrix": "element_fails",
+      "facts": "A credit-scoring system (Annex III, point 5(b)) that is also a safety component of a motor vehicle (Annex I, Section B, point 18). Art. 43(3) names Section A only, so the Art. 43 item does not state its procedure and the Art. 43(2) route applies.",
+      "profile": {
+        "annex_iii_area": "III.5.b",
+        "annex_i_safety_component": true,
+        "annex_i_third_party_assessment": true,
+        "annex_i_legislation": "I.B.18"
+      },
+      "expect": {
         "graph": [
           {
             "article": "Art. 43 AIA",
             "requirement": "Complete the applicable conformity assessment."
           }
-        ]
+        ],
+        "graph_requirement_contains": {
+          "Art. 43(2) AIA": [
+            "internal control (Annex VI)"
+          ]
+        }
       }
     },
     {

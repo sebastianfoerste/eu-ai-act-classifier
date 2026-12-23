@@ -53,6 +53,7 @@ export type SystemProfile = {
   has_authorised_representative: NullableBoolean;
   substantially_modifies_system: boolean;
   puts_name_or_trademark_on_system: boolean;
+  enterprise_size?: string | null;
   is_gpai_model: boolean;
   training_flops: number | null;
   gpai_systemic_risk_designated: boolean;

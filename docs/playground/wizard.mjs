@@ -318,6 +318,7 @@ export function createWizard({ root, definition, canClassify, onClassify, onEdit
       fieldset.append(group);
     }
     if (question.unknown === "block") fieldset.append(node("p", "question-hint unknown-note", `${unknownLabel} pauses the run: counsel characterises this fact before classification.`));
+    else if (question.wording_only) fieldset.append(node("p", "question-hint unknown-note", `${unknownLabel} is recorded as not stated; only the wording of items depends on this answer.`));
     else if (question.unknown) fieldset.append(node("p", "question-hint unknown-note", `${unknownLabel} is recorded and the result is routed to review.`));
 
     form.append(fieldset);

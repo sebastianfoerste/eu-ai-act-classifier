@@ -22,6 +22,7 @@ from .models import (
     AnnexISection,
     Derogation,
     Disposition,
+    EnterpriseSize,
     ExcludedUse,
     ProhibitedPractice,
     ReviewStatus,
@@ -46,6 +47,12 @@ ROLE_LABELS: dict[Role, str] = {
 ANNEX_I_SECTION_LABELS: dict[AnnexISection, str] = {
     AnnexISection.SECTION_A: "Section A",
     AnnexISection.SECTION_B: "Section B",
+}
+# Art. 3(14a) and (14b) AIA, inserted by Regulation (EU) 2026/1744, Art. 1, point (4)(b).
+ENTERPRISE_SIZE_LABELS: dict[EnterpriseSize, str] = {
+    EnterpriseSize.SME: "SME (micro, small or medium-sized enterprise), including a start-up",
+    EnterpriseSize.SMC: "SMC (small mid-cap enterprise)",
+    EnterpriseSize.OTHER: "Neither an SME nor an SMC",
 }
 # Annex I AIA as amended by Regulation (EU) 2026/1744, Art. 1, point (41), read in
 # sources/oj/32024R1689.en.xhtml and sources/oj/32026R1744.en.xhtml.
@@ -216,6 +223,8 @@ def option_label(member: StrEnum) -> str:
         return ANNEX_I_SECTION_LABELS[member]
     if isinstance(member, AnnexILegislation):
         return ANNEX_I_LEGISLATION_LABELS[member]
+    if isinstance(member, EnterpriseSize):
+        return ENTERPRISE_SIZE_LABELS[member]
     raise KeyError(f"no label for {member!r}")
 
 
@@ -246,6 +255,7 @@ def label_catalog() -> dict:
             "excluded_use_flags": _values(EXCLUDED_USE_LABELS),
             "annex_i_legislation": _values(ANNEX_I_LEGISLATION_LABELS),
             "annex_i_section": _values(ANNEX_I_SECTION_LABELS),
+            "enterprise_size": _values(ENTERPRISE_SIZE_LABELS),
             "risk_tier": _values(RISK_TIER_LABELS),
             "disposition": _values(DISPOSITION_LABELS),
             "review_status": _values(REVIEW_STATUS_LABELS),

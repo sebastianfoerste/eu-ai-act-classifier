@@ -13,6 +13,11 @@ handled per question and never becomes ``false`` or an omitted field:
   the engine routes to review, ``III.unsure`` for the Annex III point.
 * ``"block"`` stops the run: counsel must characterise the fact before the
   profile can be classified.
+* ``{"value": null}`` on a question marked ``"wording_only"`` writes the model
+  default: the fact changes only the wording of items, never a tier or a
+  disposition, so "not stated" keeps the general wording and is not routed to
+  review. ``tests/test_intake.py`` checks that no answer to such a question
+  changes the tier or the disposition.
 
 A question is skipped only where ``tests/test_intake.py`` checks, over grids of
 states the intake can reach, that no answer to it changes the classification
@@ -31,9 +36,11 @@ from .catalog import LATER_PROHIBITIONS
 from .citations import POINT_A_EXCEPTION_DATE, POINT_C_ANNEX_I, POINT_C_ANNEX_III
 from .labels import DEROGATION_LABELS, option_label
 from .models import (
+    SAFETY_COMPONENT_DEFINITION,
     AnnexIII,
     AnnexILegislation,
     AnnexISection,
+    EnterpriseSize,
     ExcludedUse,
     ProhibitedPractice,
     Role,
@@ -239,6 +246,19 @@ PUBLIC_AUTHORITY_STATUS_OPEN = {
     ]
 }
 
+# The provider's Chapter III items (obligation_graph._high_risk_provider_graph): a
+# high-risk system that is not a Section B product without an Annex III area
+# (transitions.section_b_only), for the profile's own provider role. enterprise_size
+# changes only their wording, so the date-free route test suffices: a profile prohibited
+# from 2 December 2026 is asked although the engine does not read the answer there.
+PROVIDER_ITEMS_EARLY = {
+    "all": [
+        HIGH_RISK_ROUTE_EARLY,
+        {"field": "roles", "has": Role.PROVIDER.value},
+        {"not": {"all": [SECTION_B, {"not": ANNEX_III_ANY}]}},
+    ]
+}
+
 _ANSWERS = {
     "yes": "Yes",
     "no": "No",
@@ -354,6 +374,8 @@ QUESTIONS: list[dict[str, Any]] = [
         "field": "annex_i_safety_component",
         "title": "Is the system a product, or a safety component of a product, covered by "
         "the Union harmonisation legislation in Annex I?",
+        "hint": f"{SAFETY_COMPONENT_DEFINITION} Your answer is taken as a fact; the classifier "
+        "does not apply the definition.",
         "article": "Art. 6(1) AIA",
         "show_if": IN_SCOPE,
         "unknown": BLOCK,
@@ -563,6 +585,24 @@ QUESTIONS: list[dict[str, Any]] = [
         "none_label": "Neither",
         "show_if": HIGH_RISK_ROUTE_EARLY,
         "unknown": BLOCK,
+    },
+    {
+        "id": "enterprise_size",
+        "kind": "single",
+        "field": "enterprise_size",
+        "title": "Is the provider an SME or an SMC?",
+        "hint": "SME: a micro, small or medium-sized enterprise as defined in Article 2 of the "
+        "Annex to Recommendation 2003/361/EC (Art. 3(14a) AIA), including a start-up that "
+        "meets that definition. SMC: a small mid-cap enterprise as defined in point (2) of the "
+        "Annex to Recommendation (EU) 2025/1099 (Art. 3(14b) AIA). The answer changes only "
+        "the wording of the technical documentation and quality management system items, "
+        "never the tier or the result. I don't know keeps their general wording.",
+        "article": "Art. 11(1), Art. 17(2) and Art. 63(1) AIA",
+        "options": _options(EnterpriseSize),
+        "show_if": PROVIDER_ITEMS_EARLY,
+        # Null, the model default, states no size: the items keep their general wording.
+        "unknown": {"value": None},
+        "wording_only": True,
     },
     {
         "id": "is_gpai_model",
@@ -927,6 +967,10 @@ def profile_to_answers(profile: dict[str, Any]) -> dict[str, Any]:
                     answers[question["id"]] = value
                 elif question.get("none_label"):
                     answers[question["id"]] = "none"
+                elif question.get("wording_only"):
+                    # A wording-only null is the model default and states nothing, so it
+                    # reads back as the "I don't know" that writes it.
+                    answers[question["id"]] = UNKNOWN
             elif kind == "multi":
                 answers[question["id"]] = list(value)
             elif kind == "number":

@@ -212,6 +212,18 @@ class AnnexILegislation(StrEnum):
         return AnnexISection(self.value.split(".")[1])
 
 
+class EnterpriseSize(StrEnum):
+    """The provider's size class for the SME and SMC simplifications of the AI Act.
+
+    Art. 3, points (14a) and (14b) AIA, inserted by Regulation (EU) 2026/1744, Art. 1,
+    point (4)(b). A fact the profile states; the engine does not apply the definitions.
+    """
+
+    SME = "sme"
+    SMC = "smc"
+    OTHER = "other"
+
+
 class Derogation(BaseModel):
     """Art. 6(3) AIA derogation facts for an Annex III system.
 
@@ -358,6 +370,19 @@ class ChildSexualAbuseMaterialScreen(Article5aFacts):
     )
 
 
+# Art. 3(14) AIA as replaced by Regulation (EU) 2026/1744, Art. 1, point (4)(a) (VERIFIED
+# ledger row). The profile states annex_i_safety_component as a fact; the engine does not
+# apply the definition. The field description, the intake hint, the playground field guide
+# and the Annex I route finding (rules/high_risk.py) all quote this text.
+SAFETY_COMPONENT_DEFINITION = (
+    "Art. 3(14) AIA: a safety component is a component of a product or of an AI system which "
+    "fulfils a safety function for that product or AI system, or the failure or "
+    "malfunctioning of which endangers the health and safety of persons or property; a "
+    "component fulfils a safety function where its intended purpose is to prevent or "
+    "mitigate risks to health and safety of persons or property."
+)
+
+
 class SystemProfile(BaseModel):
     """Structured description of an AI system with characterised facts."""
 
@@ -448,6 +473,27 @@ class SystemProfile(BaseModel):
     has_authorised_representative: bool | None = None
     substantially_modifies_system: bool = False
     puts_name_or_trademark_on_system: bool = False
+    # Art. 3(14a) and (14b) AIA (Regulation (EU) 2026/1744, Art. 1, point (4)(b)). Wording
+    # only: it adds the SME and SMC simplifications to the Art. 11 and Art. 17 items and
+    # never changes a tier or a disposition (VERIFIED ledger rows of 23 December 2026).
+    enterprise_size: EnterpriseSize | None = Field(
+        default=None,
+        description=(
+            "The provider's size, a fact the profile states; the classifier does not apply the "
+            'definitions. "sme": a micro, small or medium-sized enterprise as defined in '
+            "Article 2 of the Annex to Recommendation 2003/361/EC (Art. 3(14a) AIA), including "
+            'a start-up that meets that definition. "smc": a small mid-cap enterprise as '
+            "defined in point (2) of the Annex to Recommendation (EU) 2025/1099 "
+            '(Art. 3(14b) AIA). "other": neither. Read only for a provider of a high-risk '
+            'system with Chapter III items: "sme" or "smc" adds to the Art. 11 item and the '
+            "Annex IV checklist the simplified technical documentation form (Art. 11(1), "
+            "second subparagraph, AIA) and to the Art. 17 item the proportionality for SMEs "
+            'and SMCs (Art. 17(2) AIA); "sme" also adds the Art. 63(1) AIA simplification, on '
+            "the condition that the enterprise has no partner or linked enterprises. Wording "
+            "only: never a tier or a disposition. Null, the default: not stated; the items "
+            "keep their general wording."
+        ),
+    )
 
     # General-purpose AI model (Chapter V AIA)
     is_gpai_model: bool = False
@@ -490,7 +536,15 @@ class SystemProfile(BaseModel):
     )
 
     # High-risk screens
-    annex_i_safety_component: bool = False  # Art. 6(1)(a): product / safety component
+    annex_i_safety_component: bool = Field(
+        default=False,
+        description=(
+            "Art. 6(1)(a) AIA: the system is intended to be used as a safety component of a "
+            "product covered by the Union harmonisation legislation in Annex I, or is itself "
+            f"such a product. {SAFETY_COMPONENT_DEFINITION} A fact the profile states; the "
+            "classifier does not apply the definition."
+        ),
+    )
     annex_i_third_party_assessment: bool = False  # Art. 6(1)(b): third-party conformity assessment
     # Art. 6(1a) to (1c) AIA, inserted by Regulation (EU) 2026/1744, Art. 1, point (8). Read
     # only where both Art. 6(1) facts above are true (transitions.annex_i_route); elsewhere

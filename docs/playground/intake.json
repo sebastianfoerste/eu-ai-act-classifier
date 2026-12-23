@@ -29,6 +29,7 @@
     "has_authorised_representative": null,
     "substantially_modifies_system": false,
     "puts_name_or_trademark_on_system": false,
+    "enterprise_size": null,
     "is_gpai_model": false,
     "training_flops": null,
     "gpai_systemic_risk_designated": false,
@@ -245,6 +246,7 @@
       "kind": "boolean",
       "field": "annex_i_safety_component",
       "title": "Is the system a product, or a safety component of a product, covered by the Union harmonisation legislation in Annex I?",
+      "hint": "Art. 3(14) AIA: a safety component is a component of a product or of an AI system which fulfils a safety function for that product or AI system, or the failure or malfunctioning of which endangers the health and safety of persons or property; a component fulfils a safety function where its intended purpose is to prevent or mitigate risks to health and safety of persons or property. Your answer is taken as a fact; the classifier does not apply the definition.",
       "article": "Art. 6(1) AIA",
       "show_if": {
         "all": [
@@ -1651,6 +1653,194 @@
         ]
       },
       "unknown": "block"
+    },
+    {
+      "id": "enterprise_size",
+      "kind": "single",
+      "field": "enterprise_size",
+      "title": "Is the provider an SME or an SMC?",
+      "hint": "SME: a micro, small or medium-sized enterprise as defined in Article 2 of the Annex to Recommendation 2003/361/EC (Art. 3(14a) AIA), including a start-up that meets that definition. SMC: a small mid-cap enterprise as defined in point (2) of the Annex to Recommendation (EU) 2025/1099 (Art. 3(14b) AIA). The answer changes only the wording of the technical documentation and quality management system items, never the tier or the result. I don't know keeps their general wording.",
+      "article": "Art. 11(1), Art. 17(2) and Art. 63(1) AIA",
+      "options": [
+        {
+          "value": "sme",
+          "label": "SME (micro, small or medium-sized enterprise), including a start-up"
+        },
+        {
+          "value": "smc",
+          "label": "SMC (small mid-cap enterprise)"
+        },
+        {
+          "value": "other",
+          "label": "Neither an SME nor an SMC"
+        }
+      ],
+      "show_if": {
+        "all": [
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "not": {
+                      "field": "is_ai_system",
+                      "is": false
+                    }
+                  },
+                  {
+                    "not": {
+                      "field": "eu_nexus",
+                      "is": false
+                    }
+                  }
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "field": "prohibited_practices",
+                    "empty": true
+                  },
+                  {
+                    "all": [
+                      {
+                        "not": {
+                          "field": "prohibited_practices",
+                          "has": "5.1.a"
+                        }
+                      },
+                      {
+                        "not": {
+                          "field": "prohibited_practices",
+                          "has": "5.1.b"
+                        }
+                      },
+                      {
+                        "not": {
+                          "field": "prohibited_practices",
+                          "has": "5.1.c"
+                        }
+                      },
+                      {
+                        "not": {
+                          "field": "prohibited_practices",
+                          "has": "5.1.d"
+                        }
+                      },
+                      {
+                        "not": {
+                          "field": "prohibited_practices",
+                          "has": "5.1.e"
+                        }
+                      },
+                      {
+                        "not": {
+                          "field": "prohibited_practices",
+                          "has": "5.1.f"
+                        }
+                      },
+                      {
+                        "not": {
+                          "field": "prohibited_practices",
+                          "has": "5.1.g"
+                        }
+                      },
+                      {
+                        "not": {
+                          "field": "prohibited_practices",
+                          "has": "5.1.h"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "not": {
+                      "field": "annex_iii_area",
+                      "is": null
+                    }
+                  },
+                  {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "field": "annex_i_safety_component",
+                            "is": true
+                          },
+                          {
+                            "field": "annex_i_third_party_assessment",
+                            "is": true
+                          }
+                        ]
+                      },
+                      {
+                        "not": {
+                          "all": [
+                            {
+                              "field": "annex_i_component_non_safety_aspects_only",
+                              "is": true
+                            },
+                            {
+                              "field": "annex_i_failure_endangers_health_safety",
+                              "is": false
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "not": {
+                          "field": "annex_i_assessment_solely_non_health_safety",
+                          "is": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "field": "roles",
+            "has": "provider"
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "field": "annex_i_legislation",
+                  "in": [
+                    "I.B.13",
+                    "I.B.14",
+                    "I.B.15",
+                    "I.B.16",
+                    "I.B.17",
+                    "I.B.18",
+                    "I.B.19",
+                    "I.B.20",
+                    "I.B.21"
+                  ]
+                },
+                {
+                  "not": {
+                    "not": {
+                      "field": "annex_iii_area",
+                      "is": null
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "unknown": {
+        "value": null
+      },
+      "wording_only": true
     },
     {
       "id": "is_gpai_model",

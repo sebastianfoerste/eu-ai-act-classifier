@@ -46,6 +46,9 @@ import type {
   SystemProfile,
 } from "../lib/types";
 
+// The values of SystemProfile.enterprise_size (models.EnterpriseSize); wording only.
+const ENTERPRISE_SIZES = ["sme", "smc", "other"];
+
 const fallbackSchema: SchemaPayload = {
   roles: ["provider", "deployer", "importer", "distributor", "authorized_representative"],
   annex_iii_areas: ["III.2", "III.4.a", "III.5.b", "III.5.c"],
@@ -605,6 +608,20 @@ export function Cockpit() {
                 checked={profile.puts_name_or_trademark_on_system}
                 onChange={(checked) => updateProfile("puts_name_or_trademark_on_system", checked)}
               />
+              <label className="field">
+                <span>Provider size (Art. 3(14a), (14b))</span>
+                <select
+                  value={profile.enterprise_size ?? ""}
+                  onChange={(event) => updateProfile("enterprise_size", event.target.value || null)}
+                >
+                  <option value="">Not stated</option>
+                  {ENTERPRISE_SIZES.map((size) => (
+                    <option key={size} value={size}>
+                      {labelFor("enterprise_size", size)}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
 
             <div>
@@ -1334,6 +1351,7 @@ function cleanProfile(profile: SystemProfile): SystemProfile {
     roles: profile.roles.length ? profile.roles : ["provider"],
     annex_iii_area: profile.annex_iii_area || null,
     annex_i_section: profile.annex_i_section || null,
+    enterprise_size: profile.enterprise_size || null,
     placing_on_market_date: normalizeOptional(profile.placing_on_market_date),
     putting_into_service_date: normalizeOptional(profile.putting_into_service_date),
     gpai_model_placing_on_market_date: normalizeOptional(profile.gpai_model_placing_on_market_date),

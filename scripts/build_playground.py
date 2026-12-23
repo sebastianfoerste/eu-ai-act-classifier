@@ -34,10 +34,12 @@ from eu_ai_act_classifier.intake import (  # noqa: E402
 )
 from eu_ai_act_classifier.labels import label_catalog, option_label  # noqa: E402
 from eu_ai_act_classifier.models import (  # noqa: E402
+    SAFETY_COMPONENT_DEFINITION,
     AnnexIII,
     AnnexILegislation,
     AnnexISection,
     ChildSexualAbuseMaterialScreen,
+    EnterpriseSize,
     ExcludedUse,
     IntimateImageryScreen,
     ProhibitedPractice,
@@ -159,6 +161,14 @@ FIELD_GROUPS: list[tuple[str, list[tuple[str, str]]]] = [
             ("has_authorised_representative", "Art. 22 AIA."),
             ("substantially_modifies_system", "Value-chain obligations."),
             ("puts_name_or_trademark_on_system", "Value-chain obligations."),
+            (
+                "enterprise_size",
+                "Art. 3(14a) and (14b) AIA: sme or smc adds the simplified technical "
+                "documentation form (Art. 11(1) AIA) and the proportionate quality management "
+                "system (Art. 17(2) AIA) to the provider's items; sme also the Art. 63(1) AIA "
+                "simplification if the enterprise has no partner or linked enterprises. Wording "
+                "only: never the tier or the result. Unset (null): not stated.",
+            ),
         ],
     ),
     (
@@ -196,7 +206,11 @@ FIELD_GROUPS: list[tuple[str, list[tuple[str, str]]]] = [
     (
         "High-risk screens (Art. 6 AIA)",
         [
-            ("annex_i_safety_component", "Art. 6(1)(a): product or safety component."),
+            (
+                "annex_i_safety_component",
+                "Art. 6(1)(a): product or safety component, a fact the profile states. "
+                f"{SAFETY_COMPONENT_DEFINITION}",
+            ),
             ("annex_i_third_party_assessment", "Art. 6(1)(b): third-party conformity assessment."),
             (
                 "annex_i_assessment_solely_non_health_safety",
@@ -264,6 +278,7 @@ _ENUMS: dict[str, type[StrEnum]] = {
     "annex_i_legislation": AnnexILegislation,
     "annex_i_section": AnnexISection,
     "annex_iii_area": AnnexIII,
+    "enterprise_size": EnterpriseSize,
 }
 
 
@@ -468,6 +483,15 @@ def build_intake_fixtures() -> dict:
             **extra,
         }
         cases[f"edge+later-point:{label}"] = {"answers": profile_to_answers(later)}
+    # The enterprise size, a single question whose "I don't know" writes the model default.
+    provider = profile_to_answers({"name": "x", "annex_iii_area": "III.4.a"})
+    for answer in ("sme", "smc", "other", "unknown"):
+        cases[f"edge+enterprise-size:{answer}"] = {
+            "answers": {**provider, "enterprise_size": answer}
+        }
+    cases["edge+enterprise-size:missing"] = {
+        "answers": {k: v for k, v in provider.items() if k != "enterprise_size"}
+    }
     # Unicode digits and whitespace beyond ASCII: str.strip() and String.prototype.trim()
     # remove different sets, so both interpreters trim ASCII whitespace only.
     unicode_numbers = ("\u0661\u0662", "\uff11\uff12", "\ufeff5", "\xa05", "5\u2028", "\u30005")

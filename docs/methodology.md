@@ -148,14 +148,17 @@ as not used (`HIGHRISK.6.1.facts_unused`). Art. 6(1a) applies "for the
 purposes of this Regulation", so a system it takes out of the safety
 components is not treated as covered by Annex I, Section A legislation for the
 Art. 43(3) conformity route either. Art. 6(1c) concerns only Art. 6(1)(b), so
-it leaves the product covered by that legislation, but off the route the
-section is not used, so whether Art. 43(3), last subparagraph (Section A only)
-applies stays open (`transitions.annex_i_section_open_for_art_43`). The report
+it leaves the product covered by that legislation, as does a missing
+third-party assessment, but off the route the section is not used, so whether
+Art. 43(3), last subparagraph (Section A only) applies stays open
+(`transitions.annex_i_section_open_for_art_43`). The report
 fails closed both ways: in Annex III points 2 to 8 it keeps the Art. 44 item
 for review instead of the Art. 43(2) route, and in point 1 it states the
 Art. 43(1) choice (Annex VII with a notified body unless harmonised standards
 or common specifications are applied) on the condition that the product is not
-covered by Section A legislation. Literal reading of Art. 6(1a)-(1c) and
+covered by Section A legislation, and the Art. 43(3) procedure on the
+condition that it is, without the Art. 6(1) classification sentence, which the
+engine has not made off the route. Literal reading of Art. 6(1a)-(1c) and
 Art. 43(3) AIA; confirm with counsel. The defaults (false, null, false) leave every
 earlier profile with the same result.
 
@@ -273,8 +276,9 @@ Every duty is written once, as an item of `obligation_graph`, the product
 surface for review workflows. `obligations` lists the same duties in the same
 order for compatibility: the article, actor and requirement of each graph
 item, with a title, apart from the Art. 50 items, which
-`transparency_obligations` lists, and four review tasks that state no duty of
-the provider: Arts. 40 and 42 (presumptions of conformity), Art. 44
+`transparency_obligations` lists, and five review tasks that state no duty of
+the provider: Arts. 40 and 42 (presumptions of conformity), Art. 42(3) (the
+Cyber Resilience Act presumption for Art. 15 cybersecurity), Art. 44
 (certificates of notified bodies) and Art. 56 (codes of practice, addressed to
 the AI Office and the Board). The graph keeps them
 (`obligation_graph.GRAPH_ONLY_ITEMS`). Art. 41 is listed with its Art. 41(5)
@@ -684,9 +688,9 @@ or common specifications were applied for the Section 2 requirements, Annex
 VII otherwise; an unsettled Annex III point gets the same sentence as a
 condition, and a product under Annex I, Section A legislation, which follows
 that legislation's procedure (Art. 43(3), last subparagraph), does not. Off the
-Art. 6(1) route under Art. 6(1c) the section is not used, so the sentence is
-stated on the condition that the product is not covered by Section A
-legislation (see the Art. 6(1a) to (1c) paragraph; literal reading, confirm
+Art. 6(1) route, under Art. 6(1c) or for want of a third-party assessment, the
+section is not used, so the sentence is stated on the condition that the
+product is not covered by Section A legislation (see the Art. 6(1a) to (1c) paragraph; literal reading, confirm
 with counsel). The
 Decision is not in the report's source manifest, whose `binding_level_1`
 status covers the AI Act and its amendments only. Fixture:

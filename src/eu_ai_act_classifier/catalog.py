@@ -9,7 +9,7 @@ provision a reviewer can open.
 from __future__ import annotations
 
 from .citations import Citation, cite
-from .models import AnnexIII, Obligation, ProhibitedPractice, RiskTier, Role
+from .models import AnnexIII, EnterpriseSize, Obligation, ProhibitedPractice, RiskTier, Role
 
 # Article labels other modules match on. Use these constants, not copies of the
 # string, so a wording change cannot silently break the match.
@@ -485,6 +485,97 @@ def public_authority_registration_requirement(
     return requirement
 
 
+# Art. 27(4) and (5) AIA as replaced by Regulation (EU) 2026/1744, Art. 1, point (13)
+# (VERIFIED ledger row). The Art. 27 graph item and the FRIA draft (artifacts.py) both
+# state them.
+ART_27_DPIA_NOTE = (
+    "Where an obligation in Art. 27 is already met through a data protection impact "
+    "assessment under Art. 35 of Regulation (EU) 2016/679 or Art. 27 of Directive (EU) "
+    "2016/680, the deployer may include cross-references to the relevant sections of that "
+    "assessment, or relevant parts of it, in the fundamental rights impact assessment "
+    "(Art. 27(4) AIA)."
+)
+ART_27_TEMPLATE_NOTE = (
+    "The AI Office develops a questionnaire template, including through an automated tool, "
+    "to facilitate compliance with Art. 27 in a simplified manner; where relevant, it allows "
+    "those cross-references (Art. 27(5) AIA)."
+)
+# Art. 10(1) and (6) AIA as replaced, and Art. 4a(1) AIA as inserted, by Regulation (EU)
+# 2026/1744, Art. 1, points (9) and (6) (VERIFIED ledger rows). Point (9)(b) deletes
+# Art. 10(5), whose subject (special categories of personal data for bias detection and
+# correction) is now in Art. 4a, so the item names Art. 4a and not the deleted paragraph.
+ART_10_REQUIREMENT = (
+    "Apply data governance to training, validation and testing data sets. A system that "
+    "uses techniques involving the training of AI models with data is developed on training, "
+    "validation and testing data sets that meet the quality criteria in Art. 10(2) to (4) "
+    "and in Art. 4a(1) AIA whenever such data sets are used (Art. 10(1) AIA); for a system "
+    "not using techniques involving the training of AI models, those provisions apply only "
+    "to the testing data sets (Art. 10(6) AIA). To the extent strictly necessary for bias "
+    "detection and correction under Art. 10(2), points (f) and (g), the provider may "
+    "exceptionally process special categories of personal data, subject to appropriate "
+    "safeguards and to all the conditions in Art. 4a(1), points (a) to (f) (Art. 4a(1) AIA)."
+)
+
+# The SME and SMC simplifications: Art. 3(14a) and (14b) AIA as inserted, and Art. 11(1),
+# second subparagraph, Art. 17(2) and Art. 63(1) AIA as replaced, by Regulation (EU)
+# 2026/1744, Art. 1, points (4)(b), (10), (11) and (26) (VERIFIED ledger rows of
+# 23 December 2026). The profile states enterprise_size; the engine does not apply the
+# definitions, and the texts change wording only, never a tier or a disposition.
+ENTERPRISE_SIZE_STATED: dict[EnterpriseSize, str] = {
+    EnterpriseSize.SME: (
+        "The profile states that the provider is an SME: a micro, small or medium-sized "
+        "enterprise as defined in Article 2 of the Annex to Recommendation 2003/361/EC "
+        "(Art. 3(14a) AIA)."
+    ),
+    EnterpriseSize.SMC: (
+        "The profile states that the provider is an SMC: a small mid-cap enterprise as "
+        "defined in point (2) of the Annex to Recommendation (EU) 2025/1099 (Art. 3(14b) AIA)."
+    ),
+}
+ART_11_SIMPLIFIED_NOTE = (
+    "SMEs, including start-ups, and SMCs, may provide the elements of the technical "
+    "documentation specified in Annex IV in a simplified manner; a provider that opts to do "
+    "so shall use the simplified technical documentation form the Commission establishes, "
+    "and notified bodies shall accept the form for the purposes of the conformity "
+    "assessment (Art. 11(1), second subparagraph, AIA)."
+)
+ART_17_PROPORTIONATE_NOTE = (
+    "The implementation of the quality management system shall be proportionate to the size "
+    "of the provider\u2019s organisation, in particular, if the provider is an SME, including a "
+    "start-up, or an SMC; the provider shall, in any event, respect the degree of rigour and "
+    "the level of protection required to ensure the compliance of its high-risk AI systems "
+    "with Regulation (EU) 2024/1689 (Art. 17(2) AIA)."
+)
+# Art. 63(1) AIA names SMEs, including start-ups (no longer microenterprises), without
+# partner or linked enterprises. The profile cannot establish that, so the text states it
+# as a condition, for an SME only.
+ART_63_1_CONDITION = (
+    "If the enterprise does not have partner enterprises or linked enterprises within the "
+    "meaning of Recommendation 2003/361/EC, it may comply with certain elements of the "
+    "quality management system required by Art. 17 in a simplified manner. The Commission "
+    "develops guidelines on the elements of the quality management system which may be "
+    "complied with in a simplified manner considering the needs of SMEs, without affecting "
+    "the level of protection or the need for compliance with the requirements in respect of "
+    "high-risk AI systems (Art. 63(1) AIA). The profile does not state whether it has "
+    "partner or linked enterprises. Literal reading of Art. 63(1) AIA; confirm with counsel."
+)
+
+
+def enterprise_size_requirement(article: int, requirement: str, size: EnterpriseSize | None) -> str:
+    """The Art. 11 or Art. 17 requirement with the SME or SMC simplification the profile's
+    ``size`` opens; any other article, "other" or no size keeps ``requirement`` as it is."""
+
+    stated = ENTERPRISE_SIZE_STATED.get(size) if size is not None else None
+    if stated is None or article not in (11, 17):
+        return requirement
+    if article == 11:
+        return f"{requirement} {stated} {ART_11_SIMPLIFIED_NOTE}"
+    notes = [ART_17_PROPORTIONATE_NOTE]
+    if size is EnterpriseSize.SME:
+        notes.append(ART_63_1_CONDITION)
+    return " ".join([requirement, stated, *notes])
+
+
 # Arts. 9 to 15 AIA (Chapter III, Section 2): article number, requirement and evidence
 # artifact of each provider duty. The titles are in DUTY_TITLES.
 HIGH_RISK_SECTION_2_DUTIES: tuple[tuple[int, str, str], ...] = (
@@ -495,7 +586,7 @@ HIGH_RISK_SECTION_2_DUTIES: tuple[tuple[int, str, str], ...] = (
     ),
     (
         10,
-        "Apply data governance to training, validation and testing data sets.",
+        ART_10_REQUIREMENT,
         "Data governance record.",
     ),
     (

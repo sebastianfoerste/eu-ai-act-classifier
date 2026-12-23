@@ -22,7 +22,15 @@ from ..catalog import (
     section_b_annex_iii_flag,
 )
 from ..citations import ART_2_13, ART_6_1A, ART_6_1B, ART_6_1C, Citation
-from ..models import AnnexIII, AnnexILegislation, AnnexISection, Finding, RiskTier, Severity
+from ..models import (
+    SAFETY_COMPONENT_DEFINITION,
+    AnnexIII,
+    AnnexILegislation,
+    AnnexISection,
+    Finding,
+    RiskTier,
+    Severity,
+)
 from ..transitions import (
     ART_6_1A_1C_READING,
     annex_i_asserted,
@@ -126,6 +134,12 @@ _ANNEX_I_SECTION_NOTE: dict[AnnexISection | None, str] = {
         f"{SECTION_B_PROVISIONS} (Art. 2(2) AIA)."
     ),
 }
+# Art. 3(14) AIA as replaced by Regulation (EU) 2026/1744, Art. 1, point (4)(a): stated on
+# the route, not applied. annex_i_safety_component stays a characterised fact.
+_SAFETY_COMPONENT_NOTE = (
+    f"{SAFETY_COMPONENT_DEFINITION} The profile states annex_i_safety_component as a fact; "
+    "the classifier does not apply the definition."
+)
 # C8: Regulation (EU) 2026/1744 sets no later date for Art. 1, point (41), so the move applies
 # from its entry into force (Art. 4: the third day following publication on 24 July 2026).
 _MACHINERY_NOTE = (
@@ -216,7 +230,7 @@ def evaluate(profile) -> GateOutput:
         out.tier_vote = RiskTier.HIGH
         detail = (
             "Safety component of, or itself, a product covered by Annex I harmonisation "
-            "legislation requiring third-party conformity assessment. "
+            f"legislation requiring third-party conformity assessment. {_SAFETY_COMPONENT_NOTE} "
             f"{_ANNEX_I_SECTION_NOTE[profile.effective_annex_i_section]}"
         )
         if profile.annex_i_legislation is AnnexILegislation.MACHINERY:

@@ -5,6 +5,162 @@ pull requests.
 
 ## Unreleased
 
+### Remaining Regulation (EU) 2026/1744 coverage gaps
+
+Wording only: no tier, disposition or listed obligation changes for any
+existing profile, and no golden report changes.
+
+#### Added
+
+- The definition of safety component in Art. 3(14) AIA, as replaced by
+  Regulation (EU) 2026/1744, Art. 1, point (4), is stated in the description
+  of `annex_i_safety_component`, the hint of its intake question, the
+  playground field guide and the `HIGHRISK.6.1` finding on the Annex I route
+  (`models.SAFETY_COMPONENT_DEFINITION`). The field stays a fact the profile
+  states; the classifier does not apply the definition.
+- A review task for the Cyber Resilience Act presumption in Art. 42(3) AIA
+  (Art. 1, point (18)): the graph item `high-risk.provider.42.3`, after the
+  Art. 42 item in every Chapter III provider graph, `review_required`, dated
+  like the other Section 5 items and, like the Arts. 40, 42 and 44 items, not
+  listed in `report.obligations` (`GRAPH_ONLY_ITEMS`).
+- The FRIA draft (`--artifact fria`) states the Art. 27(4) cross-references
+  to a data protection impact assessment and the Art. 27(5) questionnaire
+  template.
+- Six VERIFIED ledger rows quote the pinned Official Journal text for
+  Art. 3(14), Art. 4a(1) with Art. 10(1) and (6), Art. 25(2) and (4),
+  Art. 27(4) and (5), Art. 42(3) and Art. 43(3); `tests/test_omnibus_gaps.py`
+  checks every quoted fragment against the snapshot, and
+  `tests/legal/fixtures/art40_art43_1_harmonised_standards.json` has three new
+  Art. 43(3) cases.
+- The SME and SMC simplifications (Art. 1, points (4)(b), (10), (11) and
+  (26)), on the owner's decision of 22 December 2026: a new optional profile
+  field `enterprise_size` (`sme`, `smc` or `other`; default null, so no
+  existing profile changes) states the provider's size under Art. 3(14a) and
+  (14b) AIA, whose definitions its description quotes. With `sme` or `smc` the
+  Art. 11 item and the Annex IV checklist name the simplified technical
+  documentation form (Art. 11(1), second subparagraph) and the Art. 17 item
+  the proportionality for SMEs, including start-ups, and SMCs (Art. 17(2));
+  with `sme` the Art. 17 item also states the Art. 63(1) simplification on the
+  condition that the enterprise has no partner or linked enterprises (literal
+  reading, confirm with counsel). With null or `other` the wording is
+  unchanged. No value changes a tier, a disposition, a finding, an open
+  question or a review status. The Art. 99 penalties (point (38)) stay out of
+  scope.
+- The intake asks `enterprise_size` of a provider on a high-risk route that is
+  not a Section B product without an Annex III area, after the value-chain
+  question. It is the first wording-only question (`"wording_only": true` in
+  `intake.json`): "I don't know" writes null and is not routed to review, the
+  check-answers text and the wizard say so, and a profile that leaves the size
+  null opens with "I don't know" selected. `tests/test_intake.py` checks on
+  its grids that no answer to it changes anything but the requirement texts.
+  The cockpit has a select for it; `labels.json` has the `enterprise_size`
+  namespace.
+- Four VERIFIED ledger rows quote the pinned Official Journal text for
+  Art. 3(14a) and (14b), Art. 11(1), second subparagraph, Art. 17(2) and
+  Art. 63(1); `tests/test_enterprise_size.py` checks every quoted fragment
+  against the snapshot and each item's wording with `sme`, `smc`, `other` and
+  null.
+
+#### Changed
+
+- The Art. 10 item states Art. 10(1) and (6) as replaced by Art. 1,
+  point (9), and the Art. 4a(1) conditions for special categories of personal
+  data in bias detection and correction (Art. 1, point (6)); it does not cite
+  the deleted Art. 10(5).
+- The Art. 25 item states the initial provider's cooperation duties under
+  Art. 25(2) and the written-agreement duty under Art. 25(4), first
+  subparagraph, which now also covers a third party supplying an AI model
+  (Art. 1, point (12)). The Art. 99(4)(da) fines stay out of scope.
+- The Art. 27 item states the Art. 27(4) DPIA cross-references and the
+  Art. 27(5) AI Office template (Art. 1, point (13)).
+- The Art. 43 item states the Art. 43(3) procedure (Art. 1, point (19)): the
+  sectoral procedure with the Section 2 requirements as part of it, the
+  Art. 17 quality management system assessment with the Annex VII points, the
+  condition on the no-third-party option, and that an Art. 6(1)
+  classification does not affect the choice of procedure or by itself
+  require a third-party procedure. It is stated without a condition for a
+  Section A product on the Art. 6(1) route, and on the condition that the
+  legislation is in Section A where none is named or the system is off the
+  route, followed by `Literal reading of Art. 43(3) AIA; confirm with
+  counsel.`; not for a Section B product on the route or a system Art. 6(1a)
+  takes out. Off the route the engine has not classified the system under
+  Art. 6(1), so the Art. 6(1) classification sentence is left out there
+  (`obligation_graph._ART_43_3_OFF_ROUTE`). For a system on the Art. 6(1)
+  route, and under Art. 6(1c), the last-subparagraph logic is unchanged.
+- The Art. 43(1) choice for an Annex III, point 1 system is stated on the
+  condition that the product is not covered by Annex I, Section A legislation
+  wherever the system is covered by Annex I legislation but off the Art. 6(1)
+  route, not only under Art. 6(1c): also for want of a third-party conformity
+  assessment, where the item used to state only `Complete the applicable
+  conformity assessment.` (`transitions.annex_i_section_open_for_art_43`).
+  Such a system thus no longer reads as following Section A legislation's
+  own procedure under the last subparagraph of Art. 43(3) (literal reading,
+  confirm with counsel). The condition now reads
+  `(Art. 43(3) AIA; off the Art. 6(1) route the section is not used)`.
+- `docs/omnibus-coverage.md` lists points (4) (Art. 3(14a) and (14b)), (6),
+  (9), (10), (11), (12), (13), (19) and (26) as encoded and points (4)
+  (Art. 3(14)) and (18) as flagged for review; point (12) is stated only in
+  the value-chain item, so Art. 25(4) for a high-risk provider without an
+  Art. 25(1) trigger, and Art. 25(2) for an initial provider, are recorded as
+  a gap. Its "Gaps in one place" keeps that limit and the reach of Art. 6(1a)
+  to Annex III, point 2, each with its reason.
+- The classification packet, the sample output and dossier, the worked
+  examples, `CASE_STUDY.md`, `docs/demo.png`, the schemas, `fields.json`,
+  `intake.json` and the playground wheel are regenerated.
+
+#### Upgrade notes
+
+- Changed requirement strings, for clients that match them:
+  - Art. 10 (`high-risk.provider.10`): was `Apply data governance to
+    training, validation and testing data sets.`; now begins with that
+    sentence and continues with Art. 10(1), Art. 10(6) and Art. 4a(1)
+    (`catalog.ART_10_REQUIREMENT`).
+  - Art. 25 (`high-risk.value-chain.25`): was `Assess whether a name or
+    trademark, a substantial modification or a changed intended purpose
+    makes the operator a provider (Art. 25(1)).`; now begins with that
+    sentence and continues with Art. 25(2) and (4)
+    (`obligation_graph._ART_25_REQUIREMENT`).
+  - Art. 27 (`high-risk.deployer.27`): was `Perform and maintain a
+    fundamental rights impact assessment before first use.`; now followed by
+    `catalog.ART_27_DPIA_NOTE` and `catalog.ART_27_TEMPLATE_NOTE`.
+  - Art. 43 (`high-risk.provider.43`): `Complete the applicable conformity
+    assessment.` is now followed by the Art. 43(3) procedure wherever
+    Section A is not ruled out (Annex I profiles only; no bundled example
+    changes): `obligation_graph._ART_43_3_SECTION_A` on the Art. 6(1) route,
+    `obligation_graph._ART_43_3_OFF_ROUTE` off it, each conditional variant
+    followed by `Literal reading of Art. 43(3) AIA; confirm with counsel.`
+    For an Annex III, point 1 system off the Art. 6(1) route, the Art. 43(1)
+    condition was `(Art. 43(3) AIA; off the Art. 6(1) route under Art. 6(1c)
+    the section is not used)` and is now `(Art. 43(3) AIA; off the Art. 6(1)
+    route the section is not used)`; without a third-party assessment the
+    item now has the Art. 43(1) sentence as well.
+  - The `HIGHRISK.6.1` finding detail adds the Art. 3(14) definition after its
+    first sentence, and the FRIA draft's DPIA checklist line is followed by
+    the Art. 27(4) note and a new line for the Art. 27(5) template.
+- Every Chapter III provider graph has one more item,
+  `high-risk.provider.42.3`, which is `review_required`; it is not in
+  `report.obligations`, so obligation counts are unchanged. Graph item counts
+  and review counts go up by one.
+- The `annex_i_safety_component` field now has a description in the profile
+  schema; its type and default are unchanged.
+- New optional input field `enterprise_size` (default null). Profiles without
+  it give the same report. Changed requirement strings where it is `sme` or
+  `smc`, for clients that match them:
+  - Art. 11 (`high-risk.provider.11`), and the Art. 11 obligation:
+    `Draw up technical documentation (Annex IV) before placing on the
+    market.` is followed by the size sentence
+    (`catalog.ENTERPRISE_SIZE_STATED`) and `catalog.ART_11_SIMPLIFIED_NOTE`.
+  - Art. 17 (`high-risk.provider.17`), and the Art. 17 obligation: `Put in
+    place a quality management system.` is followed by the size sentence and
+    `catalog.ART_17_PROPORTIONATE_NOTE`, and for `sme` also by
+    `catalog.ART_63_1_CONDITION`.
+  - The Annex IV checklist (`--artifact annex-iv-checklist`) has one more
+    line, `Record whether the provider opts to provide the Annex IV elements
+    in a simplified manner.` followed by the Art. 11 note.
+- Intake clients: a question may carry `"wording_only": true`; its unknown
+  policy `{"value": null}` writes the model default and is not routed to
+  review.
+
 ### Art. 6(1a) to (1c) as facts
 
 #### Added

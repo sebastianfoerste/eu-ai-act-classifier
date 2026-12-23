@@ -15,6 +15,8 @@ from .catalog import (
     ART_2_2,
     ART_4,
     ART_26_8,
+    ART_27_DPIA_NOTE,
+    ART_27_TEMPLATE_NOTE,
     ART_49,
     ART_49_2,
     ART_49_3,
@@ -28,6 +30,7 @@ from .catalog import (
     ai_literacy_applies,
     ai_literacy_listed_requirement,
     ai_literacy_roles,
+    enterprise_size_requirement,
     eu_database_registration_applies,
     national_registration_for_public_authority_deployer,
     public_authority_registration_applies,
@@ -55,6 +58,7 @@ from .citations import (
 )
 from .models import (
     AnnexIII,
+    AnnexISection,
     Obligation,
     ObligationGraphItem,
     ReviewStatus,
@@ -67,6 +71,8 @@ from .rules.base import on_or_after
 from .transitions import (
     ANNEX_X_CARVE_OUT,
     ART_6_1A_1C_READING,
+    annex_i_assessment_other_risks_only,
+    annex_i_route,
     annex_i_section_open_for_art_43,
     before,
     chapter_iii_date,
@@ -99,6 +105,70 @@ _ART_40_REQUIREMENT = (
     "presumption for Art. 17 is for review."
 )
 _ART_43_REQUIREMENT = "Complete the applicable conformity assessment."
+# Art. 43(3) AIA as replaced by Regulation (EU) 2026/1744, Art. 1, point (19), first and
+# third subparagraphs (VERIFIED ledger row). The last subparagraph is applied in
+# _internal_control_route and _art_43_requirement.
+_ART_43_3_PROCEDURE = (
+    "the provider follows the conformity assessment procedure required under that "
+    "legislation; the requirements in Chapter III, Section 2 apply and are part of that "
+    "assessment, and the Art. 17 quality management system is also assessed, with "
+    "Annex VII, points 3, 4.3, 4.4 and 4.5, the fifth paragraph of point 4.6 and point 5 "
+    "applying. Where that legislation gives the manufacturer an option to rely on a "
+    "conformity assessment that does not involve a third party, provided that it has "
+    "applied harmonised standards, the manufacturer may use that option only if it has also "
+    "applied harmonised standards or, where applicable, common specifications referred to in "
+    "Art. 41, covering all requirements in Chapter III, Section 2."
+)
+# On the Art. 6(1) route: the third subparagraph's Art. 6(1) classification sentence.
+_ART_43_3_SECTION_A = (
+    f"{_ART_43_3_PROCEDURE} The classification of the "
+    "product as a high-risk AI system under Art. 6(1) "
+    "does not affect the choice of conformity assessment procedure that legislation gives the "
+    "manufacturer, and the manufacturer is not required to choose a procedure involving "
+    "third-party conformity assessment only because the product includes a high-risk AI "
+    "system as a safety component, if that legislation does not require it (Art. 43(3) AIA)."
+)
+# Off the Art. 6(1) route the engine has not classified the system under Art. 6(1), so the
+# Art. 6(1) classification sentence is left out and the last sentence of the third
+# subparagraph stands alone.
+_ART_43_3_OFF_ROUTE = (
+    f"{_ART_43_3_PROCEDURE} The manufacturer is not required to choose a procedure involving "
+    "third-party conformity assessment only because the product includes a high-risk AI "
+    "system as a safety component, if that legislation does not require it (Art. 43(3) AIA)."
+)
+# Where the section is not given or not used, the procedure is stated on a condition.
+_ART_43_3_READING = "Literal reading of Art. 43(3) AIA; confirm with counsel."
+# Art. 42(3) AIA, added by Regulation (EU) 2026/1744, Art. 1, point (18) (VERIFIED ledger
+# row). A presumption like Art. 42(1) and (2), so a review task (GRAPH_ONLY_ITEMS). No profile
+# field records the Cyber Resilience Act's scope or its Art. 12(1) conditions.
+_ART_42_3_REQUIREMENT = (
+    "Check whether the system falls within the scope of Regulation (EU) 2024/2847 (Cyber "
+    "Resilience Act) and fulfils the conditions in Art. 12(1) of that Regulation; if it does, "
+    "it is deemed to comply with the cybersecurity requirements in Art. 15 AIA "
+    "(Art. 42(3) AIA). The profile records neither, so this is for review."
+)
+# Art. 25(2) and Art. 25(4), first subparagraph, AIA as replaced by Regulation (EU)
+# 2026/1744, Art. 1, point (12) (VERIFIED ledger row). The fines Art. 99(4)(da) attaches to
+# a breach are outside the classifier's scope.
+_ART_25_REQUIREMENT = (
+    "Assess whether a name or trademark, a substantial modification or a changed intended "
+    "purpose makes the operator a provider (Art. 25(1)). Where it does, the initial provider "
+    "is no longer considered to be a provider of that specific AI system; it closely "
+    "cooperates with the new provider, makes available the necessary information and "
+    "provides the reasonably expected technical access and other assistance, including, "
+    "where relevant, technical documentation sufficient to assess compliance with the "
+    "requirements laid down in Art. 16, information about known limitations and failure "
+    "modes, and targeted technical access, including for testing and validation. This does "
+    "not apply where the initial provider has clearly specified that its AI system is not to "
+    "be changed into a high-risk AI system (Art. 25(2) AIA). The provider of a high-risk AI "
+    "system and a third party that supplies an AI system, AI model, tools, services, "
+    "components or processes used or integrated in it specify, by written agreement, the "
+    "necessary information, capabilities, technical access and other assistance based on "
+    "the generally acknowledged state of the art; this does not apply to third parties "
+    "making tools, services, processes or components, other than general-purpose AI models, "
+    "accessible to the public under a free and open-source licence (Art. 25(4), first "
+    "subparagraph, AIA)."
+)
 _CHAPTER_IX = "Chapter IX"
 _ART_111_3_NOTE = (
     "Art. 111(3) AIA: providers of general-purpose AI models placed on the market before "
@@ -173,7 +243,7 @@ def build_obligation_graph(
                         "FRIA trigger under Art. 27(1) AIA.",
                         (
                             "Perform and maintain a fundamental rights impact assessment "
-                            "before first use."
+                            f"before first use. {ART_27_DPIA_NOTE} {ART_27_TEMPLATE_NOTE}"
                         ),
                         "Draft FRIA and notification record.",
                         application_date,
@@ -272,10 +342,7 @@ def build_obligation_graph(
                         "Substantial modification or market placement under own name or "
                         "trademark is asserted."
                     ),
-                    (
-                        "Assess whether a name or trademark, a substantial modification or a "
-                        "changed intended purpose makes the operator a provider (Art. 25(1))."
-                    ),
+                    _ART_25_REQUIREMENT,
                     "Value-chain responsibility assessment.",
                     application_date,
                     ReviewStatus.REVIEW_REQUIRED,
@@ -335,17 +402,19 @@ def build_obligation_graph(
 
 
 # Graph items that are review tasks, not duties, so ``report.obligations`` leaves them
-# out. Arts. 40(1) and 42 grant a presumption of conformity; Art. 44 governs the
-# certificates notified bodies issue; Art. 56 addresses the AI Office and the Board. The
-# provider's duty to show compliance by other means is in Art. 53(4) and Art. 55(2), third
-# sentence each, which the gpai.provider.53.4 and gpai.provider.55.2 items state. Art. 41
-# stays listed: Art. 41(5) puts a duty on a provider of a high-risk AI system or of a
-# general-purpose AI model that does not follow common specifications, so both the
-# high-risk.provider.41 and the gpai.provider.41 items are listed.
+# out. Arts. 40(1) and 42, including Art. 42(3) for the Cyber Resilience Act, grant a
+# presumption of conformity; Art. 44 governs the certificates notified bodies issue;
+# Art. 56 addresses the AI Office and the Board. The provider's duty to show compliance by
+# other means is in Art. 53(4) and Art. 55(2), third sentence each, which the
+# gpai.provider.53.4 and gpai.provider.55.2 items state. Art. 41 stays listed: Art. 41(5)
+# puts a duty on a provider of a high-risk AI system or of a general-purpose AI model that
+# does not follow common specifications, so both the high-risk.provider.41 and the
+# gpai.provider.41 items are listed.
 GRAPH_ONLY_ITEMS = frozenset(
     {
         "high-risk.provider.40",
         "high-risk.provider.42",
+        "high-risk.provider.42.3",
         "high-risk.provider.44",
         "gpai.provider.56",
     }
@@ -423,7 +492,7 @@ def _high_risk_provider_graph(
                 f"Art. {article} AIA",
                 Role.PROVIDER,
                 "Provider of a high-risk AI system.",
-                requirement,
+                enterprise_size_requirement(article, requirement, profile.enterprise_size),
                 evidence_artifact,
                 application_date,
             )
@@ -448,7 +517,9 @@ def _high_risk_provider_graph(
             "Art. 17 AIA",
             Role.PROVIDER,
             "Provider of a high-risk AI system.",
-            "Put in place a quality management system.",
+            enterprise_size_requirement(
+                17, "Put in place a quality management system.", profile.enterprise_size
+            ),
             "Quality management system file.",
             application_date,
         ),
@@ -528,6 +599,15 @@ def _high_risk_provider_graph(
             "Use of standards or specifications for presumption of conformity.",
             "Map implemented controls to standards, specifications or alternative evidence.",
             "Presumption of conformity mapping.",
+            _SECTION_5,
+            application_date,
+        ),
+        _undeferred_item(
+            "high-risk.provider.42.3",
+            "Art. 42(3) AIA",
+            "High-risk AI system that may fall within the scope of Regulation (EU) 2024/2847.",
+            _ART_42_3_REQUIREMENT,
+            "Cyber Resilience Act presumption record.",
             _SECTION_5,
             application_date,
         ),
@@ -1209,16 +1289,17 @@ _ANNEX_III_POINT_1 = {
 }
 
 
-# Off the Art. 6(1) route because of Art. 6(1c) alone, the section is not used, so the
-# report does not know whether Art. 43(3), last subparagraph (Section A only) applies.
+# Off the Art. 6(1) route the section is not used, so the report does not know whether
+# Art. 43(3), last subparagraph (Section A only) applies.
 _SECTION_OPEN_CONDITION = (
     "the product is not covered by Annex I, Section A legislation (Art. 43(3) AIA; off the "
-    "Art. 6(1) route under Art. 6(1c) the section is not used)"
+    "Art. 6(1) route the section is not used)"
 )
 
 
 def _art_43_requirement(profile: SystemProfile) -> str:
-    """The Art. 43 item, with the Art. 43(1) AIA choice for an Annex III, point 1 system.
+    """The Art. 43 item, with the Art. 43(1) AIA choice for an Annex III, point 1 system
+    and the Art. 43(3) AIA procedure for a product under Annex I, Section A legislation.
 
     Art. 43(1) lets such a provider choose internal control (Annex VI) only where it has
     applied harmonised standards or common specifications for the Section 2 requirements,
@@ -1227,25 +1308,32 @@ def _art_43_requirement(profile: SystemProfile) -> str:
     follows that legislation's procedure (Art. 43(3), last subparagraph, as replaced by
     Regulation (EU) 2026/1744, Art. 1, point (19)), as _internal_control_route reads it.
     A system that Art. 6(1a) AIA takes out of the safety components is not covered that
-    way (transitions.covered_by_annex_i). Art. 6(1c) leaves the product covered, but off
-    the route its section is not used, so the sentence applies on the condition that the
-    legislation is not in Section A (transitions.annex_i_section_open_for_art_43; fail
-    closed; literal reading, confirm with counsel).
+    way (transitions.covered_by_annex_i). Off the Art. 6(1) route, under Art. 6(1c) or for
+    want of a third-party assessment, the product stays covered, but its section is not
+    used, so the sentence applies on the condition that the legislation is not in
+    Section A (transitions.annex_i_section_open_for_art_43; fail closed; literal reading,
+    confirm with counsel).
+
+    The Art. 43(3) procedure (_section_a_procedure) is stated wherever the item does not
+    rule Section A out: without a condition for a Section A product on the Art. 6(1) route,
+    on the condition that the legislation is in Section A otherwise.
     """
 
+    section_a = _section_a_procedure(profile)
     area = profile.annex_iii_area
     if area not in _ANNEX_III_POINT_1 and area is not AnnexIII.UNSURE:
-        return _ART_43_REQUIREMENT
+        return f"{_ART_43_REQUIREMENT}{section_a}"
     section_open = annex_i_section_open_for_art_43(profile)
     if covered_by_annex_i(profile) and not section_b_product(profile) and not section_open:
-        return _ART_43_REQUIREMENT
+        return f"{_ART_43_REQUIREMENT}{section_a}"
     conditions = ["the system falls in Annex III, point 1"] if area is AnnexIII.UNSURE else []
     if section_open:
         conditions.append(_SECTION_OPEN_CONDITION)
     scope = (
         f"If {' and '.join(conditions)}, internal" if conditions else "Annex III, point 1: internal"
     )
-    reading = f" {ART_6_1A_1C_READING}" if section_open else ""
+    off_1c = section_open and annex_i_assessment_other_risks_only(profile)
+    reading = f" {ART_6_1A_1C_READING}" if off_1c else ""
     return (
         f"{_ART_43_REQUIREMENT} {scope} control (Annex VI) is open only where the provider has "
         "applied harmonised standards or, where applicable, common specifications in "
@@ -1253,7 +1341,36 @@ def _art_43_requirement(profile: SystemProfile) -> str:
         "exist, or the provider has applied only part of a harmonised standard, Annex VII "
         "applies, with a notified body (Art. 43(1) AIA). Interpretation (S2): "
         f"{EN_18286} is a quality management system standard and does not by its title cover "
-        f"the Section 2 requirements, so applying it alone does not open Annex VI.{reading}"
+        f"the Section 2 requirements, so applying it alone does not open Annex VI.{section_a}"
+        f"{reading}"
+    )
+
+
+def _section_a_procedure(profile: SystemProfile) -> str:
+    """Art. 43(3) AIA, first and third subparagraphs, as a sentence for the Art. 43 item,
+    or "" where the report rules Annex I, Section A out.
+
+    Stated without a condition for a Section A product on the Art. 6(1) route. Where the
+    product is covered by Annex I legislation but its section is not given, or is not used
+    because the system is off the Art. 6(1) route (the section only sorts an Art. 6(1)
+    product), it is stated on the condition that the legislation is in Section A, as a
+    literal reading. Off the route the engine has not classified the system under
+    Art. 6(1), so the Art. 6(1) classification sentence is left out. A Section B product
+    on the route, and a system that Art. 6(1a) AIA takes out of the safety components
+    (transitions.covered_by_annex_i), get no sentence.
+    """
+
+    if not covered_by_annex_i(profile) or section_b_product(profile):
+        return ""
+    if annex_i_route(profile) and profile.effective_annex_i_section is AnnexISection.SECTION_A:
+        return f" For a product covered by Annex I, Section A legislation, {_ART_43_3_SECTION_A}"
+    if annex_i_route(profile):
+        why, text = "the Annex I legislation is not named", _ART_43_3_SECTION_A
+    else:
+        why, text = "off the Art. 6(1) route the section is not used", _ART_43_3_OFF_ROUTE
+    return (
+        f" If the product is covered by Annex I, Section A legislation ({why}), {text} "
+        f"{_ART_43_3_READING}"
     )
 
 

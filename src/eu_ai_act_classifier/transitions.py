@@ -163,17 +163,13 @@ def section_b_product(profile: SystemProfile) -> bool:
 
 
 def annex_i_section_open_for_art_43(profile: SystemProfile) -> bool:
-    """Off the Art. 6(1) route only because of Art. 6(1c) AIA. Art. 6(1c) concerns only the
-    condition in Art. 6(1)(b), so the product stays covered by Annex I legislation
-    (covered_by_annex_i), but off the route the section is not used, so whether that
-    legislation is in Section A, which decides Art. 43(3) AIA, stays open. Literal reading
-    of Art. 6(1a)-(1c) and Art. 43(3) AIA; confirm with counsel."""
+    """Covered by Annex I legislation (covered_by_annex_i) but off the Art. 6(1) route: under
+    Art. 6(1c) AIA, which concerns only the condition in Art. 6(1)(b), or for want of a
+    third-party conformity assessment. Off the route the section is not used, so whether
+    that legislation is in Section A, which decides Art. 43(3) AIA, stays open. Literal
+    reading of Art. 6(1a)-(1c) and Art. 43(3) AIA; confirm with counsel."""
 
-    return (
-        not annex_i_route(profile)
-        and annex_i_assessment_other_risks_only(profile)
-        and covered_by_annex_i(profile)
-    )
+    return not annex_i_route(profile) and covered_by_annex_i(profile)
 
 
 def annex_i_section_unknown(profile: SystemProfile) -> bool:

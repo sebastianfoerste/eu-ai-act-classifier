@@ -180,6 +180,26 @@
           "type": "boolean",
           "default": false,
           "hint": "Value-chain obligations."
+        },
+        {
+          "name": "enterprise_size",
+          "type": "choice",
+          "default": null,
+          "hint": "Art. 3(14a) and (14b) AIA: sme or smc adds the simplified technical documentation form (Art. 11(1) AIA) and the proportionate quality management system (Art. 17(2) AIA) to the provider's items; sme also the Art. 63(1) AIA simplification if the enterprise has no partner or linked enterprises. Wording only: never the tier or the result. Unset (null): not stated.",
+          "options": [
+            {
+              "value": "sme",
+              "label": "SME (micro, small or medium-sized enterprise), including a start-up"
+            },
+            {
+              "value": "smc",
+              "label": "SMC (small mid-cap enterprise)"
+            },
+            {
+              "value": "other",
+              "label": "Neither an SME nor an SMC"
+            }
+          ]
         }
       ]
     },
@@ -301,7 +321,7 @@
           "name": "annex_i_safety_component",
           "type": "boolean",
           "default": false,
-          "hint": "Art. 6(1)(a): product or safety component."
+          "hint": "Art. 6(1)(a): product or safety component, a fact the profile states. Art. 3(14) AIA: a safety component is a component of a product or of an AI system which fulfils a safety function for that product or AI system, or the failure or malfunctioning of which endangers the health and safety of persons or property; a component fulfils a safety function where its intended purpose is to prevent or mitigate risks to health and safety of persons or property."
         },
         {
           "name": "annex_i_third_party_assessment",

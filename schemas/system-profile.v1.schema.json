@@ -189,6 +189,16 @@
       "title": "Derogation",
       "type": "object"
     },
+    "EnterpriseSize": {
+      "description": "The provider's size class for the SME and SMC simplifications of the AI Act.\n\nArt. 3, points (14a) and (14b) AIA, inserted by Regulation (EU) 2026/1744, Art. 1,\npoint (4)(b). A fact the profile states; the engine does not apply the definitions.",
+      "enum": [
+        "sme",
+        "smc",
+        "other"
+      ],
+      "title": "EnterpriseSize",
+      "type": "string"
+    },
     "ExcludedUse": {
       "description": "Common AI Act scope exclusions or carve-outs that need visible review.",
       "enum": [
@@ -523,6 +533,18 @@
       "title": "Puts Name Or Trademark On System",
       "type": "boolean"
     },
+    "enterprise_size": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EnterpriseSize"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The provider's size, a fact the profile states; the classifier does not apply the definitions. \"sme\": a micro, small or medium-sized enterprise as defined in Article 2 of the Annex to Recommendation 2003/361/EC (Art. 3(14a) AIA), including a start-up that meets that definition. \"smc\": a small mid-cap enterprise as defined in point (2) of the Annex to Recommendation (EU) 2025/1099 (Art. 3(14b) AIA). \"other\": neither. Read only for a provider of a high-risk system with Chapter III items: \"sme\" or \"smc\" adds to the Art. 11 item and the Annex IV checklist the simplified technical documentation form (Art. 11(1), second subparagraph, AIA) and to the Art. 17 item the proportionality for SMEs and SMCs (Art. 17(2) AIA); \"sme\" also adds the Art. 63(1) AIA simplification, on the condition that the enterprise has no partner or linked enterprises. Wording only: never a tier or a disposition. Null, the default: not stated; the items keep their general wording."
+    },
     "is_gpai_model": {
       "default": false,
       "title": "Is Gpai Model",
@@ -594,6 +616,7 @@
     },
     "annex_i_safety_component": {
       "default": false,
+      "description": "Art. 6(1)(a) AIA: the system is intended to be used as a safety component of a product covered by the Union harmonisation legislation in Annex I, or is itself such a product. Art. 3(14) AIA: a safety component is a component of a product or of an AI system which fulfils a safety function for that product or AI system, or the failure or malfunctioning of which endangers the health and safety of persons or property; a component fulfils a safety function where its intended purpose is to prevent or mitigate risks to health and safety of persons or property. A fact the profile states; the classifier does not apply the definition.",
       "title": "Annex I Safety Component",
       "type": "boolean"
     },

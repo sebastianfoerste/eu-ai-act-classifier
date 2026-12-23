@@ -60,11 +60,13 @@ def test_timeline_uses_published_binding_sources() -> None:
     assert any(item.source_id == "ai-act-amendment-2026-1744" for item in report.timeline)
 
 
-# Chapter III, Section 5 and Chapter IX: outside the Art. 113, point (c) deferral.
+# Chapter III, Section 5 and Chapter IX: outside the Art. 113, point (c) deferral; the
+# Art. 42(3) item (Cyber Resilience Act presumption) is a Section 5 review task too.
 # Art. 43(2) (internal control) and Art. 44 (certificates) are alternative Section 5
 # items: Annex III points 2 to 8 get the first, other high-risk routes the second.
 UNDEFERRED_ARTICLES = {
     *(f"Art. {n} AIA" for n in (40, 41, 42, 43, 44, 47, 48, 49, 72, 73)),
+    "Art. 42(3) AIA",
     "Art. 43(2) AIA",
 }
 # Chapter III, Sections 1 to 3 (Arts. 6-27): deferred by Art. 113, point (c).
