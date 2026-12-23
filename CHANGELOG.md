@@ -81,13 +81,26 @@ existing profile, and no golden report changes.
   require a third-party procedure. It is stated without a condition for a
   Section A product on the Art. 6(1) route, and on the condition that the
   legislation is in Section A where none is named or the system is off the
-  route; not for a Section B product on the route or a system Art. 6(1a)
-  takes out. The last-subparagraph logic and the Art. 6(1c) off-route
-  conditional sentence are unchanged.
+  route, followed by `Literal reading of Art. 43(3) AIA; confirm with
+  counsel.`; not for a Section B product on the route or a system Art. 6(1a)
+  takes out. Off the route the engine has not classified the system under
+  Art. 6(1), so the Art. 6(1) classification sentence is left out there
+  (`obligation_graph._ART_43_3_OFF_ROUTE`). The last-subparagraph logic is
+  unchanged.
+- The Art. 43(1) choice for an Annex III, point 1 system is stated on the
+  condition that the product is not covered by Annex I, Section A legislation
+  wherever the system is covered by Annex I legislation but off the Art. 6(1)
+  route, not only under Art. 6(1c): also for want of a third-party conformity
+  assessment, where the item used to state the Section A procedure alone
+  (`transitions.annex_i_section_open_for_art_43`). The condition now reads
+  `(Art. 43(3) AIA; off the Art. 6(1) route the section is not used)`.
 - `docs/omnibus-coverage.md` lists points (4) (Art. 3(14a) and (14b)), (6),
   (9), (10), (11), (12), (13), (19) and (26) as encoded and points (4)
-  (Art. 3(14)) and (18) as flagged for review; its "Gaps in one place" keeps
-  only the reach of Art. 6(1a) to Annex III, point 2, with its reason.
+  (Art. 3(14)) and (18) as flagged for review; point (12) is stated only in
+  the value-chain item, so Art. 25(4) for a high-risk provider without an
+  Art. 25(1) trigger, and Art. 25(2) for an initial provider, are recorded as
+  a gap. Its "Gaps in one place" keeps that limit and the reach of Art. 6(1a)
+  to Annex III, point 2, each with its reason.
 - The classification packet, the sample output and dossier, the worked
   examples, `CASE_STUDY.md`, `docs/demo.png`, the schemas, `fields.json`,
   `intake.json` and the playground wheel are regenerated.
@@ -110,7 +123,14 @@ existing profile, and no golden report changes.
   - Art. 43 (`high-risk.provider.43`): `Complete the applicable conformity
     assessment.` is now followed by the Art. 43(3) procedure wherever
     Section A is not ruled out (Annex I profiles only; no bundled example
-    changes).
+    changes): `obligation_graph._ART_43_3_SECTION_A` on the Art. 6(1) route,
+    `obligation_graph._ART_43_3_OFF_ROUTE` off it, each conditional variant
+    followed by `Literal reading of Art. 43(3) AIA; confirm with counsel.`
+    For an Annex III, point 1 system off the Art. 6(1) route, the Art. 43(1)
+    condition was `(Art. 43(3) AIA; off the Art. 6(1) route under Art. 6(1c)
+    the section is not used)` and is now `(Art. 43(3) AIA; off the Art. 6(1)
+    route the section is not used)`; without a third-party assessment the
+    item now has the Art. 43(1) sentence as well.
   - The `HIGHRISK.6.1` finding detail adds the Art. 3(14) definition after its
     first sentence, and the FRIA draft's DPIA checklist line is followed by
     the Art. 27(4) note and a new line for the Art. 27(5) template.
