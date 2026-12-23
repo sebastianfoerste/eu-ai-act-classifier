@@ -32,6 +32,34 @@ existing profile, and no golden report changes.
   checks every quoted fragment against the snapshot, and
   `tests/legal/fixtures/art40_art43_1_harmonised_standards.json` has three new
   Art. 43(3) cases.
+- The SME and SMC simplifications (Art. 1, points (4)(b), (10), (11) and
+  (26)), on the owner's decision of 22 December 2026: a new optional profile
+  field `enterprise_size` (`sme`, `smc` or `other`; default null, so no
+  existing profile changes) states the provider's size under Art. 3(14a) and
+  (14b) AIA, whose definitions its description quotes. With `sme` or `smc` the
+  Art. 11 item and the Annex IV checklist name the simplified technical
+  documentation form (Art. 11(1), second subparagraph) and the Art. 17 item
+  the proportionality for SMEs, including start-ups, and SMCs (Art. 17(2));
+  with `sme` the Art. 17 item also states the Art. 63(1) simplification on the
+  condition that the enterprise has no partner or linked enterprises (literal
+  reading, confirm with counsel). With null or `other` the wording is
+  unchanged. No value changes a tier, a disposition, a finding, an open
+  question or a review status. The Art. 99 penalties (point (38)) stay out of
+  scope.
+- The intake asks `enterprise_size` of a provider on a high-risk route that is
+  not a Section B product without an Annex III area, after the value-chain
+  question. It is the first wording-only question (`"wording_only": true` in
+  `intake.json`): "I don't know" writes null and is not routed to review, the
+  check-answers text and the wizard say so, and a profile that leaves the size
+  null opens with "I don't know" selected. `tests/test_intake.py` checks on
+  its grids that no answer to it changes anything but the requirement texts.
+  The cockpit has a select for it; `labels.json` has the `enterprise_size`
+  namespace.
+- Four VERIFIED ledger rows quote the pinned Official Journal text for
+  Art. 3(14a) and (14b), Art. 11(1), second subparagraph, Art. 17(2) and
+  Art. 63(1); `tests/test_enterprise_size.py` checks every quoted fragment
+  against the snapshot and each item's wording with `sme`, `smc`, `other` and
+  null.
 
 #### Changed
 
@@ -56,10 +84,10 @@ existing profile, and no golden report changes.
   route; not for a Section B product on the route or a system Art. 6(1a)
   takes out. The last-subparagraph logic and the Art. 6(1c) off-route
   conditional sentence are unchanged.
-- `docs/omnibus-coverage.md` lists points (6), (9), (12), (13) and (19) as
-  encoded and points (4) (Art. 3(14)) and (18) as flagged for review; its
-  "Gaps in one place" keeps only the SME and SMC simplifications and the
-  reach of Art. 6(1a) to Annex III, point 2, each with its reason.
+- `docs/omnibus-coverage.md` lists points (4) (Art. 3(14a) and (14b)), (6),
+  (9), (10), (11), (12), (13), (19) and (26) as encoded and points (4)
+  (Art. 3(14)) and (18) as flagged for review; its "Gaps in one place" keeps
+  only the reach of Art. 6(1a) to Annex III, point 2, with its reason.
 - The classification packet, the sample output and dossier, the worked
   examples, `CASE_STUDY.md`, `docs/demo.png`, the schemas, `fields.json`,
   `intake.json` and the playground wheel are regenerated.
@@ -92,6 +120,23 @@ existing profile, and no golden report changes.
   and review counts go up by one.
 - The `annex_i_safety_component` field now has a description in the profile
   schema; its type and default are unchanged.
+- New optional input field `enterprise_size` (default null). Profiles without
+  it give the same report. Changed requirement strings where it is `sme` or
+  `smc`, for clients that match them:
+  - Art. 11 (`high-risk.provider.11`), and the Art. 11 obligation:
+    `Draw up technical documentation (Annex IV) before placing on the
+    market.` is followed by the size sentence
+    (`catalog.ENTERPRISE_SIZE_STATED`) and `catalog.ART_11_SIMPLIFIED_NOTE`.
+  - Art. 17 (`high-risk.provider.17`), and the Art. 17 obligation: `Put in
+    place a quality management system.` is followed by the size sentence and
+    `catalog.ART_17_PROPORTIONATE_NOTE`, and for `sme` also by
+    `catalog.ART_63_1_CONDITION`.
+  - The Annex IV checklist (`--artifact annex-iv-checklist`) has one more
+    line, `Record whether the provider opts to provide the Annex IV elements
+    in a simplified manner.` followed by the Art. 11 note.
+- Intake clients: a question may carry `"wording_only": true`; its unknown
+  policy `{"value": null}` writes the model default and is not routed to
+  review.
 
 ### Art. 6(1a) to (1c) as facts
 
