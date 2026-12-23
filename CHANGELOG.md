@@ -5,6 +5,94 @@ pull requests.
 
 ## Unreleased
 
+### Remaining Regulation (EU) 2026/1744 coverage gaps
+
+Wording only: no tier, disposition or listed obligation changes for any
+existing profile, and no golden report changes.
+
+#### Added
+
+- The definition of safety component in Art. 3(14) AIA, as replaced by
+  Regulation (EU) 2026/1744, Art. 1, point (4), is stated in the description
+  of `annex_i_safety_component`, the hint of its intake question, the
+  playground field guide and the `HIGHRISK.6.1` finding on the Annex I route
+  (`models.SAFETY_COMPONENT_DEFINITION`). The field stays a fact the profile
+  states; the classifier does not apply the definition.
+- A review task for the Cyber Resilience Act presumption in Art. 42(3) AIA
+  (Art. 1, point (18)): the graph item `high-risk.provider.42.3`, after the
+  Art. 42 item in every Chapter III provider graph, `review_required`, dated
+  like the other Section 5 items and, like the Arts. 40, 42 and 44 items, not
+  listed in `report.obligations` (`GRAPH_ONLY_ITEMS`).
+- The FRIA draft (`--artifact fria`) states the Art. 27(4) cross-references
+  to a data protection impact assessment and the Art. 27(5) questionnaire
+  template.
+- Six VERIFIED ledger rows quote the pinned Official Journal text for
+  Art. 3(14), Art. 4a(1) with Art. 10(1) and (6), Art. 25(2) and (4),
+  Art. 27(4) and (5), Art. 42(3) and Art. 43(3); `tests/test_omnibus_gaps.py`
+  checks every quoted fragment against the snapshot, and
+  `tests/legal/fixtures/art40_art43_1_harmonised_standards.json` has three new
+  Art. 43(3) cases.
+
+#### Changed
+
+- The Art. 10 item states Art. 10(1) and (6) as replaced by Art. 1,
+  point (9), and the Art. 4a(1) conditions for special categories of personal
+  data in bias detection and correction (Art. 1, point (6)); it does not cite
+  the deleted Art. 10(5).
+- The Art. 25 item states the initial provider's cooperation duties under
+  Art. 25(2) and the written-agreement duty under Art. 25(4), first
+  subparagraph, which now also covers a third party supplying an AI model
+  (Art. 1, point (12)). The Art. 99(4)(da) fines stay out of scope.
+- The Art. 27 item states the Art. 27(4) DPIA cross-references and the
+  Art. 27(5) AI Office template (Art. 1, point (13)).
+- The Art. 43 item states the Art. 43(3) procedure (Art. 1, point (19)): the
+  sectoral procedure with the Section 2 requirements as part of it, the
+  Art. 17 quality management system assessment with the Annex VII points, the
+  condition on the no-third-party option, and that an Art. 6(1)
+  classification does not affect the choice of procedure or by itself
+  require a third-party procedure. It is stated without a condition for a
+  Section A product on the Art. 6(1) route, and on the condition that the
+  legislation is in Section A where none is named or the system is off the
+  route; not for a Section B product on the route or a system Art. 6(1a)
+  takes out. The last-subparagraph logic and the Art. 6(1c) off-route
+  conditional sentence are unchanged.
+- `docs/omnibus-coverage.md` lists points (6), (9), (12), (13) and (19) as
+  encoded and points (4) (Art. 3(14)) and (18) as flagged for review; its
+  "Gaps in one place" keeps only the SME and SMC simplifications and the
+  reach of Art. 6(1a) to Annex III, point 2, each with its reason.
+- The classification packet, the sample output and dossier, the worked
+  examples, `CASE_STUDY.md`, `docs/demo.png`, the schemas, `fields.json`,
+  `intake.json` and the playground wheel are regenerated.
+
+#### Upgrade notes
+
+- Changed requirement strings, for clients that match them:
+  - Art. 10 (`high-risk.provider.10`): was `Apply data governance to
+    training, validation and testing data sets.`; now begins with that
+    sentence and continues with Art. 10(1), Art. 10(6) and Art. 4a(1)
+    (`catalog.ART_10_REQUIREMENT`).
+  - Art. 25 (`high-risk.value-chain.25`): was `Assess whether a name or
+    trademark, a substantial modification or a changed intended purpose
+    makes the operator a provider (Art. 25(1)).`; now begins with that
+    sentence and continues with Art. 25(2) and (4)
+    (`obligation_graph._ART_25_REQUIREMENT`).
+  - Art. 27 (`high-risk.deployer.27`): was `Perform and maintain a
+    fundamental rights impact assessment before first use.`; now followed by
+    `catalog.ART_27_DPIA_NOTE` and `catalog.ART_27_TEMPLATE_NOTE`.
+  - Art. 43 (`high-risk.provider.43`): `Complete the applicable conformity
+    assessment.` is now followed by the Art. 43(3) procedure wherever
+    Section A is not ruled out (Annex I profiles only; no bundled example
+    changes).
+  - The `HIGHRISK.6.1` finding detail adds the Art. 3(14) definition after its
+    first sentence, and the FRIA draft's DPIA checklist line is followed by
+    the Art. 27(4) note and a new line for the Art. 27(5) template.
+- Every Chapter III provider graph has one more item,
+  `high-risk.provider.42.3`, which is `review_required`; it is not in
+  `report.obligations`, so obligation counts are unchanged. Graph item counts
+  and review counts go up by one.
+- The `annex_i_safety_component` field now has a description in the profile
+  schema; its type and default are unchanged.
+
 ### Art. 6(1a) to (1c) as facts
 
 #### Added
