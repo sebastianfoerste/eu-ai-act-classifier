@@ -63,7 +63,7 @@ pull requests.
   and the expected tier and disposition, with the values the engine returns or
   "Not applicable (the report is about a citation or wording)", and requires
   the reporter to confirm that the profile is synthetic. It says that
-  maintainers turn accepted reports into examples and tests.
+  maintainers may turn accepted reports into examples and tests.
   `tests/test_issue_forms.py` keeps the options equal to the `RiskTier` and
   `Disposition` enums.
 

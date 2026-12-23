@@ -21,4 +21,4 @@ uv run python scripts/build_tokens.py          # after editing design/tokens.jso
 
 ## Reporting an issue
 
-Be specific: the rule or step, what you expected, and — for regulatory checks — the corrected citation. Citation fixes are the most valuable contribution. The [correction form](.github/ISSUE_TEMPLATE/citation_correction.yml) also asks for the observed and the expected tier and disposition. Accepted reports become examples and tests, so the profile must be synthetic.
+Be specific: the rule or step, what you expected, and — for regulatory checks — the corrected citation. Citation fixes are the most valuable contribution. The [correction form](.github/ISSUE_TEMPLATE/citation_correction.yml) also asks for the observed and the expected tier and disposition. Accepted reports may become examples and tests, so the profile must be synthetic.

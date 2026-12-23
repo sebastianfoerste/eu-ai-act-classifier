@@ -61,7 +61,7 @@ Everyone who can read the workflow run can read the summary, the log and the art
 
 A pass means that the classification is determined and not prohibited for the facts in the profile. It does not mean that the system complies with the AI Act:
 
-- A high-risk or limited-risk system can pass. Its obligations are listed in the report and stay open.
+- A system or a general-purpose AI model can pass with obligations open, also as minimal risk. The report lists them.
 - A screen that the profile leaves out counts as its default. `{"name": "x"}` passes as minimal risk, because the facts that would put it in a higher tier default to none or false.
 - The engine applies rules to the facts it is given and does not check them.
 

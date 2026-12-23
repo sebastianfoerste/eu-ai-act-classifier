@@ -62,7 +62,8 @@ def test_form_says_that_accepted_reports_become_examples_and_tests() -> None:
         item["attributes"]["value"] for item in _body(CORRECTION) if item["type"] == "markdown"
     )
 
-    assert "Maintainers turn accepted reports into examples and tests" in " ".join(notes.split())
+    text = " ".join(notes.split())
+    assert "Maintainers may turn accepted reports into examples and tests" in text
 
 
 def test_observed_and_expected_fields_stand_next_to_their_text_fields() -> None:

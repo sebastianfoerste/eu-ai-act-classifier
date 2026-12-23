@@ -38,10 +38,10 @@ EXACT_VERSION = re.compile(r"\d+(\.\d+)*((a|b|rc)\d+)?(\.post\d+)?(\.dev\d+)?", 
 SUMMARY_LIMIT = 1024 * 1024
 WHAT_A_PASS_MEANS = (
     "A pass means that the classification is determined and not prohibited for the facts in "
-    "the profile. It does not mean that the system complies with the AI Act: a high-risk or "
-    "limited-risk system can pass with its obligations open, and a screen the profile leaves "
-    "out counts as its default. Not legal advice. A qualified human must review every result "
-    "before reliance."
+    "the profile. It does not mean that the system complies with the AI Act: a system or a "
+    "general-purpose AI model can pass with obligations open, also as minimal risk, and a "
+    "screen the profile leaves out counts as its default. Not legal advice. A qualified human "
+    "must review every result before reliance."
 )
 
 

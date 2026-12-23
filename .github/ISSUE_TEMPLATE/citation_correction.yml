@@ -7,7 +7,7 @@ body:
       value: |
         Please use synthetic profiles only; do not paste confidential client facts.
 
-        Maintainers turn accepted reports into examples and tests in this public repository.
+        Maintainers may turn accepted reports into examples and tests in this public repository.
   - type: input
     id: provision
     attributes:
