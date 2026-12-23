@@ -230,6 +230,11 @@ def cite(ref: str, *, verified: bool = True) -> Citation:
 # in docs/REGULATORY_CLAIM_LEDGER.md). An output that states one of them carries the flag
 # only while its citation is unverified, so setting verified=False here restores it.
 UNVERIFIED_FLAG = "[noch zu verifizieren]"
+# Art. 6(1a) and (1b), inserted by the same Art. 1, point (8), were read on 23 December 2026
+# in the pinned Official Journal text sources/oj/32026R1744.en.xhtml (VERIFIED rows in
+# docs/REGULATORY_CLAIM_LEDGER.md). Setting verified=False here flags them again.
+ART_6_1A = cite("Art. 6(1a) AIA")
+ART_6_1B = cite("Art. 6(1b) AIA")
 ART_6_1C = cite("Art. 6(1c) AIA")
 ART_2_13 = cite("Art. 2(13) AIA")
 ART_111_1 = cite("Art. 111(1) AIA")

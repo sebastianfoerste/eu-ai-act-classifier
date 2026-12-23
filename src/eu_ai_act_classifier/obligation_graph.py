@@ -68,6 +68,7 @@ from .transitions import (
     ANNEX_X_CARVE_OUT,
     before,
     chapter_iii_date,
+    covered_by_annex_i,
     cut_off_flag,
     derogation_asserted,
     derogation_note,
@@ -1215,12 +1216,14 @@ def _art_43_requirement(profile: SystemProfile) -> str:
     gets the sentence as a condition. A product under Annex I, Section A legislation
     follows that legislation's procedure (Art. 43(3), last subparagraph, as replaced by
     Regulation (EU) 2026/1744, Art. 1, point (19)), as _internal_control_route reads it.
+    A system that Art. 6(1a) AIA takes out of the safety components is not covered that
+    way (transitions.covered_by_annex_i; literal reading, confirm with counsel).
     """
 
     area = profile.annex_iii_area
     if area not in _ANNEX_III_POINT_1 and area is not AnnexIII.UNSURE:
         return _ART_43_REQUIREMENT
-    if profile.annex_i_safety_component and not section_b_product(profile):
+    if covered_by_annex_i(profile) and not section_b_product(profile):
         return _ART_43_REQUIREMENT
     scope = (
         "If the system falls in Annex III, point 1, internal"
@@ -1251,9 +1254,13 @@ def _internal_control_route(profile: SystemProfile) -> bool:
     That subparagraph names Section A only, so a Section B product in points 2 to 8
     takes the Art. 43(2) route like any other Annex III system. The section counts
     only on the Art. 6(1) route, where the profile gives it (elsewhere the engine
-    reports it as not used, HIGHRISK.6.1.section_unused).
+    reports it as not used, HIGHRISK.6.1.section_unused). A system that Art. 6(1a) AIA
+    takes out of the safety components (annex_i_component_non_safety_aspects_only true,
+    annex_i_failure_endangers_health_safety false) is not covered by Annex I legislation
+    for this purpose (transitions.covered_by_annex_i; literal reading of Art. 6(1a)-(1c)
+    AIA, confirm with counsel); Art. 6(1c) concerns only Art. 6(1)(b), so it does not count.
     """
     area = profile.annex_iii_area
     if area is None or area is AnnexIII.UNSURE or area in _ANNEX_III_POINT_1:
         return False
-    return not profile.annex_i_safety_component or section_b_product(profile)
+    return not covered_by_annex_i(profile) or section_b_product(profile)

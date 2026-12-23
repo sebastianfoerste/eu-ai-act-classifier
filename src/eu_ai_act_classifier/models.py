@@ -492,6 +492,44 @@ class SystemProfile(BaseModel):
     # High-risk screens
     annex_i_safety_component: bool = False  # Art. 6(1)(a): product / safety component
     annex_i_third_party_assessment: bool = False  # Art. 6(1)(b): third-party conformity assessment
+    # Art. 6(1a) to (1c) AIA, inserted by Regulation (EU) 2026/1744, Art. 1, point (8). Read
+    # only where both Art. 6(1) facts above are true (transitions.annex_i_route); elsewhere
+    # a given value is reported as not used. Literal reading; confirm with counsel.
+    annex_i_component_non_safety_aspects_only: bool | None = Field(
+        default=False,
+        description=(
+            "Art. 6(1a) AIA: true asserts that the system counts under Art. 6(1)(a) only as a "
+            "safety component of an Annex I product and is solely used for non-safety related "
+            "aspects of user assistance, performance optimisation, service efficiency, "
+            "automation or convenience or quality control. Does not apply where the AI system "
+            "is itself the Annex I product. True takes the system off the Art. 6(1) route only "
+            "with annex_i_failure_endangers_health_safety false (Art. 6(1b) AIA). Null: not "
+            "established, so the report keeps the route and goes to review. Read only where "
+            "annex_i_safety_component and annex_i_third_party_assessment are both true."
+        ),
+    )
+    annex_i_failure_endangers_health_safety: bool | None = Field(
+        default=None,
+        description=(
+            "Art. 6(1b) AIA: the failure or malfunctioning of the system would endanger health "
+            "and safety, so it qualifies as a safety component notwithstanding Art. 6(1a). Read "
+            "only where annex_i_component_non_safety_aspects_only is true (and both Art. 6(1) "
+            "facts are). Null, the default: not established, so the report keeps the route "
+            "and goes to review."
+        ),
+    )
+    annex_i_assessment_solely_non_health_safety: bool | None = Field(
+        default=False,
+        description=(
+            "Art. 6(1c) AIA: true asserts that the third-party conformity assessment is "
+            "required solely due to risks other than risks to health and safety, such as radio "
+            "spectrum or electromagnetic interference that do not affect health and safety; "
+            "the condition in Art. 6(1)(b) is then not met and the Art. 6(1) route does not "
+            "apply. Null: not established, so the report keeps the route and goes to review. "
+            "Read only where annex_i_safety_component and annex_i_third_party_assessment are "
+            "both true."
+        ),
+    )
     annex_i_legislation: AnnexILegislation | None = Field(
         default=None,
         description=(

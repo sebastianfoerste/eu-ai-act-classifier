@@ -1,5 +1,5 @@
 {
-  "rule": "Art. 6(1) AIA with Annex I, Sections A and B, and Art. 2(2) AIA, as amended by Regulation (EU) 2026/1744 (machinery moved to Section B)",
+  "rule": "Art. 6(1) AIA with Annex I, Sections A and B, and Art. 2(2) AIA, as amended by Regulation (EU) 2026/1744 (machinery moved to Section B; Art. 6(1a) to (1c) inserted)",
   "sources": [
     {
       "source_id": "oj-reg-2024-1689",
@@ -12,6 +12,10 @@
     {
       "source_id": "oj-reg-2026-1744",
       "pinpoint": "Art. 1, point (41)(a): Annex I, Section A, point 1 deleted; Art. 1, point (41)(b): Section B, point 21 (Regulation (EU) 2023/1230) added; Art. 4"
+    },
+    {
+      "source_id": "oj-reg-2026-1744",
+      "pinpoint": "Art. 1, point (8): Art. 6(1a), (1b) and (1c) inserted"
     },
     {
       "source_id": "oj-reg-2026-1744",
@@ -259,6 +263,178 @@
         "open_question_contains": [
           "Art. 2(2) AIA and Art. 5 AIA"
         ]
+      }
+    },
+    {
+      "id": "annex-i-art-6-1a-not-a-safety-component",
+      "matrix": "element_fails",
+      "facts": "A safety component of a toy (not the toy itself) solely used for non-safety related aspects of user assistance, whose failure or malfunctioning would not endanger health and safety: under Art. 6(1a), read with Art. 6(1b), it does not qualify as a safety component, so Art. 6(1)(a) is not met.",
+      "profile": {
+        "annex_i_legislation": "I.A.2",
+        "annex_i_component_non_safety_aspects_only": true,
+        "annex_i_failure_endangers_health_safety": false
+      },
+      "expect": {
+        "risk_tier": "minimal_risk",
+        "disposition": "determined",
+        "findings": {
+          "HIGHRISK.6.1a": "info",
+          "HIGHRISK.6.1.section_unused": "info"
+        },
+        "findings_absent": [
+          "HIGHRISK.6.1",
+          "HIGHRISK.6.1c",
+          "HIGHRISK.2.13"
+        ],
+        "finding_citations": {
+          "HIGHRISK.6.1a": "Art. 6(1a)"
+        },
+        "obligations_exclude": [
+          "Art. 9 AIA",
+          "Art. 43 AIA"
+        ],
+        "no_open_questions": true
+      }
+    },
+    {
+      "id": "annex-i-art-6-1b-failure-endangers-health-and-safety",
+      "matrix": "applies",
+      "facts": "The same toy component, but its failure or malfunctioning would endanger health and safety: notwithstanding Art. 6(1a) it qualifies as a safety component (Art. 6(1b)), so the Art. 6(1) route holds.",
+      "profile": {
+        "annex_i_legislation": "I.A.2",
+        "annex_i_component_non_safety_aspects_only": true,
+        "annex_i_failure_endangers_health_safety": true
+      },
+      "expect": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "findings": {
+          "HIGHRISK.6.1": "high",
+          "HIGHRISK.6.1b": "info",
+          "HIGHRISK.6.1c": "info"
+        },
+        "finding_citations": {
+          "HIGHRISK.6.1b": "Art. 6(1b)"
+        },
+        "findings_absent": [
+          "HIGHRISK.6.1a"
+        ],
+        "obligations_include": [
+          "Art. 9 AIA",
+          "Art. 43 AIA"
+        ],
+        "no_open_questions": true
+      }
+    },
+    {
+      "id": "annex-i-art-6-1b-unknown",
+      "matrix": "unknown_input",
+      "facts": "The toy component is solely used for non-safety related aspects, and whether its failure would endanger health and safety is not known: Art. 6(1a) cannot be applied without Art. 6(1b), so the route is kept and the report goes to review.",
+      "profile": {
+        "annex_i_legislation": "I.A.2",
+        "annex_i_component_non_safety_aspects_only": true
+      },
+      "expect": {
+        "risk_tier": "high_risk",
+        "disposition": "requires_review",
+        "findings": {
+          "HIGHRISK.6.1": "high"
+        },
+        "findings_absent": [
+          "HIGHRISK.6.1a",
+          "HIGHRISK.6.1b"
+        ],
+        "open_question_contains": [
+          "Art. 6(1b) AIA: annex_i_failure_endangers_health_safety is not answered"
+        ]
+      }
+    },
+    {
+      "id": "annex-i-art-6-1a-unknown",
+      "matrix": "unknown_input",
+      "facts": "Whether the toy component is solely used for non-safety related aspects is not known: the route is kept and the report goes to review.",
+      "profile": {
+        "annex_i_legislation": "I.A.2",
+        "annex_i_component_non_safety_aspects_only": null
+      },
+      "expect": {
+        "risk_tier": "high_risk",
+        "disposition": "requires_review",
+        "findings": {
+          "HIGHRISK.6.1": "high"
+        },
+        "open_question_contains": [
+          "Art. 6(1a) AIA: annex_i_component_non_safety_aspects_only is not answered"
+        ]
+      }
+    },
+    {
+      "id": "annex-i-art-6-1c-assessment-for-other-risks-only",
+      "matrix": "element_fails",
+      "facts": "A product that must undergo a third-party conformity assessment solely due to risks relating to electromagnetic interference that do not affect health and safety: under Art. 6(1c) it does not fulfil Art. 6(1)(b). As an employment screening tool (Annex III, point 4(a)) it stays high-risk under Art. 6(2).",
+      "profile": {
+        "annex_i_legislation": "I.A.2",
+        "annex_i_assessment_solely_non_health_safety": true,
+        "annex_iii_area": "III.4.a"
+      },
+      "expect": {
+        "risk_tier": "high_risk",
+        "disposition": "determined",
+        "findings": {
+          "HIGHRISK.6.1c": "info",
+          "HIGHRISK.III.4.a": "high"
+        },
+        "findings_absent": [
+          "HIGHRISK.6.1",
+          "HIGHRISK.2.13"
+        ],
+        "finding_citations": {
+          "HIGHRISK.6.1c": "Art. 6(1c)"
+        },
+        "no_open_questions": true
+      }
+    },
+    {
+      "id": "annex-i-art-6-1c-unknown",
+      "matrix": "unknown_input",
+      "facts": "Whether the third-party conformity assessment is required solely due to risks other than health and safety is not known: the route is kept and the report goes to review.",
+      "profile": {
+        "annex_i_legislation": "I.A.2",
+        "annex_i_assessment_solely_non_health_safety": null
+      },
+      "expect": {
+        "risk_tier": "high_risk",
+        "disposition": "requires_review",
+        "findings": {
+          "HIGHRISK.6.1": "high",
+          "HIGHRISK.6.1c": "info"
+        },
+        "open_question_contains": [
+          "Art. 6(1c) AIA: annex_i_assessment_solely_non_health_safety is not answered"
+        ]
+      }
+    },
+    {
+      "id": "annex-i-art-6-1a-to-1c-without-third-party-assessment",
+      "matrix": "irrelevant_input",
+      "facts": "Without a third-party conformity assessment there is no Art. 6(1) route, so the Art. 6(1a) to (1c) facts are not read and are reported as not used.",
+      "profile": {
+        "annex_i_third_party_assessment": false,
+        "annex_i_component_non_safety_aspects_only": null,
+        "annex_i_assessment_solely_non_health_safety": null
+      },
+      "expect": {
+        "risk_tier": "minimal_risk",
+        "disposition": "determined",
+        "findings": {
+          "HIGHRISK.6.1.facts_unused": "info"
+        },
+        "findings_absent": [
+          "HIGHRISK.6.1",
+          "HIGHRISK.6.1a",
+          "HIGHRISK.6.1c"
+        ],
+        "no_open_questions": true
       }
     },
     {
