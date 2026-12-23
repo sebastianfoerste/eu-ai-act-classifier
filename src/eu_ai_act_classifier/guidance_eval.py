@@ -5,8 +5,9 @@ still line up with the deterministic classifier and highlights manual-review
 differences. The synthetic Annex III benchmark adds one profile per Annex III
 point that has no bundled example; its expectations come from the Official
 Journal text, not from the classifier, and await review by counsel. Each profile
-names its point and the engine reads only that field from it, so agreement checks
-the point-to-citation mapping, not the exceptions or boundaries the notes discuss.
+names its point, and the scored result (tier, disposition, Annex III citation)
+depends only on that field and the role, so agreement checks the point-to-citation
+mapping, not the exceptions or boundaries the notes discuss.
 """
 
 from __future__ import annotations

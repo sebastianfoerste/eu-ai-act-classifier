@@ -273,8 +273,8 @@ def test_the_benchmark_limits_are_reported_and_hold() -> None:
     assert report["annex_iii_benchmark"]["limits"] == benchmark["limits"]
     assert "point-to-citation mapping" in benchmark["limits"]
     # What the limits say: a bare profile with the point alone gives every entry's
-    # result. Once the engine reads more of these profiles this fails, and the
-    # limits (and the CHANGELOG's caveat) need revising.
+    # scored result. Once another field changes the scored result this fails, and
+    # the limits (and the CHANGELOG's caveat) need revising.
     bare = [
         {
             **entry,

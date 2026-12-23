@@ -22,9 +22,11 @@ pull requests.
   existing `guidance_results` and `compliance_checker_comparison` are
   unchanged.
 - The engine agrees with all 20 entries on every field. This is weak
-  evidence: each profile names its point, and the engine reads only that
-  field, so the agreement checks the point-to-citation mapping and not the
-  exceptions or prohibition boundaries the notes discuss. The report's
+  evidence: each profile names its point, and the scored result (tier,
+  disposition, Annex III citation) depends only on that field and the role;
+  the other facts change only finding details and transitional notes. So the
+  agreement checks the point-to-citation mapping and not the exceptions or
+  prohibition boundaries the notes discuss. The report's
   `annex_iii_benchmark` section states this under `limits`, and its notice
   now covers the benchmark and its review status.
 - Regulation (EU) 2026/1744 does not amend the wording of Annex III, but it
