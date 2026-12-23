@@ -5,7 +5,13 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from .catalog import ART_2_2, ART_27_DPIA_NOTE, ART_27_TEMPLATE_NOTE, ART_49_2
+from .catalog import (
+    ART_2_2,
+    ART_11_SIMPLIFIED_NOTE,
+    ART_27_DPIA_NOTE,
+    ART_27_TEMPLATE_NOTE,
+    ART_49_2,
+)
 from .models import ClassificationReport, Disposition, ObligationGraphItem
 
 ARTIFACT_NAMES = {
@@ -73,6 +79,7 @@ def render_artifact(name: str, report: ClassificationReport) -> str:
                 "Risk management file and residual risk decisions.",
                 "Human oversight, accuracy, robustness and cybersecurity controls.",
                 "Conformity assessment and EU declaration records.",
+                *_simplified_documentation(report),
             ],
         )
     if name == "post-market-monitoring-plan":
@@ -122,6 +129,21 @@ def render_artifact(name: str, report: ClassificationReport) -> str:
             ],
         )
     raise ValueError(f"unknown artifact '{name}'")
+
+
+def _simplified_documentation(report: ClassificationReport) -> list[str]:
+    """The Annex IV checklist line for the simplified form (Art. 11(1), second
+    subparagraph, AIA), where the Art. 11 item states it for an SME or SMC provider."""
+
+    if not any(
+        item.obligation_id == "high-risk.provider.11" and ART_11_SIMPLIFIED_NOTE in item.requirement
+        for item in report.obligation_graph
+    ):
+        return []
+    return [
+        "Record whether the provider opts to provide the Annex IV elements in a simplified "
+        f"manner. {ART_11_SIMPLIFIED_NOTE}"
+    ]
 
 
 def write_artifacts(selection: str, directory: Path, report: ClassificationReport) -> list[Path]:

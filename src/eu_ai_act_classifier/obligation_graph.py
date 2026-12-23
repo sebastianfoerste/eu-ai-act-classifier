@@ -30,6 +30,7 @@ from .catalog import (
     ai_literacy_applies,
     ai_literacy_listed_requirement,
     ai_literacy_roles,
+    enterprise_size_requirement,
     eu_database_registration_applies,
     national_registration_for_public_authority_deployer,
     public_authority_registration_applies,
@@ -476,7 +477,7 @@ def _high_risk_provider_graph(
                 f"Art. {article} AIA",
                 Role.PROVIDER,
                 "Provider of a high-risk AI system.",
-                requirement,
+                enterprise_size_requirement(article, requirement, profile.enterprise_size),
                 evidence_artifact,
                 application_date,
             )
@@ -501,7 +502,9 @@ def _high_risk_provider_graph(
             "Art. 17 AIA",
             Role.PROVIDER,
             "Provider of a high-risk AI system.",
-            "Put in place a quality management system.",
+            enterprise_size_requirement(
+                17, "Put in place a quality management system.", profile.enterprise_size
+            ),
             "Quality management system file.",
             application_date,
         ),

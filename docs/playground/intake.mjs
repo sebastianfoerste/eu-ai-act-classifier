@@ -165,6 +165,8 @@ export function profileToAnswers(definition, profile) {
       else if (question.kind === "single") {
         if (value !== null) answers[question.id] = value;
         else if (question.none_label) answers[question.id] = "none";
+        // A wording-only null is the model default and states nothing.
+        else if (question.wording_only) answers[question.id] = UNKNOWN;
       }
       else if (question.kind === "multi") answers[question.id] = [...value];
       else if (question.kind === "number") answers[question.id] = value === null ? "" : value;
@@ -184,6 +186,7 @@ export function describeAnswer(definition, question, answer) {
   if (answer === UNKNOWN) {
     const policy = question.unknown;
     if (!policy || policy === "block") return `${definition.answers.unknown}: counsel must answer before classification`;
+    if (question.wording_only) return `${definition.answers.unknown}: recorded as not stated (null); only the wording of items depends on it`;
     return `${definition.answers.unknown}: recorded as ${policy.value === null ? "not confirmed (null)" : policy.value}, routed to review`;
   }
   if (answer === undefined) return "Not answered";

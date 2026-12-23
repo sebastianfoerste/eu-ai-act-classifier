@@ -81,6 +81,11 @@
       "A": "Section A",
       "B": "Section B"
     },
+    "enterprise_size": {
+      "sme": "SME (micro, small or medium-sized enterprise), including a start-up",
+      "smc": "SMC (small mid-cap enterprise)",
+      "other": "Neither an SME nor an SMC"
+    },
     "risk_tier": {
       "prohibited": "Prohibited",
       "high_risk": "High-risk",

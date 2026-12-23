@@ -212,6 +212,18 @@ class AnnexILegislation(StrEnum):
         return AnnexISection(self.value.split(".")[1])
 
 
+class EnterpriseSize(StrEnum):
+    """The provider's size class for the SME and SMC simplifications of the AI Act.
+
+    Art. 3, points (14a) and (14b) AIA, inserted by Regulation (EU) 2026/1744, Art. 1,
+    point (4)(b). A fact the profile states; the engine does not apply the definitions.
+    """
+
+    SME = "sme"
+    SMC = "smc"
+    OTHER = "other"
+
+
 class Derogation(BaseModel):
     """Art. 6(3) AIA derogation facts for an Annex III system.
 
@@ -461,6 +473,27 @@ class SystemProfile(BaseModel):
     has_authorised_representative: bool | None = None
     substantially_modifies_system: bool = False
     puts_name_or_trademark_on_system: bool = False
+    # Art. 3(14a) and (14b) AIA (Regulation (EU) 2026/1744, Art. 1, point (4)(b)). Wording
+    # only: it adds the SME and SMC simplifications to the Art. 11 and Art. 17 items and
+    # never changes a tier or a disposition (VERIFIED ledger rows of 23 December 2026).
+    enterprise_size: EnterpriseSize | None = Field(
+        default=None,
+        description=(
+            "The provider's size, a fact the profile states; the classifier does not apply the "
+            'definitions. "sme": a micro, small or medium-sized enterprise as defined in '
+            "Article 2 of the Annex to Recommendation 2003/361/EC (Art. 3(14a) AIA), including "
+            'a start-up that meets that definition. "smc": a small mid-cap enterprise as '
+            "defined in point (2) of the Annex to Recommendation (EU) 2025/1099 "
+            '(Art. 3(14b) AIA). "other": neither. Read only for a provider of a high-risk '
+            'system with Chapter III items: "sme" or "smc" adds to the Art. 11 item and the '
+            "Annex IV checklist the simplified technical documentation form (Art. 11(1), "
+            "second subparagraph, AIA) and to the Art. 17 item the proportionality for SMEs "
+            'and SMCs (Art. 17(2) AIA); "sme" also adds the Art. 63(1) AIA simplification, on '
+            "the condition that the enterprise has no partner or linked enterprises. Wording "
+            "only: never a tier or a disposition. Null, the default: not stated; the items "
+            "keep their general wording."
+        ),
+    )
 
     # General-purpose AI model (Chapter V AIA)
     is_gpai_model: bool = False

@@ -29,6 +29,7 @@ export const baseProfile: SystemProfile = {
   has_authorised_representative: null,
   substantially_modifies_system: false,
   puts_name_or_trademark_on_system: false,
+  enterprise_size: null,
   is_gpai_model: false,
   training_flops: null,
   gpai_systemic_risk_designated: false,

@@ -180,6 +180,26 @@
           "type": "boolean",
           "default": false,
           "hint": "Value-chain obligations."
+        },
+        {
+          "name": "enterprise_size",
+          "type": "choice",
+          "default": null,
+          "hint": "Art. 3(14a) and (14b) AIA: sme or smc adds the simplified technical documentation form (Art. 11(1) AIA) and the proportionate quality management system (Art. 17(2) AIA) to the provider's items; sme also the Art. 63(1) AIA simplification if the enterprise has no partner or linked enterprises. Wording only: never the tier or the result. Unset (null): not stated.",
+          "options": [
+            {
+              "value": "sme",
+              "label": "SME (micro, small or medium-sized enterprise), including a start-up"
+            },
+            {
+              "value": "smc",
+              "label": "SMC (small mid-cap enterprise)"
+            },
+            {
+              "value": "other",
+              "label": "Neither an SME nor an SMC"
+            }
+          ]
         }
       ]
     },

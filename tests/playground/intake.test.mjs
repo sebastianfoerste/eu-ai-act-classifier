@@ -78,6 +78,21 @@ test("validates dates, numbers and required fields with plain messages", () => {
   assert.equal(answerError(flops, "2e25"), "");
 });
 
+test("an unstated enterprise size opens as I don't know and writes null", () => {
+  const question = definition.questions.find(q => q.id === "enterprise_size");
+  assert.equal(question.wording_only, true);
+  const provider = { name: "x", annex_iii_area: "III.4.a" };
+  const answers = profileToAnswers(definition, provider);
+  assert.equal(answers.enterprise_size, UNKNOWN);
+  assert.equal(profileToAnswers(definition, { ...provider, enterprise_size: "smc" }).enterprise_size, "smc");
+  assert.ok(askedQuestions(definition, answers).some(q => q.id === "enterprise_size"));
+  // Not asked of a deployer, nor of a Section B product without an Annex III area.
+  const asked = profile => askedQuestions(definition, profileToAnswers(definition, profile)).some(q => q.id === "enterprise_size");
+  assert.equal(asked({ ...provider, roles: ["deployer"] }), false);
+  assert.equal(asked({ name: "x", annex_i_safety_component: true, annex_i_third_party_assessment: true, annex_i_legislation: "I.B.21" }), false);
+  assert.equal(asked({ name: "x", annex_i_safety_component: true, annex_i_third_party_assessment: true, annex_i_legislation: "I.A.11" }), true);
+});
+
 test("check-answers text says what an unknown answer does", () => {
   const roles = definition.questions.find(q => q.id === "roles");
   const annex = definition.questions.find(q => q.id === "annex_iii_area");
@@ -86,10 +101,18 @@ test("check-answers text says what an unknown answer does", () => {
   assert.match(describeAnswer(definition, annex, "III.5.b"), /^Annex III\(5\)\(b\): Creditworthiness/);
 });
 
-test("every recorded unknown says it routes the result to review", () => {
+test("every recorded unknown says it routes the result to review, unless only wording depends on it", () => {
   for (const question of definition.questions) {
     if (!question.unknown || question.unknown === "block") continue;
-    assert.match(describeAnswer(definition, question, UNKNOWN), /routed to review/, question.id);
+    if (question.wording_only) {
+      // The answer never changes the tier or the result (tests/test_intake.py), so the
+      // text must not claim a review it does not cause.
+      assert.equal(question.unknown.value, null, question.id);
+      assert.match(describeAnswer(definition, question, UNKNOWN), /not stated \(null\); only the wording/, question.id);
+      assert.doesNotMatch(describeAnswer(definition, question, UNKNOWN), /review/, question.id);
+    } else {
+      assert.match(describeAnswer(definition, question, UNKNOWN), /routed to review/, question.id);
+    }
     // Equal to the default only for a conditional null that fails closed where asked.
     if (question.unknown.value === readField(definition.defaults, question.field)) {
       assert.ok(question.unknown.value === null && question.show_if, question.id);

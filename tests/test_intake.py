@@ -482,7 +482,7 @@ def test_a_skipped_question_cannot_change_the_report(question: dict) -> None:
 
 @pytest.mark.parametrize(
     "question",
-    [q for q in QUESTIONS if isinstance(q.get("unknown"), dict)],
+    [q for q in QUESTIONS if isinstance(q.get("unknown"), dict) and not q.get("wording_only")],
     ids=lambda q: q["id"],
 )
 def test_a_fail_closed_unknown_always_yields_requires_review(question: dict) -> None:
@@ -493,13 +493,49 @@ def test_a_fail_closed_unknown_always_yields_requires_review(question: dict) -> 
         assert _report(changed)["disposition"] == "requires_review", (question["id"], profile)
 
 
+def _without_item_wording(report: dict) -> dict:
+    # Everything but the requirement texts of the graph and the obligations list.
+    graph = [{**item, "requirement": None} for item in report["obligation_graph"]]
+    listed = [{**item, "requirement": None} for item in report["obligations"]]
+    return {**report, "obligation_graph": graph, "obligations": listed}
+
+
+WORDING_ONLY = [q for q in QUESTIONS if q.get("wording_only")]
+
+
+def test_the_wording_only_questions_are_the_enterprise_size() -> None:
+    assert [q["id"] for q in WORDING_ONLY] == ["enterprise_size"]
+
+
+@pytest.mark.parametrize("question", WORDING_ONLY, ids=lambda q: q["id"])
+def test_a_wording_only_answer_never_changes_the_tier_or_the_disposition(question: dict) -> None:
+    # "I don't know" writes the model default null and is not routed to review: no answer,
+    # known or not, changes anything but the wording of items, wherever it is asked.
+    assert question["unknown"] == {"value": None}
+    assert SystemProfile.model_fields[question["field"]].default is None
+    visible = [p for p in ALL_GRIDS if holds(question["show_if"], p)]
+    assert visible
+    changed_wording = 0
+    for profile in visible:
+        baseline = _report(profile)
+        for assignment in _alternatives(question):
+            report = _report(_with(profile, assignment))
+            assert _without_item_wording(report) == _without_item_wording(baseline), (
+                profile,
+                assignment,
+            )
+            changed_wording += report != baseline
+    assert changed_wording
+
+
 def test_value_unknowns_equal_a_model_default_only_where_it_fails_closed() -> None:
     # A compact profile drops a default value, so "I don't know" reads back as an
     # omitted field. That is safe only for a conditional question whose default is the
     # null that the fail-closed test above checks yields requires_review wherever the
     # question is asked (the Annex I act, the Art. 6(1b) answer, the Art. 111(2) change
-    # answer and the deployer's public-authority status); any other default would be read
-    # as an answer.
+    # answer and the deployer's public-authority status), or for a wording-only question,
+    # whose null states nothing (checked above); any other default would be read as an
+    # answer.
     defaults = intake_definition()["defaults"]
     for question in QUESTIONS:
         if isinstance(question.get("unknown"), dict):
@@ -1025,6 +1061,8 @@ def test_question_articles_are_citations_the_engine_already_makes() -> None:
             for endangers in (True, False)
         ),
         *({"name": "x", "annex_iii_area": area.value} for area in AnnexIII),
+        # The SME and SMC wording of the Art. 11 and Art. 17 items.
+        *({"name": "x", "annex_iii_area": "III.4.a", "enterprise_size": s} for s in ("sme", "smc")),
     ]
     corpus = "\n".join(
         classify(SystemProfile.model_validate(p), include_advisory=True).model_dump_json()
