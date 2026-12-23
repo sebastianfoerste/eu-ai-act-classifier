@@ -49,7 +49,8 @@ definition and holds no legal logic of its own.
 
 `labels.py` is the one display-label catalog for the playground and cockpit.
 
-`guidance_eval.py` evaluates the Commission-derived guidance corpus.
+`guidance_eval.py` evaluates the Commission-derived guidance corpus and the
+synthetic Annex III benchmark.
 
 `local_api.py` is the JSON bridge for the optional web cockpit.
 

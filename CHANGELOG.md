@@ -5,6 +5,36 @@ pull requests.
 
 ## Unreleased
 
+### Annex III synthetic benchmark (S5)
+
+#### Added
+
+- `examples/guidance/annex_iii_synthetic_benchmark.json` has one synthetic
+  profile for each of the 20 Annex III points without a bundled example. Each
+  entry quotes its point from the pinned Official Journal text and states the
+  expected tier, disposition and Annex III citation. The expectations were
+  written from the legal text, not from the classifier. Counsel has not
+  reviewed them yet (`PENDING counsel`).
+- `guidance_eval` scores the benchmark too. Its report has a new
+  `annex_iii_benchmark` section and an `agreement` section with counts per
+  source and per field. Tier and disposition are scored separately, so a
+  `requires_review` result never agrees with an expected `determined`. The
+  existing `guidance_results` and `compliance_checker_comparison` are
+  unchanged.
+- The engine agrees with all 20 entries on every field. This is weak
+  evidence: each profile names its point, and the scored result (tier,
+  disposition, Annex III citation) depends only on that field and the role;
+  the other facts change only finding details and transitional notes. So the
+  agreement checks the point-to-citation mapping and not the exceptions or
+  prohibition boundaries the notes discuss. The report's
+  `annex_iii_benchmark` section states this under `limits`, and its notice
+  now covers the benchmark and its review status.
+- Regulation (EU) 2026/1744 does not amend the wording of Annex III, but it
+  redefines "safety component" (Art. 3(14)) and adds Art. 6(1a) and (1b). The
+  benchmark's amendment check records this, and the point 2 entry applies the
+  amended wording.
+- `docs/coverage.md` lists the benchmark as an example for the 20 points.
+
 ### DOCX export (ADR 0003, part 2)
 
 #### Added
