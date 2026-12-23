@@ -5,6 +5,42 @@ pull requests.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.5.0 (2026-12-23)
+
+#### Upgrade notes
+
+Every profile that classifies on 0.4.0 keeps its tier and disposition on
+0.5.0: the new input fields are optional, and their defaults change neither.
+Some requirement and finding texts are longer. What a client can notice, with
+the detail in the sections below:
+
+- New optional profile fields: `annex_i_component_non_safety_aspects_only`,
+  `annex_i_failure_endangers_health_safety` and
+  `annex_i_assessment_solely_non_health_safety` (Art. 6(1a) to (1c)), and
+  `enterprise_size` (SME and SMC simplifications). A client that sets
+  `annex_i_component_non_safety_aspects_only` to true must also answer
+  `annex_i_failure_endangers_health_safety`, or the report goes to review
+  ("Art. 6(1a) to (1c) as facts").
+- Changed requirement strings, for clients that match them: the Art. 10, 25,
+  27 and 43 graph items, the `HIGHRISK.6.1` finding detail, the FRIA draft,
+  and, where `enterprise_size` is `sme` or `smc`, the Art. 11 and 17 items and
+  the Annex IV checklist ("Remaining Regulation (EU) 2026/1744 coverage
+  gaps").
+- Every Chapter III provider graph has one more item,
+  `high-risk.provider.42.3` (`review_required`). Obligation counts are
+  unchanged; graph item and review counts go up by one.
+- Intake clients: a question may carry `"wording_only": true`, whose unknown
+  answer is not routed to review.
+- New optional extra `[docx]` and `--format docx` for the draft artifacts and
+  the review dossier; the core install is unchanged. Artifact file names now
+  cut the system name to 80 characters ("DOCX export").
+- The cockpit takes the playground's colours, and its focus rings and primary
+  actions have their own tokens ("Token convergence").
+- `guidance_eval` scores a synthetic Annex III benchmark; its existing results
+  are unchanged ("Annex III synthetic benchmark").
+
 ### Token convergence (owner decision 7)
 
 On the owner's choice of 22 December 2026. No classifier output changes; the
