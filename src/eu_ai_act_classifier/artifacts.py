@@ -267,6 +267,10 @@ def _format_graph_item(item: ObligationGraphItem) -> str:
     return line
 
 
+# File names stay well under the usual 255-byte limit, whatever the system name.
+_SLUG_LIMIT = 80
+
+
 def _slug(value: str) -> str:
     slug = re.sub(r"[^a-zA-Z0-9]+", "-", value.strip().lower()).strip("-")
-    return slug or "ai-system"
+    return slug[:_SLUG_LIMIT].strip("-") or "ai-system"

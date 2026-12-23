@@ -127,16 +127,32 @@ def write_review_dossier(
     artifact_selection: str = "all",
 ) -> list[Path]:
     dossier = build_review_dossier(report, artifact_selection=artifact_selection)
-    directory.mkdir(parents=True, exist_ok=True)
-    artifacts_dir = directory / "artifacts"
-    artifacts_dir.mkdir(exist_ok=True)
+    paths = _write_dossier_data(directory, dossier, report)
+    markdown_path = directory / "dossier.md"
+    markdown_path.write_text(render_review_dossier_markdown(dossier), encoding="utf-8")
+    paths.append(markdown_path)
 
+    for artifact in dossier.artifacts:
+        path = directory / artifact.filename
+        path.write_text(artifact.content, encoding="utf-8")
+        paths.append(path)
+
+    return paths
+
+
+def _write_dossier_data(
+    directory: Path, dossier: ReviewDossier, report: ClassificationReport
+) -> list[Path]:
+    """Create the bundle's folders and write its four JSON files. The Markdown and DOCX
+    writers share it."""
+
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "artifacts").mkdir(exist_ok=True)
     paths = [
         directory / "dossier.json",
         directory / "report.json",
         directory / "source_manifest.json",
         directory / "open_questions.json",
-        directory / "dossier.md",
     ]
     paths[0].write_text(dossier.model_dump_json(indent=2, by_alias=True), encoding="utf-8")
     paths[1].write_text(report.model_dump_json(indent=2), encoding="utf-8")
@@ -148,13 +164,6 @@ def write_review_dossier(
         encoding="utf-8",
     )
     paths[3].write_text(json.dumps(dossier.open_questions, indent=2), encoding="utf-8")
-    paths[4].write_text(render_review_dossier_markdown(dossier), encoding="utf-8")
-
-    for artifact in dossier.artifacts:
-        path = directory / artifact.filename
-        path.write_text(artifact.content, encoding="utf-8")
-        paths.append(path)
-
     return paths
 
 

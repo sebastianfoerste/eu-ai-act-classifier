@@ -72,6 +72,15 @@ Generate draft artifacts into a local directory:
 uv run eu-ai-act-classify examples/credit_scoring.json --artifact all --artifacts-dir ./draft-artifacts
 ```
 
+For Word copies of the artifacts and the dossier, install the optional `[docx]` extra and add `--format docx`. The notice is the first paragraph of each file, and the document title starts with "DRAFT: ". Without the extra, the CLI prints the install command and exits 2.
+
+```bash
+pip install 'eu-ai-act-classifier[docx]'
+eu-ai-act-classify profile.json --dossier-dir ./dossier --format docx
+# in a clone:
+uv run --extra docx eu-ai-act-classify examples/credit_scoring.json --artifact all --artifacts-dir ./draft-artifacts --format docx
+```
+
 ## Optional Web Cockpit
 
 ```bash
