@@ -1,0 +1,52 @@
+name: EU AI Act classification gate
+description: Classifies SystemProfile files with eu-ai-act-classifier and fails on a prohibited or review-required result.
+author: Sebastian Förste
+
+inputs:
+  profiles:
+    description: Paths of the SystemProfile JSON files to classify, one per line, relative to the repository root.
+    required: true
+  version:
+    description: >-
+      The exact eu-ai-act-classifier version to run from PyPI, in quotes, for example "0.4.0". It has no
+      default, so a new release never changes a result unannounced.
+    required: true
+  artifact-name:
+    description: Name of the job artifact that keeps the JSON reports. Give each use in one workflow run its own name.
+    required: false
+    default: eu-ai-act-classification
+
+runs:
+  using: composite
+  steps:
+    - id: uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        # The newest uv in the checksum table that ships with this setup-uv commit, so the
+        # commit pin above also fixes the uv version and its checksum.
+        version: latest-known
+        require-checksums: "true"
+        enable-cache: "false"
+        add-problem-matchers: "false"
+        # setup-uv reads the uv configuration and starts the python it finds in its working
+        # directory, which is the checkout by default.
+        working-directory: ${{ runner.temp }}
+      env:
+        # The caller's later steps keep the uv they had; the next step takes the path instead.
+        UV_NO_MODIFY_PATH: "1"
+    - id: gate
+      shell: bash
+      # Inputs reach the script as environment variables, never as shell code.
+      env:
+        GATE_PROFILES: ${{ inputs.profiles }}
+        GATE_VERSION: ${{ inputs.version }}
+        GATE_UVX: ${{ steps.uv.outputs.uvx-path }}
+      # `uvx python` ignores a .venv in the checkout; `uv run` would start the python in it.
+      run: '"$GATE_UVX" --python 3.13 python -I -X utf8 "$GITHUB_ACTION_PATH/scripts/github_action.py"'
+    # Also after a failed gate: the reports explain the failure.
+    - if: ${{ !cancelled() && steps.gate.outputs.reports != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.gate.outputs.reports }}
+        if-no-files-found: error

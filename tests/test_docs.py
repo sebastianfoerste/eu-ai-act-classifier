@@ -48,7 +48,7 @@ COCKPIT_STATE_DOCS = [
 SOURCE = Path("src/eu_ai_act_classifier")
 # How the code and the claim ledger cite the amending points of Regulation (EU) 2026/1744.
 AMENDING_POINT = re.compile(r"Art\. 1, point \((\d+)\)")
-# Docs that hold sections moved out of the README.
+# Docs that hold sections moved out of the README, or detail it links to.
 README_CONTENT_DOCS = [
     Path("docs/README.md"),
     Path("docs/overview.md"),
@@ -56,6 +56,7 @@ README_CONTENT_DOCS = [
     Path("docs/SETUP.md"),
     Path("docs/sample-output.md"),
     Path("docs/surfaces.md"),
+    Path("docs/github-action.md"),
 ]
 PUBLIC_MARKDOWN = [
     README,

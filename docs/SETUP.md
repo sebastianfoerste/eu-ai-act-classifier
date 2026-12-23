@@ -66,6 +66,8 @@ Run the CLI against a synthetic profile:
 uv run eu-ai-act-classify examples/credit_scoring.json --strict
 ```
 
+`--strict` exits 1 when the system is prohibited or its classification requires review. To run that gate over the profiles of a repository in GitHub Actions, use the [action](github-action.md).
+
 Generate draft artifacts into a local directory:
 
 ```bash

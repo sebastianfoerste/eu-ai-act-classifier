@@ -20,6 +20,10 @@ The playground and the cockpit store one value in the browser's local storage: t
 
 Generated artifacts are draft review materials. They are not legal advice, conformity assessments, filing documents or regulatory approvals.
 
+## GitHub Action
+
+The [GitHub Action](docs/github-action.md) writes the reports, which name the system and repeat facts from its profile, to the job summary, the step log and a job artifact on GitHub. Everyone who can read the workflow run can read them. In a public repository, treat them as public.
+
 ## Source Currency
 
 The source manifest separates binding, provisional and advisory sources. Legal status and dates should be rechecked against primary sources before any real matter use.

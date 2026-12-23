@@ -97,6 +97,16 @@ Implementation:
 2. `docs/sample-review-dossier.md`
 3. `tests/test_obligations_and_artifacts.py`
 
+## GitHub Action
+
+Runs the `--strict` gate over one or more profiles in a GitHub Actions job, with one exact released version of the package. The step fails with exit code 1 when a system is prohibited or requires review, and with 2 when a profile, the version or the profile list cannot be used. The job summary shows the text reports and the job artifact keeps the JSON reports. [github-action.md](github-action.md) describes the inputs and what a pass does not mean.
+
+Implementation:
+
+1. `action.yml`
+2. `scripts/github_action.py`
+3. `tests/test_github_action.py` and `.github/workflows/action-smoke.yml`
+
 ## Optional Local Cockpit
 
 Provides a local Next.js reviewer surface over the Python bridge. It keeps the Python classifier as the source of truth. The collaboration bridge saves the review workspace, with reviewer names, overrides and comments, to `runtime-data/collaboration-workspace.json` under the repository root.

@@ -201,7 +201,7 @@ Token sheet (proposed D1 and D2), 1280 px; stacks to one column at 375 px
 
 ### CLI and MCP developer experience
 
-Unchanged. `--strict` exits 1 for prohibited or review results; Pydantic errors name fields; MCP tools `classify_ai_system` and `classify_ai_system_text` (Observed in this repository). Peers add a GitHub Action and SARIF (Systima and legalithm, Observed); parked as a follow-up.
+Unchanged. `--strict` exits 1 for prohibited or review results; Pydantic errors name fields; MCP tools `classify_ai_system` and `classify_ai_system_text` (Observed in this repository). Peers add a GitHub Action and SARIF (Systima and legalithm, Observed); parked as a follow-up. The Action has been built since ([github-action.md](../github-action.md)); SARIF stays parked.
 
 ```text
 Terminal, 120 columns (wraps at 40 on a phone-width terminal)
