@@ -72,7 +72,7 @@ ANNEX_I_ASSERTED = {
 }
 # The Art. 6(1) route as the engine takes it (transitions.annex_i_route): both facts, unless
 # Art. 6(1a) with Art. 6(1b) false, or Art. 6(1c), takes the system off it. An unknown
-# answer (null) keeps the route, as in the engine.
+# answer (null) does not take it off by itself, as in the engine.
 ANNEX_I_ROUTE = {
     "all": [
         ANNEX_I_ASSERTED,
@@ -377,7 +377,8 @@ QUESTIONS: list[dict[str, Any]] = [
         "hint": "For example risks relating to the distribution of radio spectrum or "
         "electromagnetic interference that do not affect health and safety. Yes: Art. 6(1)(b) "
         "is not met and the Art. 6(1) route does not apply (literal reading, confirm with "
-        "counsel). I don't know keeps the route and goes to review.",
+        "counsel). I don't know goes to review and keeps the route unless another answer "
+        "takes the system off it.",
         "article": "Art. 6(1c) AIA",
         # Read only where both Art. 6(1) facts are true (transitions.annex_i_asserted);
         # elsewhere the engine reports a given value as not used.
@@ -395,7 +396,8 @@ QUESTIONS: list[dict[str, Any]] = [
         "hint": "Applies only to a safety component, not where the AI system is itself the "
         "product. Yes, with a failure that would not endanger health and safety: it does not "
         "qualify as a safety component and the Art. 6(1) route does not apply (literal "
-        "reading, confirm with counsel). I don't know keeps the route and goes to review.",
+        "reading, confirm with counsel). I don't know goes to review and keeps the route "
+        "unless another answer takes the system off it.",
         "article": "Art. 6(1a) AIA",
         "show_if": {"all": [IN_SCOPE, ANNEX_I_ASSERTED]},
         "unknown": {"value": None},
@@ -405,8 +407,10 @@ QUESTIONS: list[dict[str, Any]] = [
         "kind": "boolean",
         "field": "annex_i_failure_endangers_health_safety",
         "title": "Would the failure or malfunctioning of the system endanger health and safety?",
-        "hint": "Yes: it qualifies as a safety component notwithstanding Art. 6(1a), so the "
-        "Art. 6(1) route holds. I don't know keeps the route and goes to review.",
+        "hint": "Yes: it qualifies as a safety component notwithstanding Art. 6(1a), so "
+        "Art. 6(1a) does not take it off the Art. 6(1) route (literal reading, confirm with "
+        "counsel). I don't know goes to review and keeps the route unless another answer "
+        "takes the system off it.",
         "article": "Art. 6(1b) AIA",
         # Read only where Art. 6(1a) is answered yes; elsewhere a given value is not used.
         "show_if": {

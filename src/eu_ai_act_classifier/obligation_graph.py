@@ -1258,7 +1258,11 @@ def _internal_control_route(profile: SystemProfile) -> bool:
     takes out of the safety components (annex_i_component_non_safety_aspects_only true,
     annex_i_failure_endangers_health_safety false) is not covered by Annex I legislation
     for this purpose (transitions.covered_by_annex_i; literal reading of Art. 6(1a)-(1c)
-    AIA, confirm with counsel); Art. 6(1c) concerns only Art. 6(1)(b), so it does not count.
+    AIA, confirm with counsel). Art. 6(1c) concerns only Art. 6(1)(b), so it leaves the
+    product covered: a Section A product keeps its own procedure. It does take the system
+    off the Art. 6(1) route, where the section is not used, so a Section B product that
+    Art. 6(1c) takes off keeps the Art. 44 item for review, as one without a third-party
+    assessment does (fail closed; same reading, confirm with counsel).
     """
     area = profile.annex_iii_area
     if area is None or area is AnnexIII.UNSURE or area in _ANNEX_III_POINT_1:

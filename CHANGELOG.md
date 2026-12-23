@@ -26,7 +26,8 @@ pull requests.
   says that Art. 6(1)(b) is not met because of Art. 6(1c). Off the route the
   Annex III route and everything else apply as usual.
 - An unknown answer (null) to any of the three keeps the route, high tier
-  included, and raises an open question naming the field and the paragraph,
+  included, unless another of these facts, answered, takes the system off it;
+  either way it raises an open question naming the field and the paragraph,
   so the report goes to review. Asserting Art. 6(1a) without answering
   Art. 6(1b) never leaves the route silently.
 - A value given where the facts are not read is reported as not used
@@ -34,8 +35,12 @@ pull requests.
   paragraph where Art. 6(1a) or (1c) leaves the route.
 - A system that Art. 6(1a) takes out of the safety components is not treated
   as covered by Annex I, Section A legislation for the Art. 43(3) route
-  either (`transitions.covered_by_annex_i`); Art. 6(1c) does not change that
-  route.
+  either (`transitions.covered_by_annex_i`). Art. 6(1c) leaves the product
+  covered, so a Section A product keeps its own procedure; off the route the
+  section is not used, as for a product without a third-party assessment, so
+  a Section B product in Annex III points 2 to 8 keeps the Art. 44 item for
+  review instead of the Art. 43(2) route. Literal reading of Art. 6(1a)-(1c)
+  and Art. 43(3) AIA; confirm with counsel.
 - `ART_6_1A` and `ART_6_1B` in `citations.py`, verified with two new VERIFIED
   ledger rows that quote the Official Journal text pinned in `sources/`. The
   VERIFIED row on Art. 6(1c), the PENDING row on the partial encoding and the

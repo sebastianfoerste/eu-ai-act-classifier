@@ -69,7 +69,8 @@ _ART_6_1B = (
     "safety. Under Art. 6(1b) AIA it qualifies as a safety component notwithstanding "
     f"Art. 6(1a), so Art. 6(1a) does not take it off the Art. 6(1) route. {ART_6_1A_1C_READING}"
 )
-# An unknown fact keeps the route (fail closed) and goes to review. Each question names the
+# An unknown fact goes to review and keeps the route (fail closed) unless another stated fact
+# takes the system off it. Each question names the
 # paragraph the report does not apply until it is answered.
 _FACT_PARAGRAPH = {
     "annex_i_assessment_solely_non_health_safety": "Art. 6(1c)",
@@ -286,13 +287,15 @@ def evaluate(profile) -> GateOutput:
                 else "the profile does not assert both an Annex I product or safety component "
                 "and a third-party conformity assessment"
             )
+            reading = f" {ART_6_1A_1C_READING}" if grounds else ""
             out.findings.append(
                 Finding(
                     rule_id="HIGHRISK.6.1.section_unused",
                     citation="Art. 6(1) AIA",
                     title="Annex I section given without the Art. 6(1) route",
                     detail=(
-                        f"{given}, but {why}, so the Art. 6(1) route and the section are not used."
+                        f"{given}, but {why}, so the Art. 6(1) route and the section are not "
+                        f"used.{reading}"
                     ),
                     severity=Severity.INFO,
                 )

@@ -67,7 +67,8 @@ def annex_i_not_safety_component(profile: SystemProfile) -> bool:
     Art. 6(1)(a) only as a safety component, is solely used for the non-safety related
     aspects Art. 6(1a) lists, and that its failure or malfunctioning would not endanger
     health and safety. Then it does not qualify as a safety component. An unknown answer
-    to either keeps the route (fail closed). Literal reading; confirm with counsel."""
+    to either does not take the system off the route under this paragraph (fail closed).
+    Literal reading; confirm with counsel."""
 
     return (
         annex_i_asserted(profile)
@@ -91,8 +92,8 @@ def annex_i_safety_component_kept(profile: SystemProfile) -> bool:
 def annex_i_assessment_other_risks_only(profile: SystemProfile) -> bool:
     """Art. 6(1c) AIA: the profile states that the third-party conformity assessment is
     required solely due to risks other than risks to health and safety, so Art. 6(1)(b)
-    is not met. An unknown answer keeps the route (fail closed). Literal reading; confirm
-    with counsel."""
+    is not met. An unknown answer does not take the system off the route under this
+    paragraph (fail closed). Literal reading; confirm with counsel."""
 
     return annex_i_asserted(profile) and profile.annex_i_assessment_solely_non_health_safety is True
 

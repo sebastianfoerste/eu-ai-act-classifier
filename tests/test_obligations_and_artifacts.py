@@ -639,18 +639,40 @@ def test_notified_body_item_stays_where_a_notified_body_can_be_involved() -> Non
 
 
 @pytest.mark.parametrize(
-    ("section", "third_party", "internal_control"),
+    ("section", "third_party", "internal_control", "facts"),
     [
-        ("A", True, False),
-        (None, True, False),
-        ("B", True, True),
+        ("A", True, False, {}),
+        (None, True, False, {}),
+        ("B", True, True, {}),
         # Without the Art. 6(1) route the section is not used, so it stays unknown.
-        ("B", False, False),
+        ("B", False, False, {}),
+        # Art. 6(1c) takes the system off the route in the same way (fail closed; literal
+        # reading of Art. 6(1a)-(1c) AIA, confirm with counsel); Section A is unchanged.
+        ("B", True, False, {"annex_i_assessment_solely_non_health_safety": True}),
+        ("A", True, False, {"annex_i_assessment_solely_non_health_safety": True}),
+        # Art. 6(1a) takes the system out of the Annex I legislation for Art. 43(3).
+        (
+            "A",
+            True,
+            True,
+            {
+                "annex_i_component_non_safety_aspects_only": True,
+                "annex_i_failure_endangers_health_safety": False,
+            },
+        ),
     ],
-    ids=["section-a", "section-not-given", "section-b", "section-b-not-on-the-route"],
+    ids=[
+        "section-a",
+        "section-not-given",
+        "section-b",
+        "section-b-not-on-the-route",
+        "section-b-off-the-route-by-art-6-1c",
+        "section-a-off-the-route-by-art-6-1c",
+        "section-a-out-by-art-6-1a",
+    ],
 )
 def test_art_43_3_keeps_the_notified_body_item_for_section_a_only(
-    section: str | None, third_party: bool, internal_control: bool
+    section: str | None, third_party: bool, internal_control: bool, facts: dict
 ) -> None:
     # Art. 43(3), last subparagraph (OJ L, 2026/1744, Art. 1, point (19)): "Where a
     # high-risk AI system is both covered by the Union harmonisation legislation listed
@@ -662,6 +684,7 @@ def test_art_43_3_keeps_the_notified_body_item_for_section_a_only(
         annex_i_safety_component=True,
         annex_i_third_party_assessment=third_party,
         annex_i_section=section,
+        **facts,
     )
     assert ("Art. 43(2) AIA" in articles) is internal_control
     assert ("Art. 44 AIA" in articles) is not internal_control

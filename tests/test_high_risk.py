@@ -385,7 +385,7 @@ def test_a_non_safety_component_whose_failure_endangers_nothing_leaves_the_route
     assert findings["HIGHRISK.6.1.section_unused"].detail == (
         "annex_i_legislation is I.A.11, but Art. 6(1a) AIA (HIGHRISK.6.1a) takes the system "
         "off the Art. 6(1) route on the facts the profile states, so the Art. 6(1) route and "
-        "the section are not used."
+        f"the section are not used. {_READING}"
     )
     assert "Art. 6(1a) AIA" not in report.unverified_citations
 
@@ -491,6 +491,7 @@ def test_an_assessment_for_other_risks_only_leaves_the_route() -> None:
     assert "Art. 6(1c) AIA (HIGHRISK.6.1c) takes the system" in (
         findings["HIGHRISK.6.1.section_unused"].detail
     )
+    assert findings["HIGHRISK.6.1.section_unused"].detail.endswith(_READING)
 
 
 def test_an_unknown_art_6_1c_answer_keeps_the_route_and_goes_to_review() -> None:

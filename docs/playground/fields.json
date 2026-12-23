@@ -313,19 +313,19 @@
           "name": "annex_i_assessment_solely_non_health_safety",
           "type": "boolean or null",
           "default": false,
-          "hint": "Art. 6(1c): the third-party assessment is required solely for risks other than health and safety; true leaves the Art. 6(1) route, null goes to review. Read only with both Art. 6(1) facts true."
+          "hint": "Art. 6(1c): the third-party assessment is required solely for risks other than health and safety; true leaves the Art. 6(1) route, null goes to review. Read only with both Art. 6(1) facts true. Literal reading; confirm with counsel."
         },
         {
           "name": "annex_i_component_non_safety_aspects_only",
           "type": "boolean or null",
           "default": false,
-          "hint": "Art. 6(1a): only a safety component (not itself the product), solely used for non-safety aspects; with Art. 6(1b) false it leaves the Art. 6(1) route, null goes to review. Read only with both Art. 6(1) facts true."
+          "hint": "Art. 6(1a): only a safety component (not itself the product), solely used for non-safety aspects; with Art. 6(1b) false it leaves the Art. 6(1) route, null goes to review. Read only with both Art. 6(1) facts true. Literal reading; confirm with counsel."
         },
         {
           "name": "annex_i_failure_endangers_health_safety",
           "type": "boolean or null",
           "default": null,
-          "hint": "Art. 6(1b): failure or malfunctioning would endanger health and safety, so it stays a safety component. Read only where Art. 6(1a) is true; unset (null) goes to review."
+          "hint": "Art. 6(1b): failure or malfunctioning would endanger health and safety, so it stays a safety component. Read only where Art. 6(1a) is true; unset (null) goes to review. Literal reading; confirm with counsel."
         },
         {
           "name": "annex_i_legislation",

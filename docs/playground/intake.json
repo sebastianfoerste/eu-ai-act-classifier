@@ -301,7 +301,7 @@
       "kind": "boolean",
       "field": "annex_i_assessment_solely_non_health_safety",
       "title": "Is that third-party conformity assessment required solely due to risks other than risks to health and safety?",
-      "hint": "For example risks relating to the distribution of radio spectrum or electromagnetic interference that do not affect health and safety. Yes: Art. 6(1)(b) is not met and the Art. 6(1) route does not apply (literal reading, confirm with counsel). I don't know keeps the route and goes to review.",
+      "hint": "For example risks relating to the distribution of radio spectrum or electromagnetic interference that do not affect health and safety. Yes: Art. 6(1)(b) is not met and the Art. 6(1) route does not apply (literal reading, confirm with counsel). I don't know goes to review and keeps the route unless another answer takes the system off it.",
       "article": "Art. 6(1c) AIA",
       "show_if": {
         "all": [
@@ -344,7 +344,7 @@
       "kind": "boolean",
       "field": "annex_i_component_non_safety_aspects_only",
       "title": "Is the system only a safety component of that product, solely used for non-safety related aspects of user assistance, performance optimisation, service efficiency, automation or convenience or quality control?",
-      "hint": "Applies only to a safety component, not where the AI system is itself the product. Yes, with a failure that would not endanger health and safety: it does not qualify as a safety component and the Art. 6(1) route does not apply (literal reading, confirm with counsel). I don't know keeps the route and goes to review.",
+      "hint": "Applies only to a safety component, not where the AI system is itself the product. Yes, with a failure that would not endanger health and safety: it does not qualify as a safety component and the Art. 6(1) route does not apply (literal reading, confirm with counsel). I don't know goes to review and keeps the route unless another answer takes the system off it.",
       "article": "Art. 6(1a) AIA",
       "show_if": {
         "all": [
@@ -387,7 +387,7 @@
       "kind": "boolean",
       "field": "annex_i_failure_endangers_health_safety",
       "title": "Would the failure or malfunctioning of the system endanger health and safety?",
-      "hint": "Yes: it qualifies as a safety component notwithstanding Art. 6(1a), so the Art. 6(1) route holds. I don't know keeps the route and goes to review.",
+      "hint": "Yes: it qualifies as a safety component notwithstanding Art. 6(1a), so Art. 6(1a) does not take it off the Art. 6(1) route (literal reading, confirm with counsel). I don't know goes to review and keeps the route unless another answer takes the system off it.",
       "article": "Art. 6(1b) AIA",
       "show_if": {
         "all": [

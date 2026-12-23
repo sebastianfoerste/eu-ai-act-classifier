@@ -131,22 +131,29 @@ reading of Art. 6(1a)-(1c) AIA; confirm with counsel.
   (Art. 6(1b)) and adds `HIGHRISK.6.1b`.
 - `annex_i_failure_endangers_health_safety` (Art. 6(1b)): read only where the
   first fact is true. Its default is null on purpose, so a profile that asserts
-  Art. 6(1a) without answering Art. 6(1b) goes to review, never off the route.
+  Art. 6(1a) without answering Art. 6(1b) goes to review and Art. 6(1a) does not
+  take it off the route.
 - `annex_i_assessment_solely_non_health_safety` (Art. 6(1c)): the third-party
   conformity assessment is required solely due to risks other than risks to
   health and safety. True leaves the route, and `HIGHRISK.6.1c` then states
   that Art. 6(1)(b) is not met because of Art. 6(1c).
 
 An unknown answer (null) to any of them keeps the route, high tier included,
-and raises an open question naming the field and the paragraph, so the report
-goes to review. Off the route, the Annex III route and everything else apply as
+unless another of these facts, answered, takes the system off it (Art. 6(1c)
+true, or Art. 6(1a) true with Art. 6(1b) false); either way it raises an open
+question naming the field and the paragraph, so the report goes to review. Off the route, the Annex III route and everything else apply as
 usual; a given Annex I act is reported as not used (`HIGHRISK.6.1.section_unused`
 names the paragraph). A value given where the facts are not read is reported
 as not used (`HIGHRISK.6.1.facts_unused`). Art. 6(1a) applies "for the
 purposes of this Regulation", so a system it takes out of the safety
 components is not treated as covered by Annex I, Section A legislation for the
-Art. 43(3) conformity route either; Art. 6(1c) concerns only Art. 6(1)(b) and
-does not change that route. The defaults (false, null, false) leave every
+Art. 43(3) conformity route either. Art. 6(1c) concerns only Art. 6(1)(b), so
+it leaves the product covered by that legislation: a Section A product keeps
+its own procedure. Off the route the section is not used, as for a product
+without a third-party assessment, so a Section B product in Annex III points 2
+to 8 keeps the Art. 44 item for review instead of the Art. 43(2) route (fail
+closed; literal reading of Art. 6(1a)-(1c) and Art. 43(3) AIA, confirm with
+counsel). The defaults (false, null, false) leave every
 earlier profile with the same result.
 
 `annex_i_section` says which section of Annex I lists the product's Union
