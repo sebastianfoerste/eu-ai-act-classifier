@@ -646,8 +646,9 @@ def test_notified_body_item_stays_where_a_notified_body_can_be_involved() -> Non
         ("B", True, True, {}),
         # Without the Art. 6(1) route the section is not used, so it stays unknown.
         ("B", False, False, {}),
-        # Art. 6(1c) takes the system off the route in the same way (fail closed; literal
-        # reading of Art. 6(1a)-(1c) AIA, confirm with counsel); Section A is unchanged.
+        # Art. 6(1c) takes the system off the route, where the section is not used and may
+        # be Section A, so the Art. 44 item stays for review (fail closed; literal reading of
+        # Art. 6(1a)-(1c) AIA, confirm with counsel); Section A is unchanged.
         ("B", True, False, {"annex_i_assessment_solely_non_health_safety": True}),
         ("A", True, False, {"annex_i_assessment_solely_non_health_safety": True}),
         # Art. 6(1a) takes the system out of the Annex I legislation for Art. 43(3).
@@ -688,6 +689,36 @@ def test_art_43_3_keeps_the_notified_body_item_for_section_a_only(
     )
     assert ("Art. 43(2) AIA" in articles) is internal_control
     assert ("Art. 44 AIA" in articles) is not internal_control
+
+
+@pytest.mark.parametrize("legislation", ["I.B.21", "I.A.11", None])
+@pytest.mark.parametrize("art_6_1c", [False, True], ids=["on-the-route", "off-by-art-6-1c"])
+def test_art_43_1_sentence_is_kept_wherever_section_a_is_not_established_in_point_1(
+    legislation: str | None, art_6_1c: bool
+) -> None:
+    # Art. 43(1) AIA gives an Annex III, point 1 system Annex VI only with harmonised
+    # standards or common specifications, Annex VII otherwise. Art. 43(3), last
+    # subparagraph, takes only a Section A product to its own procedure. Off the route
+    # under Art. 6(1c) the section is not used, so the sentence stays on the condition that
+    # the product is not under Section A legislation (fail closed; literal reading of
+    # Art. 6(1a)-(1c) AIA, confirm with counsel). On the route, Section A and a section not
+    # given drop it, as before this change.
+    report = classify(
+        SystemProfile(
+            name="x",
+            roles=[Role.PROVIDER],
+            annex_iii_area="III.1.a",
+            annex_i_safety_component=True,
+            annex_i_third_party_assessment=True,
+            annex_i_legislation=legislation,
+            annex_i_assessment_solely_non_health_safety=art_6_1c,
+        )
+    )
+    item = next(item for item in report.obligation_graph if item.article.startswith("Art. 43"))
+    keeps_sentence = art_6_1c or legislation == "I.B.21"
+    assert ("Annex VII applies, with a notified body" in item.requirement) is keeps_sentence
+    conditional = "If the product is not covered by Annex I, Section A legislation"
+    assert (conditional in item.requirement) is art_6_1c
 
 
 def test_report_cites_the_ai_act_as_amended_by_regulation_2026_1744() -> None:

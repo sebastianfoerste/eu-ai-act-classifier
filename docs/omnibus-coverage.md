@@ -84,7 +84,7 @@ Ledger references are to the claim text in
 
 - SME and SMC simplifications: Arts. 3(14a), (14b), 11(1), 17(2) and 63(1). The profile has no enterprise-size field, so none of them changes a result. Adding one is an owner decision.
 - Art. 3(14): the amended definition of safety component is not stated; `annex_i_safety_component` is a characterised fact.
-- Art. 6(1a) and (1b): no input records whether a safety component serves only non-safety aspects.
+- Art. 6(1a) and (1b): read only on the Art. 6(1) route. Art. 6(1a) applies "for the purposes of this Regulation", so whether it also removes a safety component under Annex III, point 2 is not encoded (literal reading, confirm with counsel).
 - Art. 25(2) and (4): the value-chain item does not state the initial provider's cooperation duties or the written-agreement duty, which now also covers third parties supplying an AI model (Art. 99(4)(da) makes their breach finable; penalties are outside the classifier's scope).
 - Art. 27(4) and (5): the FRIA item does not state the DPIA cross-reference rule or the AI Office template.
 - Art. 42(3) and Art. 43(3): no CRA presumption; the Art. 43 item does not state the Section A procedure with the Art. 17 quality management system assessment, or that an Art. 6(1) classification alone does not require a third-party procedure (the last subparagraph of Art. 43(3) is encoded).

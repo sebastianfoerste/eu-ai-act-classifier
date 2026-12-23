@@ -36,11 +36,11 @@ pull requests.
 - A system that Art. 6(1a) takes out of the safety components is not treated
   as covered by Annex I, Section A legislation for the Art. 43(3) route
   either (`transitions.covered_by_annex_i`). Art. 6(1c) leaves the product
-  covered, so a Section A product keeps its own procedure; off the route the
-  section is not used, as for a product without a third-party assessment, so
-  a Section B product in Annex III points 2 to 8 keeps the Art. 44 item for
-  review instead of the Art. 43(2) route. Literal reading of Art. 6(1a)-(1c)
-  and Art. 43(3) AIA; confirm with counsel.
+  covered, but off the route the section is not used, so the report fails
+  closed: in Annex III points 2 to 8 it keeps the Art. 44 item for review,
+  and in point 1 it states the Art. 43(1) choice on the condition that the
+  product is not covered by Section A legislation. Literal reading of
+  Art. 6(1a)-(1c) and Art. 43(3) AIA; confirm with counsel.
 - `ART_6_1A` and `ART_6_1B` in `citations.py`, verified with two new VERIFIED
   ledger rows that quote the Official Journal text pinned in `sources/`. The
   VERIFIED row on Art. 6(1c), the PENDING row on the partial encoding and the

@@ -148,12 +148,15 @@ as not used (`HIGHRISK.6.1.facts_unused`). Art. 6(1a) applies "for the
 purposes of this Regulation", so a system it takes out of the safety
 components is not treated as covered by Annex I, Section A legislation for the
 Art. 43(3) conformity route either. Art. 6(1c) concerns only Art. 6(1)(b), so
-it leaves the product covered by that legislation: a Section A product keeps
-its own procedure. Off the route the section is not used, as for a product
-without a third-party assessment, so a Section B product in Annex III points 2
-to 8 keeps the Art. 44 item for review instead of the Art. 43(2) route (fail
-closed; literal reading of Art. 6(1a)-(1c) and Art. 43(3) AIA, confirm with
-counsel). The defaults (false, null, false) leave every
+it leaves the product covered by that legislation, but off the route the
+section is not used, so whether Art. 43(3), last subparagraph (Section A only)
+applies stays open (`transitions.annex_i_section_open_for_art_43`). The report
+fails closed both ways: in Annex III points 2 to 8 it keeps the Art. 44 item
+for review instead of the Art. 43(2) route, and in point 1 it states the
+Art. 43(1) choice (Annex VII with a notified body unless harmonised standards
+or common specifications are applied) on the condition that the product is not
+covered by Section A legislation. Literal reading of Art. 6(1a)-(1c) and
+Art. 43(3) AIA; confirm with counsel. The defaults (false, null, false) leave every
 earlier profile with the same result.
 
 `annex_i_section` says which section of Annex I lists the product's Union
@@ -172,12 +175,13 @@ III set) and goes to review with an open question (C7), and the Art. 6(1)
 finding says that a Section B product, machinery included, gets only the
 Art. 2(2) provisions.
 
-Two statements on the Art. 6(1) route are `info` findings of their own:
+Three statements on the Art. 6(1) route are `info` findings of their own:
 `HIGHRISK.6.1c`, Art. 6(1c) (a third-party conformity assessment required
 solely for risks other than risks to health and safety does not meet
 Art. 6(1)(b)), on every Annex I route where
-`annex_i_assessment_solely_non_health_safety` is not true, and, for Section A,
-`HIGHRISK.2.13`, the Art. 2(13) note on delegated acts. Both citations were
+`annex_i_assessment_solely_non_health_safety` is not true; `HIGHRISK.6.1b`,
+Art. 6(1b), where it keeps a system that Art. 6(1a) would take off; and, for
+Section A, `HIGHRISK.2.13`, the Art. 2(13) note on delegated acts. Both citations were
 read in the Official Journal text of Regulation (EU) 2026/1744 on 11 November
 2026 and are verified; the claim ledger records the source. Art. 6(1a) and
 (1b), cited by `HIGHRISK.6.1a` and `HIGHRISK.6.1b`, were read in the same text

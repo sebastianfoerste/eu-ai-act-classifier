@@ -196,7 +196,7 @@ def _facts_unused(profile) -> Finding | None:
         rule_id="HIGHRISK.6.1.facts_unused",
         citation="Art. 6(1) AIA",
         title="Art. 6(1a) to (1c) facts given where they are not read",
-        detail=f"{' and '.join(unused)} {verb} given, but {reason}.",
+        detail=f"{' and '.join(unused)} {verb} given, but {reason}. {ART_6_1A_1C_READING}",
         severity=Severity.INFO,
     )
 

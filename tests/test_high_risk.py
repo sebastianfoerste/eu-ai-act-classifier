@@ -466,7 +466,7 @@ def test_art_6_1b_is_not_read_without_art_6_1a() -> None:
         assert findings["HIGHRISK.6.1.facts_unused"].detail == (
             "annex_i_failure_endangers_health_safety is given, but "
             "annex_i_component_non_safety_aspects_only is not true, so Art. 6(1b) AIA is not "
-            "applied."
+            f"applied. {_READING}"
         )
 
 
@@ -516,6 +516,10 @@ def test_both_paragraphs_can_leave_the_route_together() -> None:
     assert report.risk_tier is RiskTier.MINIMAL
     assert list(findings) == ["HIGHRISK.6.1a", "HIGHRISK.6.1c", "HIGHRISK.6.1.section_unused"]
     assert "Art. 6(1a) AIA (HIGHRISK.6.1a) and Art. 6(1c) AIA (HIGHRISK.6.1c) take the" in (
+        findings["HIGHRISK.6.1.section_unused"].detail
+    )
+    # Art. 6(1a) takes the system out of the Annex I legislation, so the section is unused.
+    assert "the Art. 6(1) route and the section are not used" in (
         findings["HIGHRISK.6.1.section_unused"].detail
     )
 
@@ -579,6 +583,8 @@ def test_off_the_annex_i_route_the_annex_iii_route_applies_as_usual(
 def test_art_6_1a_takes_the_system_out_of_the_art_43_3_coverage() -> None:
     # An Annex III, point 1 system on an Annex I, Section A product follows that act's
     # procedure (Art. 43(3)); one that Art. 6(1a) takes out gets the Art. 43(1) choice.
+    # Off the route under Art. 6(1c) the section is not used, so the choice stays on the
+    # condition that the product is not under Section A legislation (fail closed).
     def art_43(report) -> str:
         (item,) = [i for i in report.obligation_graph if i.article == "Art. 43 AIA"]
         return item.requirement
@@ -589,7 +595,10 @@ def test_art_6_1a_takes_the_system_out_of_the_art_43_3_coverage() -> None:
     assert "(Art. 43(1) AIA)" in art_43(plain)
     assert "(Art. 43(1) AIA)" not in art_43(covered)
     assert art_43(_facts_report(annex_iii_area=area, **_OFF_1A)) == art_43(plain)
-    assert art_43(_facts_report(annex_iii_area=area, **_OFF_1C)) == art_43(covered)
+    off_1c = art_43(_facts_report(annex_iii_area=area, **_OFF_1C))
+    assert off_1c.startswith(art_43(covered))
+    assert "If the product is not covered by Annex I, Section A legislation" in off_1c
+    assert "(Art. 43(1) AIA)" in off_1c
 
 
 def test_off_the_route_no_section_b_question_and_no_fria_route_question() -> None:
@@ -635,7 +644,7 @@ def test_the_new_facts_are_not_read_without_both_art_6_1_facts() -> None:
             "annex_i_component_non_safety_aspects_only and "
             "annex_i_failure_endangers_health_safety are given, but the profile does not "
             "assert both an Annex I product or safety component and a third-party conformity "
-            "assessment, so Art. 6(1a) to (1c) AIA are not applied."
+            f"assessment, so Art. 6(1a) to (1c) AIA are not applied. {_READING}"
         )
     # One value alone, and the defaults report nothing.
     report = classify(SystemProfile(name="x", annex_i_assessment_solely_non_health_safety=True))
