@@ -1,6 +1,8 @@
-/* Colour tokens. The dark set applies with the system setting unless the Theme button
-   stored "light", and always when it stored "dark" (theme.js sets data-theme). The two
-   dark blocks must stay identical; tests/playground/theme.test.mjs checks that, the
+/* Colour tokens, written by scripts/build_tokens.py from design/tokens.json, which holds
+   the roles this sheet shares with the cockpit (web/app/globals.css) and the ones it keeps
+   to itself; tests/test_tokens.py checks that the region below is current. The dark set
+   applies with the system setting unless the Theme button stored "light", and always when
+   it stored "dark" (theme.js sets data-theme). tests/playground/theme.test.mjs checks the
    contrast of the listed text and focus-ring pairs in both sets, the field line
    (--input-line, around a select, the search field and a guided text field) at 3:1 in
    both sets, and the other listed control-line pairs: 3:1 in the dark set, today's lower
@@ -8,20 +10,20 @@
    the guided-answer cards at rest keep the divider line, the primary button and a
    checked guided-answer card take the accent, and the JSON field, the text buttons and
    the finding summaries have no line. Both dark blocks are for screens only, so a page
-   printed from a dark screen uses the light
-   set. */
+   printed from a dark screen uses the light set. */
+/* BEGIN generated tokens: edit design/tokens.json, then run scripts/build_tokens.py */
 :root { color-scheme: light;
   --ink: #172b35; --ink-soft: #4d5c62; --code: #344e52; --muted: #5d6a70; --heading-muted: #61716c;
-  --placeholder: #65736f; --bg: #f4f5f2; --paper: #fff; --surface-subtle: #fbfcfa; --surface-sunken: #f6f8f4;
+  --placeholder: #65736f; --bg: #f4f5f2; --paper: #ffffff; --surface-subtle: #fbfcfa; --surface-sunken: #f6f8f4;
   --chip: #f2f4f2; --hover: #eef2f7; --selected: #f1f4f9; --line: #dce2df; --line-soft: #edf0eb;
   --line-strong: #aab4b0; --chip-line: #e8ece8; --rule-accent: #c9d4e4; --control-line: #cfd8d3;
   --control-line-hover: #b8c6d6; --input-line: #7b8783; --focus: #5d81b0; --accent: #5a3e85;
-  --accent-strong: #46306a; --on-accent: #fff; --accent-tint: #e5eaf2; --on-ink: #fff; --brand-tick: #bdd6c0;
-  --red: #a44033; --red-tint: #f9eee9; --amber: #876013; --amber-tint: #faf3e0; --blue: #2c4f7c;
-  --blue-tint: #e9eef6; --green: #28634e; --green-tint: #eaf2e9; --grey-tint: #eff1ee; --error-ink: #91372c;
-  --error-bg: #fff1ee; --error-bg-soft: #fff7f5; --error-line: #eed0c8; --notice-ink: #755113;
-  --notice-bg: #fff6df; --notice-line: #eadcb5; --pending: #ad7a29; --icon-line: #b7c7bd; --icon-fill: #ccd7cd;
-  --icon-badge: #e2ece1; --shadow: #172b3503;
+  --accent-strong: #46306a; --on-accent: #ffffff; --accent-tint: #e5eaf2; --on-ink: #ffffff;
+  --brand-tick: #bdd6c0; --red: #a44033; --red-tint: #f9eee9; --amber: #876013; --amber-tint: #faf3e0;
+  --blue: #2c4f7c; --blue-tint: #e9eef6; --green: #28634e; --green-tint: #eaf2e9; --grey-tint: #eff1ee;
+  --error-ink: #91372c; --error-bg: #fff1ee; --error-bg-soft: #fff7f5; --error-line: #eed0c8;
+  --notice-ink: #755113; --notice-bg: #fff6df; --notice-line: #eadcb5; --pending: #ad7a29; --icon-line: #b7c7bd;
+  --icon-fill: #ccd7cd; --icon-badge: #e2ece1; --shadow: #172b3503;
 }
 @media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark;
   --ink: #e6ecea; --ink-soft: #c3ced0; --code: #c9d8d6; --muted: #9fb0b3; --heading-muted: #9db1ab;
@@ -49,6 +51,7 @@
   --notice-ink: #ecc777; --notice-bg: #33280e; --notice-line: #5e4a1a; --pending: #d9a441; --icon-line: #4a5f58;
   --icon-fill: #3a4d47; --icon-badge: #1f3d31; --shadow: #00000033;
 } }
+/* END generated tokens */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; color: var(--ink); background: var(--bg); font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
