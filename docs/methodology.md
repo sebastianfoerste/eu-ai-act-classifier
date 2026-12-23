@@ -273,8 +273,9 @@ Every duty is written once, as an item of `obligation_graph`, the product
 surface for review workflows. `obligations` lists the same duties in the same
 order for compatibility: the article, actor and requirement of each graph
 item, with a title, apart from the Art. 50 items, which
-`transparency_obligations` lists, and four review tasks that state no duty of
-the provider: Arts. 40 and 42 (presumptions of conformity), Art. 44
+`transparency_obligations` lists, and five review tasks that state no duty of
+the provider: Arts. 40 and 42 (presumptions of conformity), Art. 42(3) (the
+Cyber Resilience Act presumption for Art. 15 cybersecurity), Art. 44
 (certificates of notified bodies) and Art. 56 (codes of practice, addressed to
 the AI Office and the Board). The graph keeps them
 (`obligation_graph.GRAPH_ONLY_ITEMS`). Art. 41 is listed with its Art. 41(5)

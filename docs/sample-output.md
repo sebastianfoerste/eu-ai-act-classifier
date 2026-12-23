@@ -46,7 +46,7 @@ A high-risk case (`examples/credit_scoring.json`) returns `Risk tier: HIGH-RISK 
 ```text
 ...
   - Art. 9 AIA: Risk management system. Establish, document and maintain a continuous risk management system.
-  - Art. 10 AIA: Data and data governance. Apply data governance to training, validation and testing data sets.
+  - Art. 10 AIA: Data and data governance. Apply data governance to training, validation and testing data sets. A system that uses techniques involving the training of AI models with data is developed on training, validation and testing data sets that meet the quality criteria in Art. 10(2) to (4) and in Art. 4a(1) AIA whenever such data sets are used (Art. 10(1) AIA); for a system not using techniques involving the training of AI models, those provisions apply only to the testing data sets (Art. 10(6) AIA). To the extent strictly necessary for bias detection and correction under Art. 10(2), points (f) and (g), the provider may exceptionally process special categories of personal data, subject to appropriate safeguards and to all the conditions in Art. 4a(1), points (a) to (f) (Art. 4a(1) AIA).
   - Art. 11 AIA: Technical documentation. Draw up technical documentation (Annex IV) before placing on the market.
   ...
 ```
@@ -55,7 +55,7 @@ When a point is unsettled the disposition becomes `REQUIRES_REVIEW` (see `exampl
 
 ![Actual CLI output of eu-ai-act-classify examples/credit_scoring.json, rendered as an image: CreditSightScore classified HIGH-RISK, disposition DETERMINED, with its 22 obligations, the obligation graph, the binding application timeline and the source manifest](demo.png)
 
-*All 109 lines of `eu-ai-act-classify examples/credit_scoring.json`, hard-wrapped at 120 columns as a terminal of that width shows them, rendered as an image from the real output by [`scripts/render_demo.py`](../scripts/render_demo.py). The same output is committed as text in [`examples/classification-packet.md`](../examples/classification-packet.md).*
+*All 111 lines of `eu-ai-act-classify examples/credit_scoring.json`, hard-wrapped at 120 columns as a terminal of that width shows them, rendered as an image from the real output by [`scripts/render_demo.py`](../scripts/render_demo.py). The same output is committed as text in [`examples/classification-packet.md`](../examples/classification-packet.md).*
 
 This output, the worked examples and the playground reflect `main`, whose changes since the latest release are listed under Unreleased in [`CHANGELOG.md`](../CHANGELOG.md).
 
