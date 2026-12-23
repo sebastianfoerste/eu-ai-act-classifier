@@ -42,8 +42,9 @@ the detail in the sections below:
   actions have their own tokens ("Token convergence").
 - `guidance_eval` scores a synthetic Annex III benchmark; its existing results
   are unchanged ("Annex III synthetic benchmark").
-- The cockpit in `web/` uses Next.js 16.5.3, the December 2026 security
-  release (#99); the published playground contains no Next.js. CI can now
+- The cockpit in `web/` uses Next.js 16.5.3, which includes the fixes of the
+  Next.js security release of 15 December 2026 (#99); the published playground
+  contains no Next.js. CI can now
   re-run a failed Pages deploy ("A failed playground deploy can be re-run").
 
 ### Token convergence (owner decision 7)
