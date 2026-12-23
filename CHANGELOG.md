@@ -5,6 +5,60 @@ pull requests.
 
 ## Unreleased
 
+### Art. 6(1a) to (1c) as facts
+
+#### Added
+
+- Three optional profile facts for the paragraphs Regulation (EU) 2026/1744,
+  Art. 1, point (8), inserts in Art. 6, read only where
+  `annex_i_safety_component` and `annex_i_third_party_assessment` are both
+  true: `annex_i_component_non_safety_aspects_only` (Art. 6(1a), default
+  false; not for an AI system that is itself the Annex I product),
+  `annex_i_failure_endangers_health_safety` (Art. 6(1b), default null, read
+  only where the first is true) and `annex_i_assessment_solely_non_health_safety`
+  (Art. 6(1c), default false). Literal reading of Art. 6(1a)-(1c) AIA;
+  confirm with counsel.
+- `transitions.annex_i_route` applies them, so `section_b_product`,
+  `annex_i_section_unknown`, the Chapter III date and the Art. 27 route
+  question follow. Art. 6(1a) true with Art. 6(1b) false takes the system off
+  the Art. 6(1) route (info finding `HIGHRISK.6.1a`); Art. 6(1b) true keeps it
+  (`HIGHRISK.6.1b`); Art. 6(1c) true takes it off, and `HIGHRISK.6.1c` then
+  says that Art. 6(1)(b) is not met because of Art. 6(1c). Off the route the
+  Annex III route and everything else apply as usual.
+- An unknown answer (null) to any of the three keeps the route, high tier
+  included, and raises an open question naming the field and the paragraph,
+  so the report goes to review. Asserting Art. 6(1a) without answering
+  Art. 6(1b) never leaves the route silently.
+- A value given where the facts are not read is reported as not used
+  (`HIGHRISK.6.1.facts_unused`); `HIGHRISK.6.1.section_unused` names the
+  paragraph where Art. 6(1a) or (1c) leaves the route.
+- A system that Art. 6(1a) takes out of the safety components is not treated
+  as covered by Annex I, Section A legislation for the Art. 43(3) route
+  either (`transitions.covered_by_annex_i`); Art. 6(1c) does not change that
+  route.
+- `ART_6_1A` and `ART_6_1B` in `citations.py`, verified with two new VERIFIED
+  ledger rows that quote the Official Journal text pinned in `sources/`. The
+  VERIFIED row on Art. 6(1c), the PENDING row on the partial encoding and the
+  CORRECTED row on the corrigendum say what the engine now does;
+  `docs/omnibus-coverage.md` lists point (8) as encoded.
+- The guided intake asks the three facts after the third-party assessment
+  (Art. 6(1b) only after a yes to Art. 6(1a)); "I don't know" writes null.
+  `ANNEX_I_ROUTE` now excludes the off-route answers, so the Annex I act is
+  asked only on the route. The cockpit has a three-way control for each fact.
+  `tests/test_intake.py` has a third grid that varies them; the schema,
+  `fields.json`, `intake.json`, the intake fixtures and the playground wheel
+  are rebuilt; `tests/legal/fixtures/annex_i_sections.json` has seven new
+  cases.
+
+#### Upgrade notes
+
+- New optional input fields; existing profiles give the same result. A
+  profile that sets none of the three keeps its tier, disposition, findings
+  and obligations, and no bundled example or golden changes.
+- A client that sets `annex_i_component_non_safety_aspects_only` to true must
+  also answer `annex_i_failure_endangers_health_safety`, or the report goes to
+  review.
+
 ### Annex III synthetic benchmark (S5)
 
 #### Added
