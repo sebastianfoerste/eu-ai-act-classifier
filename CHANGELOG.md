@@ -85,14 +85,17 @@ existing profile, and no golden report changes.
   counsel.`; not for a Section B product on the route or a system Art. 6(1a)
   takes out. Off the route the engine has not classified the system under
   Art. 6(1), so the Art. 6(1) classification sentence is left out there
-  (`obligation_graph._ART_43_3_OFF_ROUTE`). The last-subparagraph logic is
-  unchanged.
+  (`obligation_graph._ART_43_3_OFF_ROUTE`). For a system on the Art. 6(1)
+  route, and under Art. 6(1c), the last-subparagraph logic is unchanged.
 - The Art. 43(1) choice for an Annex III, point 1 system is stated on the
   condition that the product is not covered by Annex I, Section A legislation
   wherever the system is covered by Annex I legislation but off the Art. 6(1)
   route, not only under Art. 6(1c): also for want of a third-party conformity
-  assessment, where the item used to state the Section A procedure alone
-  (`transitions.annex_i_section_open_for_art_43`). The condition now reads
+  assessment, where the item used to state only `Complete the applicable
+  conformity assessment.` (`transitions.annex_i_section_open_for_art_43`).
+  Such a system thus no longer reads as following Section A legislation's
+  own procedure under the last subparagraph of Art. 43(3) (literal reading,
+  confirm with counsel). The condition now reads
   `(Art. 43(3) AIA; off the Art. 6(1) route the section is not used)`.
 - `docs/omnibus-coverage.md` lists points (4) (Art. 3(14a) and (14b)), (6),
   (9), (10), (11), (12), (13), (19) and (26) as encoded and points (4)
