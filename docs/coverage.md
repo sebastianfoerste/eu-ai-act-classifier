@@ -11,7 +11,7 @@ screening input, not a legal conclusion; a lawyer reviews every result.
 
 | Point | Citation | Area | Minimal-profile outcome | Examples | Tests |
 |---|---|---|---|---|---|
-| `III.1.a` | Annex III(1)(a) AIA | Remote biometric identification | high_risk, determined | `examples/guidance/annex_iii_synthetic_benchmark.json` | `tests/test_obligations_and_artifacts.py` |
+| `III.1.a` | Annex III(1)(a) AIA | Remote biometric identification | high_risk, determined | `examples/guidance/annex_iii_synthetic_benchmark.json` | `tests/test_high_risk.py`<br>`tests/test_obligations_and_artifacts.py` |
 | `III.1.b` | Annex III(1)(b) AIA | Biometric categorisation by sensitive/protected attributes | high_risk, determined | `examples/guidance/annex_iii_synthetic_benchmark.json` | none |
 | `III.1.c` | Annex III(1)(c) AIA | Emotion recognition | high_risk, determined | `examples/guidance/annex_iii_synthetic_benchmark.json` | `tests/test_obligations_and_artifacts.py` |
 | `III.2` | Annex III(2) AIA | Safety component of critical infrastructure | high_risk, determined | `examples/guidance/annex_iii_synthetic_benchmark.json` | `tests/test_deployer_status.py`<br>`tests/test_high_risk.py`<br>`tests/test_intake.py`<br>`tests/test_obligation_catalog.py`<br>`tests/test_obligations_and_artifacts.py` |

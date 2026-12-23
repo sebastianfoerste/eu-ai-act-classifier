@@ -26,6 +26,8 @@ import pytest
 
 from eu_ai_act_classifier import SystemProfile, classify
 from eu_ai_act_classifier.intake import (
+    ANNEX_I_ASSERTED,
+    ANNEX_I_ROUTE,
     ANNEX_III_AREAS,
     BLOCK,
     CHANGE_OPEN,
@@ -46,6 +48,9 @@ from eu_ai_act_classifier.intake import (
 )
 from eu_ai_act_classifier.models import AnnexIII, Derogation, ProhibitedPractice
 from eu_ai_act_classifier.transitions import (
+    ANNEX_I_FACT_FIELDS,
+    annex_i_facts_unused,
+    annex_i_route,
     change_used,
     prohibition_applies,
     public_authority_status_used,
@@ -308,12 +313,79 @@ TRANSITION_GRID = _distinct(
     ]
 )
 
+# The Art. 6(1a) to (1c) facts are read only where both Art. 6(1) facts are true, and two
+# of their answers leave the route, so a third grid varies them with the Annex I act, an
+# Annex III area, a derogation and a legacy date: every off-route state still meets the
+# Annex III route, the Art. 111(2) questions and the questions that follow the route.
+# States with an unknown answer are included, as the intake writes null there.
+_ANNEX_I_FACT_STATES = [
+    # (Art. 6(1a), Art. 6(1b), Art. 6(1c), annex_i_legislation)
+    (False, None, False, None),
+    (False, None, False, "I.B.21"),
+    (True, False, False, None),
+    (True, False, False, "I.A.11"),
+    (True, True, False, None),
+    (False, None, True, None),
+    (True, False, True, "I.A.11"),
+    (True, True, True, "I.B.21"),
+    (None, None, False, "I.A.11"),
+    (True, None, False, None),
+    (False, None, None, None),
+]
+_ANNEX_I_FACT_AXES = {
+    "roles": [["provider"], ["deployer"]],
+    "scope": [(True, True), (False, True)],
+    "prohibited": [([], None), (["5.1.c"], None)],
+    "facts": _ANNEX_I_FACT_STATES,
+    "annex_iii_area": [None, "III.2", "III.4.a"],
+    "derogation": [{}, {"narrow_procedural_task": True}],
+    "dates": [(None, None), ("2025-01-01", None)],
+}
+
+
+def _annex_i_fact_grid() -> list[dict]:
+    profiles = []
+    for combo in itertools.product(*_ANNEX_I_FACT_AXES.values()):
+        roles, scope, prohibited, facts, annex_iii, derogation, dates = combo
+        profiles.append(
+            {
+                "name": "Grid system",
+                "roles": roles,
+                "is_ai_system": scope[0],
+                "eu_nexus": scope[1],
+                "prohibited_practices": prohibited[0],
+                "assessment_date": prohibited[1],
+                "annex_i_safety_component": True,
+                "annex_i_third_party_assessment": True,
+                "annex_i_component_non_safety_aspects_only": facts[0],
+                "annex_i_failure_endangers_health_safety": facts[1],
+                "annex_i_assessment_solely_non_health_safety": facts[2],
+                "annex_i_legislation": facts[3],
+                "annex_iii_area": annex_iii,
+                "derogation": dict(derogation),
+                "placing_on_market_date": dates[0],
+                "putting_into_service_date": dates[1],
+                "deployer_public_law_body": False,
+                "deployer_private_public_service": False,
+                "has_authorised_representative": True,
+                "deployer_public_authority": False,
+                "significant_change_after_application_date": False,
+            }
+        )
+    return profiles
+
+
+ANNEX_I_FACT_GRID = _distinct([_reachable(p) for p in _annex_i_fact_grid()])
+ALL_GRIDS = GRID + TRANSITION_GRID + ANNEX_I_FACT_GRID
+
 # A skipped question may change the report only by the engine's own statement that the
-# value is not used: a section without the Art. 6(1) route, a model date without a
+# value is not used: a section without the Art. 6(1) route, an Art. 6(1a) to (1c) fact
+# without both Art. 6(1) facts (or Art. 6(1b) without Art. 6(1a)), a model date without a
 # general-purpose AI model, a change answer without an Art. 111(2) legacy system, a
 # deployer status where it cannot change the result (public_authority_status_used).
 # Everything else, the disposition included, must match.
 _SECTION_UNUSED = "HIGHRISK.6.1.section_unused"
+_FACTS_UNUSED = "HIGHRISK.6.1.facts_unused"
 _GPAI_DATE_UNUSED = (
     "Article 111(3) check: gpai_model_placing_on_market_date is given, but no general-purpose "
     "AI model is screened (is_gpai_model is false), so the date is not used."
@@ -346,7 +418,9 @@ def _without_unused_statements(report: dict) -> dict:
     scope = dict(report["scope"])
     scope["notes"] = [note for note in map(_drop_unused, scope["notes"]) if note]
     scope["transitional_status"] = _drop_unused(scope["transitional_status"]) or _NO_TRANSITION
-    findings = [f for f in report["findings"] if f["rule_id"] != _SECTION_UNUSED]
+    findings = [
+        f for f in report["findings"] if f["rule_id"] not in (_SECTION_UNUSED, _FACTS_UNUSED)
+    ]
     return {**report, "findings": findings, "scope": scope}
 
 
@@ -394,7 +468,7 @@ def _with(profile: dict, assignment: dict[str, object]) -> dict:
     "question", [q for q in QUESTIONS if q.get("show_if")], ids=lambda q: q["id"]
 )
 def test_a_skipped_question_cannot_change_the_report(question: dict) -> None:
-    hidden = [p for p in GRID + TRANSITION_GRID if not holds(question["show_if"], p)]
+    hidden = [p for p in ALL_GRIDS if not holds(question["show_if"], p)]
     assert hidden, "the condition never hides the question on the grid"
     for profile in hidden:
         in_scope = holds(IN_SCOPE, profile)
@@ -412,7 +486,7 @@ def test_a_skipped_question_cannot_change_the_report(question: dict) -> None:
     ids=lambda q: q["id"],
 )
 def test_a_fail_closed_unknown_always_yields_requires_review(question: dict) -> None:
-    visible = [p for p in GRID + TRANSITION_GRID if holds(question.get("show_if"), p)]
+    visible = [p for p in ALL_GRIDS if holds(question.get("show_if"), p)]
     assert visible
     for profile in visible:
         changed = _with(profile, {question["field"]: question["unknown"]["value"]})
@@ -423,14 +497,62 @@ def test_value_unknowns_equal_a_model_default_only_where_it_fails_closed() -> No
     # A compact profile drops a default value, so "I don't know" reads back as an
     # omitted field. That is safe only for a conditional question whose default is the
     # null that the fail-closed test above checks yields requires_review wherever the
-    # question is asked (the Annex I act, the Art. 111(2) change answer and the deployer's
-    # public-authority status); any other default would be read as an answer.
+    # question is asked (the Annex I act, the Art. 6(1b) answer, the Art. 111(2) change
+    # answer and the deployer's public-authority status); any other default would be read
+    # as an answer.
     defaults = intake_definition()["defaults"]
     for question in QUESTIONS:
         if isinstance(question.get("unknown"), dict):
             value = question["unknown"]["value"]
             if value == read_field(defaults, question["field"]):
                 assert value is None and question.get("show_if"), question["id"]
+
+
+def test_the_annex_i_route_condition_follows_the_engine() -> None:
+    # ANNEX_I_ROUTE, which the Annex I act and the high-risk questions read, is the
+    # engine's route on every combination of the five Annex I facts.
+    values = {
+        "annex_i_safety_component": [False, True],
+        "annex_i_third_party_assessment": [False, True],
+        "annex_i_component_non_safety_aspects_only": [False, True, None],
+        "annex_i_failure_endangers_health_safety": [False, True, None],
+        "annex_i_assessment_solely_non_health_safety": [False, True, None],
+    }
+    on_route = off_route = 0
+    for combo in itertools.product(*values.values()):
+        profile = _normalised({"name": "x", **dict(zip(values, combo, strict=True))})
+        route = annex_i_route(SystemProfile.model_validate(profile))
+        assert holds(ANNEX_I_ROUTE, profile) is route, profile
+        on_route += route
+        off_route += holds(ANNEX_I_ASSERTED, profile) and not route
+    # Of the 27 asserted states, 11 leave the route: the 9 with 1c true, and the 2 with 1a
+    # true and 1b false where 1c is false or unknown.
+    assert (on_route, off_route) == (16, 11)
+    for profile in ALL_GRIDS:
+        assert holds(ANNEX_I_ROUTE, profile) is annex_i_route(SystemProfile.model_validate(profile))
+
+
+@pytest.mark.parametrize("field", [field for field, _article in ANNEX_I_FACT_FIELDS])
+def test_the_annex_i_facts_are_reported_as_not_used_exactly_where_they_are_skipped(
+    field: str,
+) -> None:
+    # The skip check drops the "not used" finding before comparing, so pin where it
+    # appears: for a value other than the default, exactly where the intake skips the
+    # question, and on profiles outside scope never, as the gates do not run there.
+    (question,) = [q for q in QUESTIONS if q["id"] == field]
+    default = SystemProfile.model_fields[field].default
+    checked = 0
+    for profile in ALL_GRIDS:
+        for value in (True, False, None):
+            changed = _normalised({**profile, field: value})
+            findings = [f["rule_id"] for f in _report(changed)["findings"]]
+            reported = _FACTS_UNUSED in findings
+            unused = annex_i_facts_unused(SystemProfile.model_validate(changed))
+            assert reported is (bool(unused) and holds(IN_SCOPE, changed)), changed
+            if value is not default and holds(IN_SCOPE, changed):
+                assert (field in unused) is not holds(question["show_if"], changed), changed
+                checked += 1
+    assert checked
 
 
 def test_the_change_question_follows_the_engines_legacy_test() -> None:
@@ -543,7 +665,7 @@ def test_the_public_authority_status_is_reported_as_not_used_exactly_where_it_is
     # As for the change answer: the sentence appears for a given status wherever the
     # engine's deployer test fails, and exactly there the intake skips the question.
     checked = 0
-    for profile in GRID + TRANSITION_GRID:
+    for profile in ALL_GRIDS:
         if not holds(IN_SCOPE, profile):
             continue
         used = public_authority_status_used(SystemProfile.model_validate(profile))
@@ -891,6 +1013,17 @@ def test_question_articles_are_citations_the_engine_already_makes() -> None:
             "annex_i_third_party_assessment": True,
             "annex_i_section": "B",
         },
+        # Art. 6(1a) and (1b), each as its own finding.
+        *(
+            {
+                "name": "x",
+                "annex_i_safety_component": True,
+                "annex_i_third_party_assessment": True,
+                "annex_i_component_non_safety_aspects_only": True,
+                "annex_i_failure_endangers_health_safety": endangers,
+            }
+            for endangers in (True, False)
+        ),
         *({"name": "x", "annex_iii_area": area.value} for area in AnnexIII),
     ]
     corpus = "\n".join(

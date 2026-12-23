@@ -13,7 +13,10 @@ placement on 1, 2 and 3 August 2025 and 2026, and unknown dates.
 A case states the facts in plain language, the `SystemProfile` that expresses
 them, and the result the source text requires. The ported and the new cases
 were written before the port's first test run, and no expectation was changed
-after one.
+after one. The seven `annex-i-art-6-1*` cases in `annex_i_sections.json` were
+written from Art. 1, point (8), of the pinned Regulation (EU) 2026/1744 text in
+the same change as the Art. 6(1a) to (1c) facts, after the rule code; they
+passed on their first run and no expectation was changed.
 
 ## File format
 

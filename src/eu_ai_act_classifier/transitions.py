@@ -38,17 +38,142 @@ ANNEX_X_CARVE_OUT = (
 )
 
 
-def annex_i_route(profile: SystemProfile) -> bool:
-    """Art. 6(1) AIA: an Annex I product or safety component that needs third-party
-    conformity assessment."""
+# Art. 6(1a) to (1c) AIA, inserted by Regulation (EU) 2026/1744, Art. 1, point (8). Every
+# statement the report makes on them carries this sentence.
+ART_6_1A_1C_READING = "Literal reading of Art. 6(1a)-(1c) AIA; confirm with counsel."
+# The facts in the order the intake asks them, with the paragraph each records.
+ANNEX_I_FACT_FIELDS = (
+    ("annex_i_assessment_solely_non_health_safety", "Art. 6(1c) AIA"),
+    ("annex_i_component_non_safety_aspects_only", "Art. 6(1a) AIA"),
+    ("annex_i_failure_endangers_health_safety", "Art. 6(1b) AIA"),
+)
+_ANNEX_I_FACT_DEFAULTS = {
+    "annex_i_assessment_solely_non_health_safety": False,
+    "annex_i_component_non_safety_aspects_only": False,
+    "annex_i_failure_endangers_health_safety": None,
+}
+
+
+def annex_i_asserted(profile: SystemProfile) -> bool:
+    """Both Art. 6(1) facts as the profile states them: an Annex I product or safety
+    component (point (a)) that needs third-party conformity assessment (point (b)). Only
+    then are the Art. 6(1a) to (1c) facts read."""
 
     return profile.annex_i_safety_component and profile.annex_i_third_party_assessment
+
+
+def annex_i_not_safety_component(profile: SystemProfile) -> bool:
+    """Art. 6(1a) and (1b) AIA: the profile states that the system counts under
+    Art. 6(1)(a) only as a safety component, is solely used for the non-safety related
+    aspects Art. 6(1a) lists, and that its failure or malfunctioning would not endanger
+    health and safety. Then it does not qualify as a safety component. An unknown answer
+    to either does not take the system off the route under this paragraph (fail closed).
+    Literal reading; confirm with counsel."""
+
+    return (
+        annex_i_asserted(profile)
+        and profile.annex_i_component_non_safety_aspects_only is True
+        and profile.annex_i_failure_endangers_health_safety is False
+    )
+
+
+def annex_i_safety_component_kept(profile: SystemProfile) -> bool:
+    """Art. 6(1b) AIA: the system is solely used for the Art. 6(1a) aspects, but its
+    failure or malfunctioning would endanger health and safety, so it qualifies as a
+    safety component notwithstanding Art. 6(1a)."""
+
+    return (
+        annex_i_asserted(profile)
+        and profile.annex_i_component_non_safety_aspects_only is True
+        and profile.annex_i_failure_endangers_health_safety is True
+    )
+
+
+def annex_i_assessment_other_risks_only(profile: SystemProfile) -> bool:
+    """Art. 6(1c) AIA: the profile states that the third-party conformity assessment is
+    required solely due to risks other than risks to health and safety, so Art. 6(1)(b)
+    is not met. An unknown answer does not take the system off the route under this
+    paragraph (fail closed). Literal reading; confirm with counsel."""
+
+    return annex_i_asserted(profile) and profile.annex_i_assessment_solely_non_health_safety is True
+
+
+def annex_i_route(profile: SystemProfile) -> bool:
+    """Art. 6(1) AIA: an Annex I product or safety component that needs third-party
+    conformity assessment, unless Art. 6(1a) (read with Art. 6(1b)) or Art. 6(1c) takes it
+    off the route on the facts the profile states."""
+
+    return (
+        annex_i_asserted(profile)
+        and not annex_i_not_safety_component(profile)
+        and not annex_i_assessment_other_risks_only(profile)
+    )
+
+
+def annex_i_open_facts(profile: SystemProfile) -> list[str]:
+    """The Art. 6(1a) to (1c) facts the profile leaves unknown where they are read: each
+    raises an open question, so the report goes to review."""
+
+    if not annex_i_asserted(profile):
+        return []
+    open_facts = []
+    if profile.annex_i_assessment_solely_non_health_safety is None:
+        open_facts.append("annex_i_assessment_solely_non_health_safety")
+    if profile.annex_i_component_non_safety_aspects_only is None:
+        open_facts.append("annex_i_component_non_safety_aspects_only")
+    elif (
+        profile.annex_i_component_non_safety_aspects_only is True
+        and profile.annex_i_failure_endangers_health_safety is None
+    ):
+        open_facts.append("annex_i_failure_endangers_health_safety")
+    return open_facts
+
+
+def annex_i_facts_unused(profile: SystemProfile) -> list[str]:
+    """The Art. 6(1a) to (1c) facts given (other than their defaults) where the engine does
+    not read them: all three without both Art. 6(1) facts, and Art. 6(1b) unless
+    annex_i_component_non_safety_aspects_only is true. Exactly there the intake skips
+    them."""
+
+    given = [
+        field
+        for field, _ in ANNEX_I_FACT_FIELDS
+        if getattr(profile, field) is not _ANNEX_I_FACT_DEFAULTS[field]
+    ]
+    if not annex_i_asserted(profile):
+        return given
+    if profile.annex_i_component_non_safety_aspects_only is not True:
+        return [field for field in given if field == "annex_i_failure_endangers_health_safety"]
+    return []
+
+
+def covered_by_annex_i(profile: SystemProfile) -> bool:
+    """Whether the profile's Annex I facts count for Art. 43(3) AIA: an Annex I product or
+    safety component, unless Art. 6(1a), which applies "for the purposes of this
+    Regulation", takes the safety component out (annex_i_not_safety_component). Art. 6(1c)
+    concerns only the condition in Art. 6(1)(b), so it does not count here."""
+
+    return profile.annex_i_safety_component and not annex_i_not_safety_component(profile)
 
 
 def section_b_product(profile: SystemProfile) -> bool:
     """An Art. 6(1) high-risk system for a product listed in Annex I, Section B."""
 
     return annex_i_route(profile) and profile.effective_annex_i_section is AnnexISection.SECTION_B
+
+
+def annex_i_section_open_for_art_43(profile: SystemProfile) -> bool:
+    """Off the Art. 6(1) route only because of Art. 6(1c) AIA. Art. 6(1c) concerns only the
+    condition in Art. 6(1)(b), so the product stays covered by Annex I legislation
+    (covered_by_annex_i), but off the route the section is not used, so whether that
+    legislation is in Section A, which decides Art. 43(3) AIA, stays open. Literal reading
+    of Art. 6(1a)-(1c) and Art. 43(3) AIA; confirm with counsel."""
+
+    return (
+        not annex_i_route(profile)
+        and annex_i_assessment_other_risks_only(profile)
+        and covered_by_annex_i(profile)
+    )
 
 
 def annex_i_section_unknown(profile: SystemProfile) -> bool:

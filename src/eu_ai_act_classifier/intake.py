@@ -62,10 +62,29 @@ IN_SCOPE = {
 # Includes III.unsure: an asserted Art. 6(3) condition still adds the Art. 49(2)
 # registration item there.
 ANNEX_III_ANY = {"not": {"field": "annex_iii_area", "is": None}}
-ANNEX_I_ROUTE = {
+# Both Art. 6(1) facts as answered (transitions.annex_i_asserted): only then are the
+# Art. 6(1a) to (1c) facts asked.
+ANNEX_I_ASSERTED = {
     "all": [
         {"field": "annex_i_safety_component", "is": True},
         {"field": "annex_i_third_party_assessment", "is": True},
+    ]
+}
+# The Art. 6(1) route as the engine takes it (transitions.annex_i_route): both facts, unless
+# Art. 6(1a) with Art. 6(1b) false, or Art. 6(1c), takes the system off it. An unknown
+# answer (null) does not take it off by itself, as in the engine.
+ANNEX_I_ROUTE = {
+    "all": [
+        ANNEX_I_ASSERTED,
+        {
+            "not": {
+                "all": [
+                    {"field": "annex_i_component_non_safety_aspects_only", "is": True},
+                    {"field": "annex_i_failure_endangers_health_safety", "is": False},
+                ]
+            }
+        },
+        {"not": {"field": "annex_i_assessment_solely_non_health_safety", "is": True}},
     ]
 }
 # Facts the engine reads only once the system is high-risk (Art. 6 AIA) and not
@@ -350,6 +369,61 @@ QUESTIONS: list[dict[str, Any]] = [
         "unknown": BLOCK,
     },
     {
+        "id": "annex_i_assessment_solely_non_health_safety",
+        "kind": "boolean",
+        "field": "annex_i_assessment_solely_non_health_safety",
+        "title": "Is that third-party conformity assessment required solely due to risks other "
+        "than risks to health and safety?",
+        "hint": "For example risks relating to the distribution of radio spectrum or "
+        "electromagnetic interference that do not affect health and safety. Yes: Art. 6(1)(b) "
+        "is not met and the Art. 6(1) route does not apply (literal reading, confirm with "
+        "counsel). I don't know goes to review and keeps the route unless another answer "
+        "takes the system off it.",
+        "article": "Art. 6(1c) AIA",
+        # Read only where both Art. 6(1) facts are true (transitions.annex_i_asserted);
+        # elsewhere the engine reports a given value as not used.
+        "show_if": {"all": [IN_SCOPE, ANNEX_I_ASSERTED]},
+        # Where it is asked, null raises an open question (rules.high_risk).
+        "unknown": {"value": None},
+    },
+    {
+        "id": "annex_i_component_non_safety_aspects_only",
+        "kind": "boolean",
+        "field": "annex_i_component_non_safety_aspects_only",
+        "title": "Is the system only a safety component of that product, solely used for "
+        "non-safety related aspects of user assistance, performance optimisation, service "
+        "efficiency, automation or convenience or quality control?",
+        "hint": "Applies only to a safety component, not where the AI system is itself the "
+        "product. Yes, with a failure that would not endanger health and safety: it does not "
+        "qualify as a safety component and the Art. 6(1) route does not apply (literal "
+        "reading, confirm with counsel). I don't know goes to review and keeps the route "
+        "unless another answer takes the system off it.",
+        "article": "Art. 6(1a) AIA",
+        "show_if": {"all": [IN_SCOPE, ANNEX_I_ASSERTED]},
+        "unknown": {"value": None},
+    },
+    {
+        "id": "annex_i_failure_endangers_health_safety",
+        "kind": "boolean",
+        "field": "annex_i_failure_endangers_health_safety",
+        "title": "Would the failure or malfunctioning of the system endanger health and safety?",
+        "hint": "Yes: it qualifies as a safety component notwithstanding Art. 6(1a), so "
+        "Art. 6(1a) does not take it off the Art. 6(1) route (literal reading, confirm with "
+        "counsel). I don't know goes to review and keeps the route unless another answer "
+        "takes the system off it.",
+        "article": "Art. 6(1b) AIA",
+        # Read only where Art. 6(1a) is answered yes; elsewhere a given value is not used.
+        "show_if": {
+            "all": [
+                IN_SCOPE,
+                ANNEX_I_ASSERTED,
+                {"field": "annex_i_component_non_safety_aspects_only", "is": True},
+            ]
+        },
+        # The model default is null too: an unanswered question stays a review question.
+        "unknown": {"value": None},
+    },
+    {
         "id": "annex_i_legislation",
         "kind": "single",
         "field": "annex_i_legislation",
@@ -363,7 +437,8 @@ QUESTIONS: list[dict[str, Any]] = [
         "Art. 50 and any Annex III duties for review.",
         "article": "Art. 6(1) AIA",
         "options": _options(AnnexILegislation),
-        # Off the Art. 6(1) route the engine reports a given act as unused.
+        # Off the Art. 6(1) route, also where Art. 6(1a) or (1c) leaves it, the engine
+        # reports a given act as unused.
         "show_if": {"all": [IN_SCOPE, ANNEX_I_ROUTE]},
         # Not known: the report keeps the Section A duties and goes to review.
         "unknown": {"value": None},

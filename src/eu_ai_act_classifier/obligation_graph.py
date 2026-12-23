@@ -66,8 +66,11 @@ from .models import (
 from .rules.base import on_or_after
 from .transitions import (
     ANNEX_X_CARVE_OUT,
+    ART_6_1A_1C_READING,
+    annex_i_section_open_for_art_43,
     before,
     chapter_iii_date,
+    covered_by_annex_i,
     cut_off_flag,
     derogation_asserted,
     derogation_note,
@@ -1206,6 +1209,14 @@ _ANNEX_III_POINT_1 = {
 }
 
 
+# Off the Art. 6(1) route because of Art. 6(1c) alone, the section is not used, so the
+# report does not know whether Art. 43(3), last subparagraph (Section A only) applies.
+_SECTION_OPEN_CONDITION = (
+    "the product is not covered by Annex I, Section A legislation (Art. 43(3) AIA; off the "
+    "Art. 6(1) route under Art. 6(1c) the section is not used)"
+)
+
+
 def _art_43_requirement(profile: SystemProfile) -> str:
     """The Art. 43 item, with the Art. 43(1) AIA choice for an Annex III, point 1 system.
 
@@ -1215,18 +1226,26 @@ def _art_43_requirement(profile: SystemProfile) -> str:
     gets the sentence as a condition. A product under Annex I, Section A legislation
     follows that legislation's procedure (Art. 43(3), last subparagraph, as replaced by
     Regulation (EU) 2026/1744, Art. 1, point (19)), as _internal_control_route reads it.
+    A system that Art. 6(1a) AIA takes out of the safety components is not covered that
+    way (transitions.covered_by_annex_i). Art. 6(1c) leaves the product covered, but off
+    the route its section is not used, so the sentence applies on the condition that the
+    legislation is not in Section A (transitions.annex_i_section_open_for_art_43; fail
+    closed; literal reading, confirm with counsel).
     """
 
     area = profile.annex_iii_area
     if area not in _ANNEX_III_POINT_1 and area is not AnnexIII.UNSURE:
         return _ART_43_REQUIREMENT
-    if profile.annex_i_safety_component and not section_b_product(profile):
+    section_open = annex_i_section_open_for_art_43(profile)
+    if covered_by_annex_i(profile) and not section_b_product(profile) and not section_open:
         return _ART_43_REQUIREMENT
+    conditions = ["the system falls in Annex III, point 1"] if area is AnnexIII.UNSURE else []
+    if section_open:
+        conditions.append(_SECTION_OPEN_CONDITION)
     scope = (
-        "If the system falls in Annex III, point 1, internal"
-        if area is AnnexIII.UNSURE
-        else "Annex III, point 1: internal"
+        f"If {' and '.join(conditions)}, internal" if conditions else "Annex III, point 1: internal"
     )
+    reading = f" {ART_6_1A_1C_READING}" if section_open else ""
     return (
         f"{_ART_43_REQUIREMENT} {scope} control (Annex VI) is open only where the provider has "
         "applied harmonised standards or, where applicable, common specifications in "
@@ -1234,7 +1253,7 @@ def _art_43_requirement(profile: SystemProfile) -> str:
         "exist, or the provider has applied only part of a harmonised standard, Annex VII "
         "applies, with a notified body (Art. 43(1) AIA). Interpretation (S2): "
         f"{EN_18286} is a quality management system standard and does not by its title cover "
-        "the Section 2 requirements, so applying it alone does not open Annex VI."
+        f"the Section 2 requirements, so applying it alone does not open Annex VI.{reading}"
     )
 
 
@@ -1251,9 +1270,16 @@ def _internal_control_route(profile: SystemProfile) -> bool:
     That subparagraph names Section A only, so a Section B product in points 2 to 8
     takes the Art. 43(2) route like any other Annex III system. The section counts
     only on the Art. 6(1) route, where the profile gives it (elsewhere the engine
-    reports it as not used, HIGHRISK.6.1.section_unused).
+    reports it as not used, HIGHRISK.6.1.section_unused). A system that Art. 6(1a) AIA
+    takes out of the safety components (annex_i_component_non_safety_aspects_only true,
+    annex_i_failure_endangers_health_safety false) is not covered by Annex I legislation
+    for this purpose (transitions.covered_by_annex_i; literal reading of Art. 6(1a)-(1c)
+    AIA, confirm with counsel). Art. 6(1c) concerns only Art. 6(1)(b), so it leaves the
+    product covered, but off the route its section is not used and may be Section A, so
+    such a system keeps the Art. 44 item for review, as an Annex I product whose section
+    is not given does (fail closed; same reading, confirm with counsel).
     """
     area = profile.annex_iii_area
     if area is None or area is AnnexIII.UNSURE or area in _ANNEX_III_POINT_1:
         return False
-    return not profile.annex_i_safety_component or section_b_product(profile)
+    return not covered_by_annex_i(profile) or section_b_product(profile)
