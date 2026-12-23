@@ -5,6 +5,84 @@ pull requests.
 
 ## Unreleased
 
+### Token convergence (owner decision 7)
+
+On the owner's choice of 22 December 2026. No classifier output changes; the
+playground looks as before, the cockpit takes the playground's colours.
+
+#### Added
+
+- `design/tokens.json`, the one source of the colour roles of both UI
+  surfaces, each with a light and a dark value. A role is shared, so both
+  surfaces draw it in the same colour, or belongs to one surface
+  (`cockpit.`/`playground.` ids). Each surface keeps its CSS variable names
+  through a name map, so the existing theme tests read the stylesheets as
+  before.
+- `scripts/build_tokens.py` (standard library only) writes the three token
+  blocks of `docs/playground/styles.css` and `web/app/globals.css` (light,
+  dark by system setting, dark by stored choice; both dark blocks still
+  screen-only, so print uses the light set) between generated-region
+  comments. The output is committed; there is no build step. `--check` exits
+  1 when a stylesheet is stale.
+- `tests/test_tokens.py`: both generated regions equal what the script
+  writes from the JSON, every token in either stylesheet comes from the JSON,
+  a shared role has one value on both surfaces in each scheme, and the source
+  rejects a role on the wrong surface.
+- Cockpit tokens `--focus` (the focus ring), `--accent` (the primary button,
+  the selected inventory item, the active tri-state button, checkboxes and
+  the page eyebrow) and `--accent-tint` (behind the active tri-state button).
+  `web/lib/theme.test.ts` pins every focus ring to `--focus`, the primary
+  actions to `--accent` and `--blue` to the limited-risk badge alone, and
+  checks the new text pairs (`--accent` on `--background`, `--surface` and
+  `--accent-tint`, `--on-primary` on `--accent`) at 4.5:1 and the focus ring
+  on its four surfaces at 3:1.
+
+#### Changed
+
+- `--blue` in the cockpit drew the limited tier, the primary button and the
+  focus ring; it now draws only the limited-risk badge (and the evidence
+  states that share its pill), as D2 did for the playground.
+- The cockpit's shared roles take the playground's values, so its colours
+  change visibly: warmer grey surfaces and lines, a purple primary button
+  instead of a bright blue one, a muted blue focus ring, and the
+  playground's tier tones and tints on the status pills. Token by token
+  (light; dark):
+  `--background` #f6f7f8 to #f4f5f2; #0f1419 to #101b21.
+  `--surface` unchanged; #171d24 to #17262e.
+  `--surface-muted` #f0f3f5 to #eef2f7; #1f2730 to #1f3039 (the playground's
+  `--hover`, whose dark value keeps `--control-border` at 3:1 on it).
+  `--border` #d7dde3 to #dce2df; #2e3945 to #2b3d47.
+  `--control-border` #d7dde3 to #cfd8d3; #6a7786 to #667b84.
+  `--input-border` #7a8794 to #7b8783; #7a8794 to #6b818a.
+  `--text` #17202a to #172b35; #e7ecf1 to #e6ecea.
+  `--muted` #63707e to #5d6a70; #9aa7b4 to #9fb0b3.
+  `--on-primary` unchanged; #0c1730 to #1c1230.
+  `--blue` #1f5eff to #2c4f7c; #8fb0ff to #9dbcec.
+  `--green` #147a53 to #28634e; #5ecb9c to #7fcaa6.
+  `--amber` #9a6400 to #876013; #e3b04b to #e0b354.
+  `--red` #b42318 to #a44033; #f59a8e to #f0958a.
+  `--success-bg` #e9f7ef to #eaf2e9; #12301f to #17332a.
+  `--info-bg` #eaf1ff to #e9eef6; #17274a to #1c2c45.
+  `--warning-bg` #fff5db to #faf3e0; #33270c to #35290f.
+  `--danger-bg` #fff0ee to #f9eee9; #3a1c18 to #3a1f1c.
+  The cockpit-only tokens (`--muted-on-tint`, `--violet`, the pill border
+  tones, `--info-bg-soft`, `--info-text`, `--info-muted`, `--code-bg`,
+  `--code-text`, `--shadow`, `--print-ink`) keep their values.
+- The light control-line ratios pinned in `web/lib/theme.test.ts` move with
+  the new values (1.37, 1.23, 1.28, 1.24 to 1.46, 1.30, 1.33, 1.28) and stay
+  below 3:1, as the owner decided; no contrast threshold changes.
+- The playground's token blocks are generated too; their values are the
+  same, with `#fff` written `#ffffff`.
+- `docs/playground.png` and `docs/cockpit.png` are recaptured (1440 x 1180
+  and 1180 px wide, as before); the cockpit capture shows the new colours and
+  the obligation tracker's 26 graph items, and its alt text says 26.
+- ADR 0004 records the shared token source; the adaptation plan marks D1's
+  token note, the Tokens line of the design direction and owner decision 7
+  as resolved. axe-core (WCAG 2.2 AA tags, headless Chromium, 23 December
+  2026) reports no violation on the playground (empty, classified, field
+  guide, guided) or the cockpit's three routes, light, dark and stored dark,
+  at 1280 and 375 px.
+
 ### Remaining Regulation (EU) 2026/1744 coverage gaps
 
 Wording only: no tier, disposition or listed obligation changes for any
