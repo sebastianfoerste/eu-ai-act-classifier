@@ -596,9 +596,17 @@ def test_art_6_1a_takes_the_system_out_of_the_art_43_3_coverage() -> None:
     assert "(Art. 43(1) AIA)" not in art_43(covered)
     assert art_43(_facts_report(annex_iii_area=area, **_OFF_1A)) == art_43(plain)
     off_1c = art_43(_facts_report(annex_iii_area=area, **_OFF_1C))
-    assert off_1c.startswith(art_43(covered))
+    assert off_1c.startswith("Complete the applicable conformity assessment. If the product")
     assert "If the product is not covered by Annex I, Section A legislation" in off_1c
     assert "(Art. 43(1) AIA)" in off_1c
+    # The Art. 43(3) procedure: stated for the Section A product, on a condition off the
+    # route under Art. 6(1c), not at all once Art. 6(1a) takes the system out.
+    section_a = "For a product covered by Annex I, Section A legislation, the provider follows"
+    assert section_a in art_43(covered)
+    off_route = "If the product is covered by Annex I, Section A legislation (off the Art. 6(1)"
+    assert off_route in off_1c
+    assert off_1c.endswith(f"(Art. 43(3) AIA). {_READING}")
+    assert "Art. 43(3)" not in art_43(plain)
 
 
 def test_off_the_route_no_section_b_question_and_no_fria_route_question() -> None:

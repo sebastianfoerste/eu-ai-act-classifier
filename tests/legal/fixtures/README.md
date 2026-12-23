@@ -16,7 +16,12 @@ were written before the port's first test run, and no expectation was changed
 after one. The seven `annex-i-art-6-1*` cases in `annex_i_sections.json` were
 written from Art. 1, point (8), of the pinned Regulation (EU) 2026/1744 text in
 the same change as the Art. 6(1a) to (1c) facts, after the rule code; they
-passed on their first run and no expectation was changed.
+passed on their first run and no expectation was changed. The three `art43-3-*` cases
+in `art40_art43_1_harmonised_standards.json` were written from Art. 1, point (19), of
+the same text in the change that states the Art. 43(3) procedure in the Art. 43 item,
+after the rule code; in that change the expectation of
+`art43-3-point-1-with-section-a-product`, which held the bare item text, was rewritten
+to the procedure the item now states.
 
 ## File format
 

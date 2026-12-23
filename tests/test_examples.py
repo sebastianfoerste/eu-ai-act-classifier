@@ -104,10 +104,11 @@ def test_life_insurer_carries_provider_and_deployer_duties() -> None:
     assert "Art. 43(2) AIA" in graph
     assert "Art. 44 AIA" not in graph
     # Dates and counts stated in docs/worked-examples/life-insurer-pricing.md: the
-    # Section 5 and Chapter IX items, the Art. 43(2) item among them, carry the literal
-    # Art. 113 date; the Section 2 and 3 items carry the point (c)(i) date; the two Art. 4 items
-    # (provider and deployer) carry the Chapter I date.
-    literal = {f"Art. {n} AIA" for n in (40, 41, 42, 43, 47, 48, 49, 72, 73)} | {"Art. 43(2) AIA"}
+    # Section 5 and Chapter IX items, the Art. 42(3) and Art. 43(2) items among them, carry
+    # the literal Art. 113 date; the Section 2 and 3 items carry the point (c)(i) date; the
+    # two Art. 4 items (provider and deployer) carry the Chapter I date.
+    literal = {f"Art. {n} AIA" for n in (40, 41, 42, 43, 47, 48, 49, 72, 73)}
+    literal |= {"Art. 42(3) AIA", "Art. 43(2) AIA"}
     for item in report.obligation_graph:
         if item.article == "Art. 4 AIA":
             expected = "2025-02-02"
@@ -117,9 +118,9 @@ def test_life_insurer_carries_provider_and_deployer_duties() -> None:
     assert len([ob for ob in report.obligations if ob.applies_to.value == "provider"]) == 22
     assert len([ob for ob in report.obligations if ob.applies_to.value == "deployer"]) == 3
     assert len(report.documentation_required) == 5
-    assert len(report.obligation_graph) == 27
+    assert len(report.obligation_graph) == 28
     assert (
-        sum(item.review_status.value == "review_required" for item in report.obligation_graph) == 13
+        sum(item.review_status.value == "review_required" for item in report.obligation_graph) == 14
     )
 
 

@@ -31,6 +31,7 @@ from .catalog import LATER_PROHIBITIONS
 from .citations import POINT_A_EXCEPTION_DATE, POINT_C_ANNEX_I, POINT_C_ANNEX_III
 from .labels import DEROGATION_LABELS, option_label
 from .models import (
+    SAFETY_COMPONENT_DEFINITION,
     AnnexIII,
     AnnexILegislation,
     AnnexISection,
@@ -354,6 +355,8 @@ QUESTIONS: list[dict[str, Any]] = [
         "field": "annex_i_safety_component",
         "title": "Is the system a product, or a safety component of a product, covered by "
         "the Union harmonisation legislation in Annex I?",
+        "hint": f"{SAFETY_COMPONENT_DEFINITION} Your answer is taken as a fact; the classifier "
+        "does not apply the definition.",
         "article": "Art. 6(1) AIA",
         "show_if": IN_SCOPE,
         "unknown": BLOCK,

@@ -245,6 +245,7 @@
       "kind": "boolean",
       "field": "annex_i_safety_component",
       "title": "Is the system a product, or a safety component of a product, covered by the Union harmonisation legislation in Annex I?",
+      "hint": "Art. 3(14) AIA: a safety component is a component of a product or of an AI system which fulfils a safety function for that product or AI system, or the failure or malfunctioning of which endangers the health and safety of persons or property; a component fulfils a safety function where its intended purpose is to prevent or mitigate risks to health and safety of persons or property. Your answer is taken as a fact; the classifier does not apply the definition.",
       "article": "Art. 6(1) AIA",
       "show_if": {
         "all": [

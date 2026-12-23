@@ -196,7 +196,13 @@ FIELD_GROUPS: list[tuple[str, list[tuple[str, str]]]] = [
     (
         "High-risk screens (Art. 6 AIA)",
         [
-            ("annex_i_safety_component", "Art. 6(1)(a): product or safety component."),
+            (
+                "annex_i_safety_component",
+                "Art. 6(1)(a): product or safety component, a fact the profile states. Art. "
+                "3(14): a safety component fulfils a safety function (its intended purpose is to "
+                "prevent or mitigate risks to health and safety of persons or property) or its "
+                "failure or malfunctioning endangers the health and safety of persons or property.",
+            ),
             ("annex_i_third_party_assessment", "Art. 6(1)(b): third-party conformity assessment."),
             (
                 "annex_i_assessment_solely_non_health_safety",

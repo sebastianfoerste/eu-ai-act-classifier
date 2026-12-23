@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from .catalog import ART_2_2, ART_49_2
+from .catalog import ART_2_2, ART_27_DPIA_NOTE, ART_27_TEMPLATE_NOTE, ART_49_2
 from .models import ClassificationReport, Disposition, ObligationGraphItem
 
 ARTIFACT_NAMES = {
@@ -57,7 +57,9 @@ def render_artifact(name: str, report: ClassificationReport) -> str:
                 "Identify specific fundamental-rights risks.",
                 "Describe human oversight measures.",
                 "Describe governance, mitigation and complaint mechanisms.",
-                "Record whether a DPIA covers any overlapping obligation.",
+                f"Record whether a DPIA covers any overlapping obligation. {ART_27_DPIA_NOTE}",
+                f"Record whether the AI Office questionnaire template is available. "
+                f"{ART_27_TEMPLATE_NOTE}",
             ],
         )
     if name == "annex-iv-checklist":

@@ -485,6 +485,37 @@ def public_authority_registration_requirement(
     return requirement
 
 
+# Art. 27(4) and (5) AIA as replaced by Regulation (EU) 2026/1744, Art. 1, point (13)
+# (VERIFIED ledger row). The Art. 27 graph item and the FRIA draft (artifacts.py) both
+# state them.
+ART_27_DPIA_NOTE = (
+    "Where an obligation in Art. 27 is already met through a data protection impact "
+    "assessment under Art. 35 of Regulation (EU) 2016/679 or Art. 27 of Directive (EU) "
+    "2016/680, the deployer may include cross-references to the relevant sections of that "
+    "assessment, or relevant parts of it, in the fundamental rights impact assessment "
+    "(Art. 27(4) AIA)."
+)
+ART_27_TEMPLATE_NOTE = (
+    "The AI Office develops a questionnaire template, including through an automated tool, "
+    "to facilitate compliance with Art. 27 in a simplified manner; where relevant, it allows "
+    "those cross-references (Art. 27(5) AIA)."
+)
+# Art. 10(1) and (6) AIA as replaced, and Art. 4a(1) AIA as inserted, by Regulation (EU)
+# 2026/1744, Art. 1, points (9) and (6) (VERIFIED ledger rows). Point (9)(b) deletes
+# Art. 10(5), whose subject (special categories of personal data for bias detection and
+# correction) is now in Art. 4a, so the item names Art. 4a and not the deleted paragraph.
+ART_10_REQUIREMENT = (
+    "Apply data governance to training, validation and testing data sets. A system that "
+    "uses techniques involving the training of AI models with data is developed on training, "
+    "validation and testing data sets that meet the quality criteria in Art. 10(2) to (4) "
+    "and in Art. 4a(1) AIA whenever such data sets are used (Art. 10(1) AIA); for a system "
+    "not using techniques involving the training of AI models, those provisions apply only "
+    "to the testing data sets (Art. 10(6) AIA). To the extent strictly necessary for bias "
+    "detection and correction under Art. 10(2), points (f) and (g), the provider may "
+    "exceptionally process special categories of personal data, subject to appropriate "
+    "safeguards and to all the conditions in Art. 4a(1), points (a) to (f) (Art. 4a(1) AIA)."
+)
+
 # Arts. 9 to 15 AIA (Chapter III, Section 2): article number, requirement and evidence
 # artifact of each provider duty. The titles are in DUTY_TITLES.
 HIGH_RISK_SECTION_2_DUTIES: tuple[tuple[int, str, str], ...] = (
@@ -495,7 +526,7 @@ HIGH_RISK_SECTION_2_DUTIES: tuple[tuple[int, str, str], ...] = (
     ),
     (
         10,
-        "Apply data governance to training, validation and testing data sets.",
+        ART_10_REQUIREMENT,
         "Data governance record.",
     ),
     (

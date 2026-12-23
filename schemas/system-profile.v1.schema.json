@@ -594,6 +594,7 @@
     },
     "annex_i_safety_component": {
       "default": false,
+      "description": "Art. 6(1)(a) AIA: the system is intended to be used as a safety component of a product covered by the Union harmonisation legislation in Annex I, or is itself such a product. Art. 3(14) AIA: a safety component is a component of a product or of an AI system which fulfils a safety function for that product or AI system, or the failure or malfunctioning of which endangers the health and safety of persons or property; a component fulfils a safety function where its intended purpose is to prevent or mitigate risks to health and safety of persons or property. A fact the profile states; the classifier does not apply the definition.",
       "title": "Annex I Safety Component",
       "type": "boolean"
     },

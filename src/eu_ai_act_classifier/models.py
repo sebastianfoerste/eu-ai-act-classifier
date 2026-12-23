@@ -358,6 +358,19 @@ class ChildSexualAbuseMaterialScreen(Article5aFacts):
     )
 
 
+# Art. 3(14) AIA as replaced by Regulation (EU) 2026/1744, Art. 1, point (4)(a) (VERIFIED
+# ledger row). The profile states annex_i_safety_component as a fact; the engine does not
+# apply the definition. The field description, the intake hint, the playground field guide
+# and the Annex I route finding (rules/high_risk.py) all quote this text.
+SAFETY_COMPONENT_DEFINITION = (
+    "Art. 3(14) AIA: a safety component is a component of a product or of an AI system which "
+    "fulfils a safety function for that product or AI system, or the failure or "
+    "malfunctioning of which endangers the health and safety of persons or property; a "
+    "component fulfils a safety function where its intended purpose is to prevent or "
+    "mitigate risks to health and safety of persons or property."
+)
+
+
 class SystemProfile(BaseModel):
     """Structured description of an AI system with characterised facts."""
 
@@ -490,7 +503,15 @@ class SystemProfile(BaseModel):
     )
 
     # High-risk screens
-    annex_i_safety_component: bool = False  # Art. 6(1)(a): product / safety component
+    annex_i_safety_component: bool = Field(
+        default=False,
+        description=(
+            "Art. 6(1)(a) AIA: the system is intended to be used as a safety component of a "
+            "product covered by the Union harmonisation legislation in Annex I, or is itself "
+            f"such a product. {SAFETY_COMPONENT_DEFINITION} A fact the profile states; the "
+            "classifier does not apply the definition."
+        ),
+    )
     annex_i_third_party_assessment: bool = False  # Art. 6(1)(b): third-party conformity assessment
     # Art. 6(1a) to (1c) AIA, inserted by Regulation (EU) 2026/1744, Art. 1, point (8). Read
     # only where both Art. 6(1) facts above are true (transitions.annex_i_route); elsewhere
