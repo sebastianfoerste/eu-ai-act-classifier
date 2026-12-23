@@ -181,8 +181,9 @@ solely for risks other than risks to health and safety does not meet
 Art. 6(1)(b)), on every Annex I route where
 `annex_i_assessment_solely_non_health_safety` is not true; `HIGHRISK.6.1b`,
 Art. 6(1b), where it keeps a system that Art. 6(1a) would take off; and, for
-Section A, `HIGHRISK.2.13`, the Art. 2(13) note on delegated acts. Both citations were
-read in the Official Journal text of Regulation (EU) 2026/1744 on 11 November
+Section A, `HIGHRISK.2.13`, the Art. 2(13) note on delegated acts. The citations of
+`HIGHRISK.6.1c` and `HIGHRISK.2.13` (Art. 6(1c), Art. 2(13)) were read in the
+Official Journal text of Regulation (EU) 2026/1744 on 11 November
 2026 and are verified; the claim ledger records the source. Art. 6(1a) and
 (1b), cited by `HIGHRISK.6.1a` and `HIGHRISK.6.1b`, were read in the same text
 on 23 December 2026 and are verified too.
@@ -682,7 +683,11 @@ Art. 43(1) choice: internal control (Annex VI) only where harmonised standards
 or common specifications were applied for the Section 2 requirements, Annex
 VII otherwise; an unsettled Annex III point gets the same sentence as a
 condition, and a product under Annex I, Section A legislation, which follows
-that legislation's procedure (Art. 43(3), last subparagraph), does not. The
+that legislation's procedure (Art. 43(3), last subparagraph), does not. Off the
+Art. 6(1) route under Art. 6(1c) the section is not used, so the sentence is
+stated on the condition that the product is not covered by Section A
+legislation (see the Art. 6(1a) to (1c) paragraph; literal reading, confirm
+with counsel). The
 Decision is not in the report's source manifest, whose `binding_level_1`
 status covers the AI Act and its amendments only. Fixture:
 `tests/legal/fixtures/art40_art43_1_harmonised_standards.json`.

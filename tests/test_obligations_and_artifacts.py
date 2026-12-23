@@ -719,6 +719,8 @@ def test_art_43_1_sentence_is_kept_wherever_section_a_is_not_established_in_poin
     assert ("Annex VII applies, with a notified body" in item.requirement) is keeps_sentence
     conditional = "If the product is not covered by Annex I, Section A legislation"
     assert (conditional in item.requirement) is art_6_1c
+    reading = "Literal reading of Art. 6(1a)-(1c) AIA; confirm with counsel."
+    assert item.requirement.endswith(reading) is art_6_1c
 
 
 def test_report_cites_the_ai_act_as_amended_by_regulation_2026_1744() -> None:

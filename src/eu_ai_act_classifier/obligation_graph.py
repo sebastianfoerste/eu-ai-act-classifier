@@ -66,6 +66,7 @@ from .models import (
 from .rules.base import on_or_after
 from .transitions import (
     ANNEX_X_CARVE_OUT,
+    ART_6_1A_1C_READING,
     annex_i_section_open_for_art_43,
     before,
     chapter_iii_date,
@@ -1244,6 +1245,7 @@ def _art_43_requirement(profile: SystemProfile) -> str:
     scope = (
         f"If {' and '.join(conditions)}, internal" if conditions else "Annex III, point 1: internal"
     )
+    reading = f" {ART_6_1A_1C_READING}" if section_open else ""
     return (
         f"{_ART_43_REQUIREMENT} {scope} control (Annex VI) is open only where the provider has "
         "applied harmonised standards or, where applicable, common specifications in "
@@ -1251,7 +1253,7 @@ def _art_43_requirement(profile: SystemProfile) -> str:
         "exist, or the provider has applied only part of a harmonised standard, Annex VII "
         "applies, with a notified body (Art. 43(1) AIA). Interpretation (S2): "
         f"{EN_18286} is a quality management system standard and does not by its title cover "
-        "the Section 2 requirements, so applying it alone does not open Annex VI."
+        f"the Section 2 requirements, so applying it alone does not open Annex VI.{reading}"
     )
 
 
