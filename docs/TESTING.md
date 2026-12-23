@@ -98,6 +98,7 @@ at 375 px, and the date and state controls work from the keyboard.
 uv run python scripts/build_schemas.py      # schemas/*.json
 uv run python scripts/build_playground.py   # playground samples, field guide and wheel
 uv run python scripts/build_coverage.py     # docs/coverage.md
+uv run python scripts/build_tokens.py       # colour tokens in docs/playground/styles.css and web/app/globals.css, from design/tokens.json
 uv run eu-ai-act-classify examples/credit_scoring.json --json > examples/classification-packet.json
 uv run eu-ai-act-classify examples/credit_scoring.json > examples/classification-packet.md
 uv run python scripts/render_demo.py        # docs/demo.png, needs headless Chrome
