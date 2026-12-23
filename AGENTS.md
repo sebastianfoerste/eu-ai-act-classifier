@@ -28,7 +28,8 @@ uv build && uv venv /tmp/smoke && uv pip install --python /tmp/smoke/bin/python 
 
 The coverage floor (`--cov-fail-under`) is the integer part of the measured total; raise it when coverage grows, never lower it to get green.
 
-`uv run pytest` includes two parity checks on generated files. When one fails, regenerate the files; do not edit the test.
+`uv run pytest` includes three parity checks on generated files. When one fails, regenerate the files; do not edit the test.
 
 - Schema parity, `tests/test_schemas.py`: `uv run python scripts/build_schemas.py`.
 - Playground parity, `tests/test_playground.py`: `uv run python scripts/build_playground.py`. Any change under `src/` needs it, because it rebuilds the committed playground wheel.
+- Token parity, `tests/test_tokens.py`: `uv run python scripts/build_tokens.py`, after any change to `design/tokens.json`. It writes the colour tokens of `docs/playground/styles.css` and `web/app/globals.css`.

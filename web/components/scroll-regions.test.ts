@@ -128,7 +128,7 @@ describe("scroll regions", () => {
       ({ selectors }) => selectors.includes(".tableWrap:focus-visible") && selectors.includes("pre:focus-visible"),
     );
     const outlines = (body: string) => [...body.matchAll(/(?<![\w-])(outline(?:-[a-z-]+)?)\s*:\s*([^;}]+)/g)];
-    expect(ring?.body ?? "").toMatch(/outline: 3px solid var\(--blue\);/);
+    expect(ring?.body ?? "").toMatch(/outline: 3px solid var\(--focus\);/);
     expect(outlines(ring?.body ?? "").map(([, property]) => property)).toEqual(["outline", "outline-offset"]);
     // No other rule may touch the outline of a table wrapper or a code block, also not in a
     // selector list and not through outline-style, outline-color or outline-width.

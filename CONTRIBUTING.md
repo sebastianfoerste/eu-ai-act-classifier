@@ -16,6 +16,7 @@ uv sync --extra dev
 uv run ruff check . && uv run ruff format --check .
 uv run pytest                                  # must pass before any PR
 uv run python scripts/build_playground.py      # after any rule change, then commit the result
+uv run python scripts/build_tokens.py          # after editing design/tokens.json, then commit both stylesheets
 ```
 
 ## Reporting an issue

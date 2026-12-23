@@ -64,10 +64,17 @@ const TEXT: Array<[string, string]> = [
   ["muted", "surface"],
   ["muted", "surface-muted"],
   ["muted-on-tint", "surface-muted"],
+  // The limited-risk tier badge, and the tier blue on a plain surface.
   ["blue", "background"],
   ["blue", "surface"],
   ["blue", "info-bg"],
-  ["on-primary", "blue"],
+  // Links and primary actions: the page eyebrow on the background, the active tri-state
+  // button on its tint, and the primary button's text on its fill. --on-primary was
+  // paired with --blue until the primary button moved to --accent (token convergence).
+  ["accent", "background"],
+  ["accent", "surface"],
+  ["accent", "accent-tint"],
+  ["on-primary", "accent"],
   ["green", "success-bg"],
   ["amber", "warning-bg"],
   // .rowMessage.error in a table cell.
@@ -90,11 +97,15 @@ const DARK_CONTROL_LINES: Array<[string, string]> = [
 // The same lines in the light set stay below 3:1, at the ratios recorded here. This is a
 // recorded design decision of the owner and open for change. Changing a light control
 // line token fails this test on purpose, so the change is made here too.
+// Token convergence (owner decision 7, 22 December 2026) moved --control-border,
+// --surface, --surface-muted, --background and --danger-bg to the playground's values
+// (--control-line, --paper, --hover, --bg, --red-tint), so the ratios moved from 1.37,
+// 1.23, 1.28 and 1.24; each is a little higher and all stay below 3:1, as decided.
 const LIGHT_CONTROL_LINES_BELOW: Array<[string, string, string]> = [
-  ["control-border", "surface", "1.37"],
-  ["control-border", "surface-muted", "1.23"],
-  ["control-border", "background", "1.28"],
-  ["control-border", "danger-bg", "1.24"],
+  ["control-border", "surface", "1.46"],
+  ["control-border", "surface-muted", "1.30"],
+  ["control-border", "background", "1.33"],
+  ["control-border", "danger-bg", "1.28"],
 ];
 // The line around a text field, select or text area, where the line alone shows the
 // field, in both sets: 3:1 (WCAG 2.2 SC 1.4.11; owner's decision of 23 November 2026).
@@ -104,13 +115,14 @@ const FIELD_LINES: Array<[string, string]> = [
   ["input-border", "background"],
   ["input-border", "danger-bg"],
 ];
-// The focus ring, in both sets: 3:1.
+// The focus ring, in both sets: 3:1. Drawn in --focus since token convergence; it was
+// --blue, which also drew the limited tier and the primary button.
 const FOCUS: Array<[string, string]> = [
-  ["blue", "background"],
-  ["blue", "surface"],
-  ["blue", "surface-muted"],
+  ["focus", "background"],
+  ["focus", "surface"],
+  ["focus", "surface-muted"],
   // The Retry metadata button inside .errorBanner.
-  ["blue", "danger-bg"],
+  ["focus", "danger-bg"],
 ];
 
 // Every way CSS writes a colour without a token: hex, a colour function, one of the 148
@@ -377,7 +389,7 @@ describe("colour tokens", () => {
         if (/^(?:0|none)$/.test(value.trim())) continue;
         const tokens = [...value.matchAll(/var\(\s*--([\w-]+)/g)].map(([, name]) => name);
         expect(tokens.length, where).toBeGreaterThan(0);
-        for (const name of tokens) expect(["control-border", "input-border", "blue"], where).toContain(name);
+        for (const name of tokens) expect(["control-border", "input-border", "accent"], where).toContain(name);
       }
     }
   });
@@ -398,6 +410,25 @@ describe("colour tokens", () => {
   ] as const)("%s: the focus ring reaches 3:1", (_scheme, tokens) => {
     for (const [ring, surface] of FOCUS) {
       expect(contrast(tokens[ring], tokens[surface]), `--${ring} on --${surface}`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  // Every focus ring is 3px of --focus, and the tier blue draws only the limited-risk
+  // badge: no control, link or ring takes it (D2 for the cockpit).
+  it("draws focus rings with --focus, primary actions with --accent and --blue only on the tier badge", () => {
+    const outlines = rules.filter((rule) => /(?:^|[\s;])outline(?:-color)?\s*:/.test(rule.body));
+    expect(outlines.map((rule) => rule.selector)).toEqual([
+      ".textInput:focus-visible, .primaryButton:focus-visible, .secondaryButton:focus-visible, .tableWrap:focus-visible, pre:focus-visible",
+    ]);
+    for (const rule of outlines) expect(rule.body, rule.selector).toMatch(/outline: 3px solid var\(--focus\);/);
+    expect(rules.filter((rule) => /var\(--blue\)/.test(rule.body)).map((rule) => rule.selector)).toEqual([".statusPill.info"]);
+    const primary = rules.find((rule) => rule.selector === ".primaryButton");
+    expect(primary?.body ?? "").toMatch(/background: var\(--accent\);/);
+    expect(primary?.body ?? "").toMatch(/border-color: var\(--accent\);/);
+    expect(primary?.body ?? "").toMatch(/color: var\(--on-primary\);/);
+    for (const selector of [".inventoryItem.selected", ".triState button.active", ".eyebrow", ".toggleLine input, .multiCheck input"]) {
+      const rule = rules.find((candidate) => candidate.selector === selector);
+      expect(rule?.body ?? "", selector).toMatch(/var\(--accent\)/);
     }
   });
 

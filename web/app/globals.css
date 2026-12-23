@@ -1,80 +1,81 @@
-/* Colour tokens. The dark set applies with the system setting unless the Theme button
-   stored "light", and always when it stored "dark" (the script in app/layout.tsx sets
-   data-theme before the first paint). The two dark blocks must stay identical;
-   lib/theme.test.ts checks that and the contrast of the text and control pairs. Both
-   dark blocks are for screens only, so a page printed from a dark screen uses the
-   light set. */
+/* Colour tokens, written by scripts/build_tokens.py from design/tokens.json, which holds
+   the roles this sheet shares with the playground (docs/playground/styles.css) and the
+   ones it keeps to itself; tests/test_tokens.py checks that the region below is current.
+   The dark set applies with the system setting unless the Theme button stored "light",
+   and always when it stored "dark" (the script in app/layout.tsx sets data-theme before
+   the first paint). lib/theme.test.ts checks the contrast of the text, control and focus
+   pairs. --focus draws the focus ring, --accent the primary button and the selected
+   states, and --blue only the limited-risk tier. Both dark blocks are for screens only,
+   so a page printed from a dark screen uses the light set. */
+/* BEGIN generated tokens: edit design/tokens.json, then run scripts/build_tokens.py */
 :root {
   color-scheme: light;
-  --background: #f6f7f8;
+  --background: #f4f5f2;
   --surface: #ffffff;
-  --surface-muted: #f0f3f5;
-  --border: #d7dde3;
-  /* The line around a button, the tri-state buttons and an inventory item; 3:1 on its
-     surface in the dark set. In the light set it stays below 3:1 by the owner's decision
-     (LIGHT_CONTROL_LINES_BELOW in lib/theme.test.ts). */
-  --control-border: #d7dde3;
-  /* The line around a text field, select or text area, which alone shows the field:
-     3:1 in both sets (WCAG 2.2 SC 1.4.11; owner's decision of 23 November 2026). */
-  --input-border: #7a8794;
-  --text: #17202a;
-  /* 4.54:1 on --surface-muted. The earlier #64717f reached 4.48:1 there, below 4.5:1. */
-  --muted: #63707e;
-  /* Muted text on --surface-muted: a stronger tone than --muted, 5.94:1 there. */
+  --surface-muted: #eef2f7;
+  --border: #dce2df;
+  --control-border: #cfd8d3;
+  --input-border: #7b8783;
+  --text: #172b35;
+  --muted: #5d6a70;
   --muted-on-tint: #525e6b;
-  --blue: #1f5eff;
-  /* Text on a --blue button. */
+  --accent: #5a3e85;
   --on-primary: #ffffff;
-  --green: #147a53;
-  --amber: #9a6400;
-  --red: #b42318;
+  --accent-tint: #e5eaf2;
+  --focus: #5d81b0;
+  --blue: #2c4f7c;
+  --green: #28634e;
+  --amber: #876013;
+  --red: #a44033;
   --violet: #6246a8;
-  --success-bg: #e9f7ef;
+  --success-bg: #eaf2e9;
   --success-border: #b8e2cc;
-  --info-bg: #eaf1ff;
+  --info-bg: #e9eef6;
   --info-bg-soft: #eef5ff;
   --info-border: #c7d8ff;
   --info-text: #1b427e;
   --info-muted: #43658e;
-  --warning-bg: #fff5db;
+  --warning-bg: #faf3e0;
   --warning-border: #ead18b;
-  --danger-bg: #fff0ee;
+  --danger-bg: #f9eee9;
   --danger-border: #fac7c0;
   --code-bg: #111827;
   --code-text: #f8fafc;
   --shadow: 0 16px 50px rgba(23, 32, 42, 0.08);
-  /* Text and the notice frame of a printed draft; print always uses the light set. */
   --print-ink: #000000;
 }
 
 @media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --background: #0f1419;
-    --surface: #171d24;
-    --surface-muted: #1f2730;
-    --border: #2e3945;
-    --control-border: #6a7786;
-    --input-border: #7a8794;
-    --text: #e7ecf1;
-    --muted: #9aa7b4;
+    --background: #101b21;
+    --surface: #17262e;
+    --surface-muted: #1f3039;
+    --border: #2b3d47;
+    --control-border: #667b84;
+    --input-border: #6b818a;
+    --text: #e6ecea;
+    --muted: #9fb0b3;
     --muted-on-tint: #aab6c2;
-    --blue: #8fb0ff;
-    --on-primary: #0c1730;
-    --green: #5ecb9c;
-    --amber: #e3b04b;
-    --red: #f59a8e;
+    --accent: #b9a2e6;
+    --on-primary: #1c1230;
+    --accent-tint: #2a2740;
+    --focus: #8fb3e6;
+    --blue: #9dbcec;
+    --green: #7fcaa6;
+    --amber: #e0b354;
+    --red: #f0958a;
     --violet: #b9a2e6;
-    --success-bg: #12301f;
+    --success-bg: #17332a;
     --success-border: #24553c;
-    --info-bg: #17274a;
+    --info-bg: #1c2c45;
     --info-bg-soft: #162338;
     --info-border: #2c4580;
     --info-text: #b7ccf5;
     --info-muted: #93aad6;
-    --warning-bg: #33270c;
+    --warning-bg: #35290f;
     --warning-border: #5e4a17;
-    --danger-bg: #3a1c18;
+    --danger-bg: #3a1f1c;
     --danger-border: #6d312a;
     --code-bg: #0b1016;
     --code-text: #e7ecf1;
@@ -86,31 +87,34 @@
 @media screen {
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --background: #0f1419;
-    --surface: #171d24;
-    --surface-muted: #1f2730;
-    --border: #2e3945;
-    --control-border: #6a7786;
-    --input-border: #7a8794;
-    --text: #e7ecf1;
-    --muted: #9aa7b4;
+    --background: #101b21;
+    --surface: #17262e;
+    --surface-muted: #1f3039;
+    --border: #2b3d47;
+    --control-border: #667b84;
+    --input-border: #6b818a;
+    --text: #e6ecea;
+    --muted: #9fb0b3;
     --muted-on-tint: #aab6c2;
-    --blue: #8fb0ff;
-    --on-primary: #0c1730;
-    --green: #5ecb9c;
-    --amber: #e3b04b;
-    --red: #f59a8e;
+    --accent: #b9a2e6;
+    --on-primary: #1c1230;
+    --accent-tint: #2a2740;
+    --focus: #8fb3e6;
+    --blue: #9dbcec;
+    --green: #7fcaa6;
+    --amber: #e0b354;
+    --red: #f0958a;
     --violet: #b9a2e6;
-    --success-bg: #12301f;
+    --success-bg: #17332a;
     --success-border: #24553c;
-    --info-bg: #17274a;
+    --info-bg: #1c2c45;
     --info-bg-soft: #162338;
     --info-border: #2c4580;
     --info-text: #b7ccf5;
     --info-muted: #93aad6;
-    --warning-bg: #33270c;
+    --warning-bg: #35290f;
     --warning-border: #5e4a17;
-    --danger-bg: #3a1c18;
+    --danger-bg: #3a1f1c;
     --danger-border: #6d312a;
     --code-bg: #0b1016;
     --code-text: #e7ecf1;
@@ -118,6 +122,7 @@
     --print-ink: #000000;
   }
 }
+/* END generated tokens */
 
 * {
   box-sizing: border-box;
@@ -207,8 +212,8 @@ small {
 }
 
 .primaryButton {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--on-primary);
   font-weight: 680;
   padding: 0 14px;
@@ -238,6 +243,7 @@ small {
   color: var(--green);
 }
 
+/* The limited-risk tier badge (and the in-progress evidence states): the one rule on --blue. */
 .statusPill.info {
   background: var(--info-bg);
   border-color: var(--info-border);
@@ -505,8 +511,8 @@ small {
 }
 
 .inventoryItem.selected {
-  border-color: var(--blue);
-  box-shadow: inset 3px 0 0 var(--blue);
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .inventoryItem span {
@@ -575,6 +581,7 @@ textarea {
 
 .toggleLine input,
 .multiCheck input {
+  accent-color: var(--accent);
   height: 16px;
   min-height: 16px;
   width: 16px;
@@ -609,9 +616,9 @@ textarea {
 }
 
 .triState button.active {
-  background: var(--info-bg);
-  border-color: var(--blue);
-  color: var(--blue);
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent);
   font-weight: 720;
 }
 
@@ -844,7 +851,7 @@ th {
 }
 
 .eyebrow {
-  color: var(--blue);
+  color: var(--accent);
   font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: 0.06em;
@@ -997,7 +1004,7 @@ ol.questionList li {
 .secondaryButton:focus-visible,
 .tableWrap:focus-visible,
 pre:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
