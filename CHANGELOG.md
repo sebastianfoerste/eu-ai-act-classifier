@@ -5,6 +5,38 @@ pull requests.
 
 ## Unreleased
 
+### DOCX export (ADR 0003, part 2)
+
+#### Added
+
+- `--format docx` writes the draft artifacts (`--artifact`, `--artifacts-dir`)
+  and the review dossier (`--dossier-dir`) as Word files. The default stays
+  `md`. File names are the same, ending in `.docx`; the dossier keeps its JSON
+  files, and `dossier.json` lists the `.docx` names.
+- Each DOCX opens with `DRAFT_NOTICE` as its first paragraph, ahead of the
+  heading. The document title starts with "DRAFT: ", and the document comment
+  is the notice.
+- The writer is `eu_ai_act_classifier.docx_export` (`render_docx`,
+  `write_artifacts_docx`, `write_review_dossier_docx`). It needs the new
+  optional `[docx]` extra, `python-docx>=0.8.11`:
+  `pip install 'eu-ai-act-classifier[docx]'`. The core install stays
+  Pydantic-only, and importing the package does not import `docx`.
+- Without the extra, `--format docx` prints that install command and exits 2
+  before it writes anything.
+- CI installs the extra in the test job and tests its floor in the
+  lowest-direct job. The package job still installs only the core wheel.
+- The coverage floor rises from 96 % to 97 % (`--cov-fail-under=97`), the
+  integer part of the measured total, 97.01 % on 22 December 2026.
+- The cockpit keeps "Draft package": a DOCX download there would need the
+  extra in its Python bridge.
+
+#### Fixed
+
+- A system name longer than about 240 characters made `--artifacts-dir` fail
+  with "File name too long", in Markdown as in DOCX, because the file names
+  start with the name. The name part of an artifact file name is now cut to
+  80 characters.
+
 ### A failed playground deploy can be re-run
 
 #### Fixed

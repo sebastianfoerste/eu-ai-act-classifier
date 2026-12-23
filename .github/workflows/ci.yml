@@ -28,14 +28,14 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
-      - run: uv sync --locked --extra dev --extra mcp
+      - run: uv sync --locked --extra dev --extra mcp --extra docx
       - name: Lint
         run: uv run ruff check .
       - name: Format check
         run: uv run ruff format --check .
       - name: Tests with coverage gate
-        # The floor is the integer part of the measured total (96.90 % on 2026-11-23).
-        run: uv run pytest --cov=eu_ai_act_classifier --cov-report=term --cov-fail-under=96
+        # The floor is the integer part of the measured total (97.01 % on 2026-12-22).
+        run: uv run pytest --cov=eu_ai_act_classifier --cov-report=term --cov-fail-under=97
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: matrix.python-version == '3.13'
         with:
@@ -58,7 +58,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Tests at the lowest direct dependency versions
-        run: uv run --isolated --resolution lowest-direct --extra dev --extra mcp pytest
+        run: uv run --isolated --resolution lowest-direct --extra dev --extra mcp --extra docx pytest
       - name: Lock file untouched
         run: git diff --exit-code -- uv.lock
 

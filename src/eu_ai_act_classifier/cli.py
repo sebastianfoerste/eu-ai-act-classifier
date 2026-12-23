@@ -4,6 +4,7 @@
     eu-ai-act-classify profile.json --json     # machine-readable report
     cat profile.json | eu-ai-act-classify -    # read from stdin
     eu-ai-act-classify profile.json --strict   # exit 1 if prohibited or requires_review
+    eu-ai-act-classify profile.json --dossier-dir out --format docx   # needs the [docx] extra
     eu-ai-act-classify --version               # print the classifier version
 
 ``--strict`` lets the classifier sit in a CI step or an intake pipeline as a
@@ -76,6 +77,15 @@ def main(argv: list[str] | None = None) -> int:
         help="Directory for a complete draft review dossier bundle.",
     )
     parser.add_argument(
+        "--format",
+        choices=["md", "docx"],
+        default="md",
+        help=(
+            "File format for --artifacts-dir and --dossier-dir (default md). docx needs "
+            "the [docx] extra."
+        ),
+    )
+    parser.add_argument(
         "--schema",
         choices=["profile", "report"],
         help="Print the JSON Schema of the input profile or the output report.",
@@ -122,6 +132,16 @@ def main(argv: list[str] | None = None) -> int:
         print("error: --artifact requires --artifacts-dir", file=sys.stderr)
         return 2
 
+    docx = args.format == "docx" and bool(args.artifact or args.dossier_dir)
+    if docx:
+        from .docx_export import MissingDocxExtraError, require_docx
+
+        try:
+            require_docx()
+        except MissingDocxExtraError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+
     try:
         if args.profile == "-":
             raw = sys.stdin.read()
@@ -153,7 +173,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.artifact and args.artifacts_dir:
         try:
             selected_artifacts(args.artifact)
-            paths = write_artifacts(args.artifact, Path(args.artifacts_dir), report)
+            if docx:
+                from .docx_export import write_artifacts_docx
+
+                paths = write_artifacts_docx(args.artifact, Path(args.artifacts_dir), report)
+            else:
+                paths = write_artifacts(args.artifact, Path(args.artifacts_dir), report)
         except OSError as exc:
             print(f"error: cannot write artifacts: {exc}", file=sys.stderr)
             return 2
@@ -166,7 +191,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.dossier_dir:
         try:
-            paths = write_review_dossier(Path(args.dossier_dir), report)
+            if docx:
+                from .docx_export import write_review_dossier_docx
+
+                paths = write_review_dossier_docx(Path(args.dossier_dir), report)
+            else:
+                paths = write_review_dossier(Path(args.dossier_dir), report)
         except OSError as exc:
             print(f"error: cannot write dossier: {exc}", file=sys.stderr)
             return 2

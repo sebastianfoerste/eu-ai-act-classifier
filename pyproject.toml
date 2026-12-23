@@ -34,6 +34,10 @@ dependencies = ["pydantic>=2.11"]
 # Capped below 2: the server imports mcp.server.fastmcp, which mcp 2.0 renamed. At least
 # 1.21.1: earlier releases import a pydantic internal that pydantic 2.14 removed.
 mcp = ["mcp>=1.21.1,<2"]
+# DOCX copies of the draft artifacts and the dossier (ADR 0003). Kept optional so the
+# core stays Pydantic-only. 0.8.11 is the first release that imports on Python 3.13
+# (earlier ones import collections.Sequence); the lowest-direct job tests it.
+docx = ["python-docx>=0.8.11"]
 dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6"]
 
 [project.scripts]
