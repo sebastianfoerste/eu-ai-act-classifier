@@ -71,6 +71,7 @@ from .rules.base import on_or_after
 from .transitions import (
     ANNEX_X_CARVE_OUT,
     ART_6_1A_1C_READING,
+    annex_i_assessment_other_risks_only,
     annex_i_route,
     annex_i_section_open_for_art_43,
     before,
@@ -107,7 +108,7 @@ _ART_43_REQUIREMENT = "Complete the applicable conformity assessment."
 # Art. 43(3) AIA as replaced by Regulation (EU) 2026/1744, Art. 1, point (19), first and
 # third subparagraphs (VERIFIED ledger row). The last subparagraph is applied in
 # _internal_control_route and _art_43_requirement.
-_ART_43_3_SECTION_A = (
+_ART_43_3_PROCEDURE = (
     "the provider follows the conformity assessment procedure required under that "
     "legislation; the requirements in Chapter III, Section 2 apply and are part of that "
     "assessment, and the Art. 17 quality management system is also assessed, with "
@@ -116,13 +117,27 @@ _ART_43_3_SECTION_A = (
     "conformity assessment that does not involve a third party, provided that it has "
     "applied harmonised standards, the manufacturer may use that option only if it has also "
     "applied harmonised standards or, where applicable, common specifications referred to in "
-    "Art. 41, covering all requirements in Chapter III, Section 2. The classification of the "
+    "Art. 41, covering all requirements in Chapter III, Section 2."
+)
+# On the Art. 6(1) route: the third subparagraph's Art. 6(1) classification sentence.
+_ART_43_3_SECTION_A = (
+    f"{_ART_43_3_PROCEDURE} The classification of the "
     "product as a high-risk AI system under Art. 6(1) "
     "does not affect the choice of conformity assessment procedure that legislation gives the "
     "manufacturer, and the manufacturer is not required to choose a procedure involving "
     "third-party conformity assessment only because the product includes a high-risk AI "
     "system as a safety component, if that legislation does not require it (Art. 43(3) AIA)."
 )
+# Off the Art. 6(1) route the engine has not classified the system under Art. 6(1), so the
+# Art. 6(1) classification sentence is left out and the last sentence of the third
+# subparagraph stands alone.
+_ART_43_3_OFF_ROUTE = (
+    f"{_ART_43_3_PROCEDURE} The manufacturer is not required to choose a procedure involving "
+    "third-party conformity assessment only because the product includes a high-risk AI "
+    "system as a safety component, if that legislation does not require it (Art. 43(3) AIA)."
+)
+# Where the section is not given or not used, the procedure is stated on a condition.
+_ART_43_3_READING = "Literal reading of Art. 43(3) AIA; confirm with counsel."
 # Art. 42(3) AIA, added by Regulation (EU) 2026/1744, Art. 1, point (18) (VERIFIED ledger
 # row). A presumption like Art. 42(1) and (2), so a review task (GRAPH_ONLY_ITEMS). No profile
 # field records the Cyber Resilience Act's scope or its Art. 12(1) conditions.
@@ -1274,11 +1289,11 @@ _ANNEX_III_POINT_1 = {
 }
 
 
-# Off the Art. 6(1) route because of Art. 6(1c) alone, the section is not used, so the
-# report does not know whether Art. 43(3), last subparagraph (Section A only) applies.
+# Off the Art. 6(1) route the section is not used, so the report does not know whether
+# Art. 43(3), last subparagraph (Section A only) applies.
 _SECTION_OPEN_CONDITION = (
     "the product is not covered by Annex I, Section A legislation (Art. 43(3) AIA; off the "
-    "Art. 6(1) route under Art. 6(1c) the section is not used)"
+    "Art. 6(1) route the section is not used)"
 )
 
 
@@ -1293,10 +1308,11 @@ def _art_43_requirement(profile: SystemProfile) -> str:
     follows that legislation's procedure (Art. 43(3), last subparagraph, as replaced by
     Regulation (EU) 2026/1744, Art. 1, point (19)), as _internal_control_route reads it.
     A system that Art. 6(1a) AIA takes out of the safety components is not covered that
-    way (transitions.covered_by_annex_i). Art. 6(1c) leaves the product covered, but off
-    the route its section is not used, so the sentence applies on the condition that the
-    legislation is not in Section A (transitions.annex_i_section_open_for_art_43; fail
-    closed; literal reading, confirm with counsel).
+    way (transitions.covered_by_annex_i). Off the Art. 6(1) route, under Art. 6(1c) or for
+    want of a third-party assessment, the product stays covered, but its section is not
+    used, so the sentence applies on the condition that the legislation is not in
+    Section A (transitions.annex_i_section_open_for_art_43; fail closed; literal reading,
+    confirm with counsel).
 
     The Art. 43(3) procedure (_section_a_procedure) is stated wherever the item does not
     rule Section A out: without a condition for a Section A product on the Art. 6(1) route,
@@ -1316,7 +1332,8 @@ def _art_43_requirement(profile: SystemProfile) -> str:
     scope = (
         f"If {' and '.join(conditions)}, internal" if conditions else "Annex III, point 1: internal"
     )
-    reading = f" {ART_6_1A_1C_READING}" if section_open else ""
+    off_1c = section_open and annex_i_assessment_other_risks_only(profile)
+    reading = f" {ART_6_1A_1C_READING}" if off_1c else ""
     return (
         f"{_ART_43_REQUIREMENT} {scope} control (Annex VI) is open only where the provider has "
         "applied harmonised standards or, where applicable, common specifications in "
@@ -1336,23 +1353,24 @@ def _section_a_procedure(profile: SystemProfile) -> str:
     Stated without a condition for a Section A product on the Art. 6(1) route. Where the
     product is covered by Annex I legislation but its section is not given, or is not used
     because the system is off the Art. 6(1) route (the section only sorts an Art. 6(1)
-    product), it is stated on the condition that the legislation is in Section A. A
-    Section B product on the route, and a system that Art. 6(1a) AIA takes out of the
-    safety components (transitions.covered_by_annex_i), get no sentence.
+    product), it is stated on the condition that the legislation is in Section A, as a
+    literal reading. Off the route the engine has not classified the system under
+    Art. 6(1), so the Art. 6(1) classification sentence is left out. A Section B product
+    on the route, and a system that Art. 6(1a) AIA takes out of the safety components
+    (transitions.covered_by_annex_i), get no sentence.
     """
 
     if not covered_by_annex_i(profile) or section_b_product(profile):
         return ""
     if annex_i_route(profile) and profile.effective_annex_i_section is AnnexISection.SECTION_A:
         return f" For a product covered by Annex I, Section A legislation, {_ART_43_3_SECTION_A}"
-    why = (
-        "the Annex I legislation is not named"
-        if annex_i_route(profile)
-        else "off the Art. 6(1) route the section is not used"
-    )
+    if annex_i_route(profile):
+        why, text = "the Annex I legislation is not named", _ART_43_3_SECTION_A
+    else:
+        why, text = "off the Art. 6(1) route the section is not used", _ART_43_3_OFF_ROUTE
     return (
-        f" If the product is covered by Annex I, Section A legislation ({why}), "
-        f"{_ART_43_3_SECTION_A}"
+        f" If the product is covered by Annex I, Section A legislation ({why}), {text} "
+        f"{_ART_43_3_READING}"
     )
 
 

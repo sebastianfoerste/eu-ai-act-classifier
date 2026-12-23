@@ -552,11 +552,12 @@ ART_17_PROPORTIONATE_NOTE = (
 ART_63_1_CONDITION = (
     "If the enterprise does not have partner enterprises or linked enterprises within the "
     "meaning of Recommendation 2003/361/EC, it may comply with certain elements of the "
-    "quality management system required by Art. 17 in a simplified manner, following the "
-    "guidelines the Commission develops on those elements, without affecting the level of "
-    "protection or the need for compliance with the requirements in respect of high-risk AI "
-    "systems (Art. 63(1) AIA). The profile does not state whether it has partner or linked "
-    "enterprises. Literal reading of Art. 63(1) AIA; confirm with counsel."
+    "quality management system required by Art. 17 in a simplified manner. The Commission "
+    "develops guidelines on the elements of the quality management system which may be "
+    "complied with in a simplified manner considering the needs of SMEs, without affecting "
+    "the level of protection or the need for compliance with the requirements in respect of "
+    "high-risk AI systems (Art. 63(1) AIA). The profile does not state whether it has "
+    "partner or linked enterprises. Literal reading of Art. 63(1) AIA; confirm with counsel."
 )
 
 

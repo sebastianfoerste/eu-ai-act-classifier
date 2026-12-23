@@ -34,6 +34,7 @@ from eu_ai_act_classifier.intake import (  # noqa: E402
 )
 from eu_ai_act_classifier.labels import label_catalog, option_label  # noqa: E402
 from eu_ai_act_classifier.models import (  # noqa: E402
+    SAFETY_COMPONENT_DEFINITION,
     AnnexIII,
     AnnexILegislation,
     AnnexISection,
@@ -207,10 +208,8 @@ FIELD_GROUPS: list[tuple[str, list[tuple[str, str]]]] = [
         [
             (
                 "annex_i_safety_component",
-                "Art. 6(1)(a): product or safety component, a fact the profile states. Art. "
-                "3(14): a safety component fulfils a safety function (its intended purpose is to "
-                "prevent or mitigate risks to health and safety of persons or property) or its "
-                "failure or malfunctioning endangers the health and safety of persons or property.",
+                "Art. 6(1)(a): product or safety component, a fact the profile states. "
+                f"{SAFETY_COMPONENT_DEFINITION}",
             ),
             ("annex_i_third_party_assessment", "Art. 6(1)(b): third-party conformity assessment."),
             (

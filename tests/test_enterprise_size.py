@@ -86,6 +86,8 @@ VERBATIM = {
             "2003/361/EC",
             "may comply with certain elements of the quality management system required by",
             "in a simplified manner",
+            "guidelines on the elements of the quality management system which may be "
+            "complied with in a simplified manner considering the needs of SMEs",
             "without affecting the level of protection or the need for compliance with the "
             "requirements in respect of high-risk AI systems",
         ],

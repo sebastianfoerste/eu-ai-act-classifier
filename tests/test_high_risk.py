@@ -605,7 +605,9 @@ def test_art_6_1a_takes_the_system_out_of_the_art_43_3_coverage() -> None:
     assert section_a in art_43(covered)
     off_route = "If the product is covered by Annex I, Section A legislation (off the Art. 6(1)"
     assert off_route in off_1c
-    assert off_1c.endswith(f"(Art. 43(3) AIA). {_READING}")
+    assert off_1c.endswith(
+        f"(Art. 43(3) AIA). Literal reading of Art. 43(3) AIA; confirm with counsel. {_READING}"
+    )
     assert "Art. 43(3)" not in art_43(plain)
 
 

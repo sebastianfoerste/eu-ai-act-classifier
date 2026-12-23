@@ -321,7 +321,7 @@
           "name": "annex_i_safety_component",
           "type": "boolean",
           "default": false,
-          "hint": "Art. 6(1)(a): product or safety component, a fact the profile states. Art. 3(14): a safety component fulfils a safety function (its intended purpose is to prevent or mitigate risks to health and safety of persons or property) or its failure or malfunctioning endangers the health and safety of persons or property."
+          "hint": "Art. 6(1)(a): product or safety component, a fact the profile states. Art. 3(14) AIA: a safety component is a component of a product or of an AI system which fulfils a safety function for that product or AI system, or the failure or malfunctioning of which endangers the health and safety of persons or property; a component fulfils a safety function where its intended purpose is to prevent or mitigate risks to health and safety of persons or property."
         },
         {
           "name": "annex_i_third_party_assessment",

@@ -34,6 +34,8 @@ from eu_ai_act_classifier.models import (
 from eu_ai_act_classifier.obligation_graph import (
     _ART_25_REQUIREMENT,
     _ART_42_3_REQUIREMENT,
+    _ART_43_3_OFF_ROUTE,
+    _ART_43_3_READING,
     _ART_43_3_SECTION_A,
     GRAPH_ONLY_ITEMS,
 )
@@ -133,6 +135,18 @@ VERBATIM = {
             "high-risk AI system as a safety component",
         ],
     ),
+    "Art. 43(3), off the Art. 6(1) route": (
+        _ART_43_3_OFF_ROUTE,
+        [
+            "conformity assessment procedure",
+            "part of that assessment",
+            "the fifth paragraph of point 4.6 and point 5",
+            "may use that option only if it has also applied harmonised standards or, where "
+            "applicable, common specifications referred to in",
+            "involving third-party conformity assessment only because the product includes a "
+            "high-risk AI system as a safety component",
+        ],
+    ),
 }
 
 
@@ -167,7 +181,7 @@ def test_safety_component_definition_is_stated_and_not_applied() -> None:
     guide = json.loads((ROOT / "docs" / "playground" / "fields.json").read_text("utf-8"))
     entries = [f for group in guide["groups"] for f in group["fields"]]
     (entry,) = [f for f in entries if f["name"] == "annex_i_safety_component"]
-    assert "safety function" in entry["hint"]
+    assert SAFETY_COMPONENT_DEFINITION in entry["hint"]
     # On the route the Art. 6(1) finding states the definition; the tier is unchanged.
     report = _report(roles=[Role.PROVIDER], annex_i_section="A", **ROUTE)
     (finding,) = [f for f in report.findings if f.rule_id == "HIGHRISK.6.1"]
@@ -287,23 +301,57 @@ def test_art_43_item_states_the_procedure_on_a_condition_where_the_section_is_op
     unknown = _art_43(**ROUTE)
     assert unknown == (
         "Complete the applicable conformity assessment. If the product is covered by Annex I, "
-        f"Section A legislation (the Annex I legislation is not named), {_ART_43_3_SECTION_A}"
+        f"Section A legislation (the Annex I legislation is not named), {_ART_43_3_SECTION_A} "
+        f"{_ART_43_3_READING}"
     )
     # Off the route the section is not used: for want of a third-party assessment, and
-    # under Art. 6(1c), where the last-subparagraph logic of #102 stays as it was.
-    condition = "If the product is covered by Annex I, Section A legislation (off the Art. 6(1)"
+    # under Art. 6(1c), where the last-subparagraph logic of #102 stays as it was. The
+    # engine has not classified the system under Art. 6(1), so the Art. 6(1)
+    # classification sentence is left out.
     no_assessment = _art_43(
         annex_i_safety_component=True,
         annex_i_section="A",
         annex_iii_area=AnnexIII.CREDITWORTHINESS,
     )
-    assert condition in no_assessment
+    assert no_assessment == (
+        "Complete the applicable conformity assessment. If the product is covered by Annex I, "
+        "Section A legislation (off the Art. 6(1) route the section is not used), "
+        f"{_ART_43_3_OFF_ROUTE} {_ART_43_3_READING}"
+    )
+    assert "under Art. 6(1)" not in no_assessment
     off_1c = _art_43(
         annex_i_assessment_solely_non_health_safety=True,
         annex_iii_area=AnnexIII.CREDITWORTHINESS,
         **ROUTE,
     )
     assert off_1c == no_assessment
+
+
+@pytest.mark.parametrize(
+    "facts",
+    [
+        {"annex_i_safety_component": True},
+        {"annex_i_safety_component": True, "annex_i_legislation": "I.A.11"},
+        {"annex_i_safety_component": True, "annex_i_legislation": "I.B.21"},
+        {**ROUTE, "annex_i_assessment_solely_non_health_safety": True},
+    ],
+    ids=["no-assessment", "no-assessment-section-a-act", "no-assessment-section-b-act", "art-6-1c"],
+)
+def test_art_43_item_states_both_branches_for_point_1_off_the_route(facts: dict) -> None:
+    # Off the Art. 6(1) route the section is not used, whatever the reason, so an Annex III,
+    # point 1 system gets the Art. 43(1) choice on the condition that the product is not
+    # under Section A legislation, and the Art. 43(3) procedure on the condition that it is.
+    text = _art_43(annex_iii_area=AnnexIII.BIOMETRICS_REMOTE_ID, **facts)
+    assert text.startswith(
+        "Complete the applicable conformity assessment. If the product is not covered by "
+        "Annex I, Section A legislation (Art. 43(3) AIA; off the Art. 6(1) route the section "
+        "is not used), internal control (Annex VI)"
+    )
+    assert "(Art. 43(1) AIA)" in text
+    assert (
+        "If the product is covered by Annex I, Section A legislation (off the Art. 6(1) route "
+        f"the section is not used), {_ART_43_3_OFF_ROUTE} {_ART_43_3_READING}"
+    ) in text
 
 
 @pytest.mark.parametrize(
