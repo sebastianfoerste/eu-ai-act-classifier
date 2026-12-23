@@ -6,9 +6,10 @@ lines (one paragraph per block, a line break per line), ``- `` bullets and ``  -
 nested bullets. Lines are split on ``\\n`` only, as the renderers join them. The draft
 notice is the first paragraph of every document and the core properties comment, and the
 core properties title starts with "DRAFT: ", cut to the 255 characters a core property
-holds. Characters XML cannot hold (control characters other than tab and newline, which
-free text in a profile may carry) become U+FFFD, so such a profile renders instead of
-failing.
+holds. Characters outside the XML 1.0 range (C0 control characters other than tab and
+newline, U+FFFE, U+FFFF and lone surrogates), and carriage return, become U+FFFD, so a
+profile whose free text carries them renders instead of failing. Other control
+characters, such as U+0085, are valid XML and are kept.
 
 python-docx comes from the optional ``[docx]`` extra and is imported only when a
 document is written, so the core package never imports ``docx``.

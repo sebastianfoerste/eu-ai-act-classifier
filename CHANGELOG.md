@@ -30,6 +30,13 @@ pull requests.
 - The cockpit keeps "Draft package": a DOCX download there would need the
   extra in its Python bridge.
 
+#### Fixed
+
+- A system name longer than about 240 characters made `--artifacts-dir` fail
+  with "File name too long", in Markdown as in DOCX, because the file names
+  start with the name. The name part of an artifact file name is now cut to
+  80 characters.
+
 ### A failed playground deploy can be re-run
 
 #### Fixed

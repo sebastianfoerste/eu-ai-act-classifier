@@ -304,3 +304,25 @@ def test_format_docx_alone_changes_nothing(monkeypatch: pytest.MonkeyPatch, caps
     out, err = capsys.readouterr()
     assert "InboxGuard" in out
     assert err == ""
+
+
+@pytest.mark.parametrize("output_format", ["md", "docx"])
+def test_a_long_system_name_still_gives_writable_artifact_file_names(
+    output_format: str, tmp_path: Path
+) -> None:
+    # The file name is built from the system name; a long name is cut so it stays writable.
+    if output_format == "docx":
+        pytest.importorskip("docx")
+    profile = tmp_path / "profile.json"
+    profile.write_text(json.dumps(_profile("A" * 300)), encoding="utf-8")
+    out = tmp_path / "artifacts"
+
+    code = main(
+        [str(profile), "--artifact", "all", "--artifacts-dir", str(out), "--format", output_format]
+    )
+
+    assert code == 0
+    names = sorted(path.name for path in out.iterdir())
+    assert len(names) == 7
+    assert all(name.startswith("a" * 80 + ".") for name in names)
+    assert all(len(name.encode()) < 255 for name in names)
