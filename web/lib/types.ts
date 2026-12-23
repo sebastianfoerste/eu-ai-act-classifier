@@ -62,6 +62,9 @@ export type SystemProfile = {
   child_sexual_abuse_material?: ChildSexualAbuseMaterialScreen | null;
   annex_i_safety_component: boolean;
   annex_i_third_party_assessment: boolean;
+  annex_i_component_non_safety_aspects_only: NullableBoolean;
+  annex_i_failure_endangers_health_safety: NullableBoolean;
+  annex_i_assessment_solely_non_health_safety: NullableBoolean;
   annex_i_legislation?: string | null;
   annex_i_section: string | null;
   annex_iii_area: string | null;

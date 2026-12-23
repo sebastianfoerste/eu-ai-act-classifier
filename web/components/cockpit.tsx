@@ -566,6 +566,21 @@ export function Cockpit() {
                 checked={profile.annex_i_third_party_assessment}
                 onChange={(checked) => updateProfile("annex_i_third_party_assessment", checked)}
               />
+              <TriStateControl
+                label="Assessment solely for non-health-and-safety risks (Art. 6(1c))"
+                value={profile.annex_i_assessment_solely_non_health_safety}
+                onChange={(value) => updateProfile("annex_i_assessment_solely_non_health_safety", value)}
+              />
+              <TriStateControl
+                label="Safety component solely for non-safety aspects (Art. 6(1a))"
+                value={profile.annex_i_component_non_safety_aspects_only}
+                onChange={(value) => updateProfile("annex_i_component_non_safety_aspects_only", value)}
+              />
+              <TriStateControl
+                label="Failure would endanger health and safety (Art. 6(1b))"
+                value={profile.annex_i_failure_endangers_health_safety}
+                onChange={(value) => updateProfile("annex_i_failure_endangers_health_safety", value)}
+              />
               <label className="field">
                 <span>Annex I section</span>
                 <select

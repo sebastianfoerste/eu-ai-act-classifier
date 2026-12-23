@@ -199,6 +199,24 @@ FIELD_GROUPS: list[tuple[str, list[tuple[str, str]]]] = [
             ("annex_i_safety_component", "Art. 6(1)(a): product or safety component."),
             ("annex_i_third_party_assessment", "Art. 6(1)(b): third-party conformity assessment."),
             (
+                "annex_i_assessment_solely_non_health_safety",
+                "Art. 6(1c): the third-party assessment is required solely for risks other than "
+                "health and safety; true leaves the Art. 6(1) route, null goes to review. Read "
+                "only with both Art. 6(1) facts true.",
+            ),
+            (
+                "annex_i_component_non_safety_aspects_only",
+                "Art. 6(1a): only a safety component (not itself the product), solely used for "
+                "non-safety aspects; with Art. 6(1b) false it leaves the Art. 6(1) route, null "
+                "goes to review. Read only with both Art. 6(1) facts true.",
+            ),
+            (
+                "annex_i_failure_endangers_health_safety",
+                "Art. 6(1b): failure or malfunctioning would endanger health and safety, so it "
+                "stays a safety component. Read only where Art. 6(1a) is true; unset (null) goes "
+                "to review.",
+            ),
+            (
                 "annex_i_legislation",
                 "The Annex I legislation covering the product; it decides the section. "
                 "I.B.21 is machinery (Regulation (EU) 2023/1230), Section B since Regulation "
@@ -342,6 +360,36 @@ def build_intake_fixtures() -> dict:
     cases["edge+annex-i-legislation:missing"] = {
         "answers": {k: v for k, v in route.items() if k != "annex_i_legislation"}
     }
+    # Art. 6(1a) to (1c): the answers that leave the route, keep it, or go to review.
+    for label, facts in {
+        "1a-off": {
+            "annex_i_component_non_safety_aspects_only": True,
+            "annex_i_failure_endangers_health_safety": False,
+        },
+        "1b-kept": {
+            "annex_i_component_non_safety_aspects_only": True,
+            "annex_i_failure_endangers_health_safety": True,
+        },
+        "1b-unknown": {
+            "annex_i_component_non_safety_aspects_only": True,
+            "annex_i_failure_endangers_health_safety": None,
+        },
+        "1a-unknown": {"annex_i_component_non_safety_aspects_only": None},
+        "1c-off": {"annex_i_assessment_solely_non_health_safety": True},
+        "1c-unknown": {"annex_i_assessment_solely_non_health_safety": None},
+    }.items():
+        cases[f"edge+annex-i-facts:{label}"] = {
+            "answers": profile_to_answers(
+                {
+                    "name": "x",
+                    "annex_i_safety_component": True,
+                    "annex_i_third_party_assessment": True,
+                    "annex_i_legislation": "I.A.11",
+                    "annex_iii_area": "III.4.a",
+                    **facts,
+                }
+            )
+        }
     model = profile_to_answers(
         {
             "name": "x",
