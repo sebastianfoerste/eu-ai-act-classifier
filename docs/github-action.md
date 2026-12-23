@@ -31,7 +31,7 @@ jobs:
             ai-systems/support-chatbot.json
 ```
 
-Replace `COMMIT_SHA` with the full SHA of a commit on `main` that contains `action.yml`, or with a release tag that does. The tags up to `v0.4.0` do not contain it. A SHA cannot move; a tag can. The action is not listed on the GitHub Marketplace.
+Replace `COMMIT_SHA` with the full SHA of a commit on `main` that contains `action.yml`, or with a release tag that does. The tags up to `v0.5.0` do not contain it. A SHA cannot move; a tag can. The action is not listed on the GitHub Marketplace.
 
 The reference and `version` are independent. The reference fixes the action. `version` fixes the rules: the action runs that release of [eu-ai-act-classifier](https://pypi.org/project/eu-ai-act-classifier/) from PyPI. uv installs its one dependency, Pydantic, in the newest compatible release. The example lists its own file under `paths`, so a pull request that changes only `version` runs the gate as well.
 

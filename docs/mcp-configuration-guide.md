@@ -41,7 +41,7 @@ This server is built on the 1.x MCP Python SDK (`mcp.server.fastmcp.FastMCP`), p
 
 Both tools type their `profile` parameter as the `SystemProfile` model, so a client receives the full input schema (field names, the `prohibited_practices` and `annex_iii_area` codes, date patterns) and the SDK validates the argument before the tool runs. Both carry the tool annotations `readOnlyHint`, `idempotentHint` (true) and `destructiveHint`, `openWorldHint` (false): they read the profile and compute, nothing more.
 
-In releases after 0.4.0, both tool descriptions tell the calling agent how to fill the profile:
+In releases after 0.5.0, both tool descriptions tell the calling agent how to fill the profile:
 
 - Use only facts the user stated.
 - Set `annex_iii_area` to the listed use the system itself performs, and to `III.unsure` when the point is unclear. Working in a listed sector does not by itself meet a point.
