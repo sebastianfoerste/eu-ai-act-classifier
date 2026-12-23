@@ -19,15 +19,17 @@ the detail in the sections below:
 - New optional profile fields: `annex_i_component_non_safety_aspects_only`,
   `annex_i_failure_endangers_health_safety` and
   `annex_i_assessment_solely_non_health_safety` (Art. 6(1a) to (1c)), and
-  `enterprise_size` (SME and SMC simplifications). A client that sets
-  `annex_i_component_non_safety_aspects_only` to true must also answer
-  `annex_i_failure_endangers_health_safety`, or the report goes to review
+  `enterprise_size` (SME and SMC simplifications). Where both
+  `annex_i_safety_component` and `annex_i_third_party_assessment` are true, a
+  client that sets `annex_i_component_non_safety_aspects_only` to true must
+  also answer `annex_i_failure_endangers_health_safety`, or the report goes
+  to review; elsewhere these facts are not read and are reported as not used
   ("Art. 6(1a) to (1c) as facts").
 - Changed requirement strings, for clients that match them: the Art. 10, 25,
-  27 and 43 graph items, the `HIGHRISK.6.1` finding detail, the FRIA draft,
-  and, where `enterprise_size` is `sme` or `smc`, the Art. 11 and 17 items and
-  the Annex IV checklist ("Remaining Regulation (EU) 2026/1744 coverage
-  gaps").
+  27 and 43 graph items and their `report.obligations` entries, the
+  `HIGHRISK.6.1` finding detail, the FRIA draft, and, where `enterprise_size`
+  is `sme` or `smc`, the Art. 11 and 17 items and obligations and the Annex IV
+  checklist ("Remaining Regulation (EU) 2026/1744 coverage gaps").
 - Every Chapter III provider graph has one more item,
   `high-risk.provider.42.3` (`review_required`). Obligation counts are
   unchanged; graph item and review counts go up by one.
@@ -40,6 +42,9 @@ the detail in the sections below:
   actions have their own tokens ("Token convergence").
 - `guidance_eval` scores a synthetic Annex III benchmark; its existing results
   are unchanged ("Annex III synthetic benchmark").
+- The cockpit in `web/` uses Next.js 16.5.3, the December 2026 security
+  release (#99); the published playground contains no Next.js. CI can now
+  re-run a failed Pages deploy ("A failed playground deploy can be re-run").
 
 ### Token convergence (owner decision 7)
 
