@@ -17,11 +17,12 @@ for file in docs/playground/*.mjs; do node --check "$file"; done
 node --test tests/playground/*.test.mjs
 (cd web && npm ci && npm audit --omit=dev --audit-level=high && npm test && npm run build)
 wc -w README.md   # at most 350 words; tests/test_docs.py enforces it
-# The other CI jobs: the suite on Python 3.12 and 3.14 as well, the declared dependency floors,
+# The other CI jobs: the suite on Python 3.12, 3.14 and 3.15 as well, the declared dependency floors,
 # and the built wheel run from a clean environment.
 uv run --isolated --python 3.12 --extra dev --extra mcp --extra docx pytest
 uv run --isolated --python 3.14 --extra dev --extra mcp --extra docx pytest
-uv run --isolated --resolution lowest-direct --extra dev --extra mcp --extra docx pytest   # must leave uv.lock unchanged
+uv run --isolated --python 3.15 --extra dev --extra mcp --extra docx pytest
+uv run --isolated --python 3.13 --resolution lowest-direct --extra dev --extra mcp --extra docx pytest   # must leave uv.lock unchanged
 uv build && uv venv /tmp/smoke && uv pip install --python /tmp/smoke/bin/python dist/*.whl \
   && /tmp/smoke/bin/eu-ai-act-classify examples/spam_filter.json \
   && ! /tmp/smoke/bin/eu-ai-act-classify examples/social_scoring.json --strict   # exits 1
