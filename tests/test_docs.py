@@ -246,10 +246,15 @@ def test_python_version_is_consistent_in_public_metadata() -> None:
     pyproject = PYPROJECT.read_text(encoding="utf-8")
     readme = README.read_text(encoding="utf-8")
 
-    assert 'requires-python = ">=3.13"' in pyproject
-    assert "Programming Language :: Python :: 3.13" in pyproject
-    assert "Python 3.13+" in readme
-    assert "Python 3." + "12+" not in readme
+    ci = Path(".github/workflows/ci.yml").read_text(encoding="utf-8")
+
+    assert 'requires-python = ">=3.12"' in pyproject
+    # Every version the package declares is a version CI runs the suite on.
+    for version in ("3.12", "3.13", "3.14", "3.15"):
+        assert f"Programming Language :: Python :: {version}" in pyproject
+    assert 'python-version: ["3.12", "3.13", "3.14", "3.15"]' in ci
+    assert "Python 3.12+" in readme
+    assert "Python 3." + "13+" not in readme
 
 
 def test_public_markdown_avoids_em_and_en_dashes() -> None:

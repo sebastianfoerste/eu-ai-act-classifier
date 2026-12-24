@@ -3,11 +3,11 @@
 [![CI](https://github.com/sebastianfoerste/eu-ai-act-classifier/actions/workflows/ci.yml/badge.svg)](https://github.com/sebastianfoerste/eu-ai-act-classifier/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/eu-ai-act-classifier)](https://pypi.org/project/eu-ai-act-classifier/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/sebastianfoerste/eu-ai-act-classifier/blob/main/LICENSE)
-[![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue.svg)](https://github.com/sebastianfoerste/eu-ai-act-classifier/blob/main/pyproject.toml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://github.com/sebastianfoerste/eu-ai-act-classifier/blob/main/pyproject.toml)
 
 Find out which EU AI Act risk tier an AI system falls into, with every obligation cited to its article. Rules-based, offline, and built for a lawyer to confirm; see [who it's for](https://github.com/sebastianfoerste/eu-ai-act-classifier/blob/main/docs/overview.md#who-its-for).
 
-**Status:** beta, on PyPI. It encodes Regulation (EU) 2024/1689 and, in part, the amending Regulation (EU) 2026/1744, including its application dates and new Art. 5 prohibitions. Source versions are in the [methodology](https://github.com/sebastianfoerste/eu-ai-act-classifier/blob/main/docs/methodology.md), and legal claims, including what is encoded, in the [regulatory claim ledger](https://github.com/sebastianfoerste/eu-ai-act-classifier/blob/main/docs/REGULATORY_CLAIM_LEDGER.md).
+**Status:** beta, on PyPI. It encodes Regulation (EU) 2024/1689 and, [in part](https://github.com/sebastianfoerste/eu-ai-act-classifier/blob/main/docs/omnibus-coverage.md), the amending Regulation (EU) 2026/1744, including its application dates and new Art. 5 prohibitions. Source versions are in the [methodology](https://github.com/sebastianfoerste/eu-ai-act-classifier/blob/main/docs/methodology.md), and legal claims, including what is encoded, in the [regulatory claim ledger](https://github.com/sebastianfoerste/eu-ai-act-classifier/blob/main/docs/REGULATORY_CLAIM_LEDGER.md).
 
 **Not legal advice.** Output is a first pass for supervised legal review, and a qualified human must review every result before reliance. Example data is synthetic. The engine applies rules to characterised facts and does not decide disputed intended purpose, operator role or factual deployment scope ([honest limits](https://github.com/sebastianfoerste/eu-ai-act-classifier/blob/main/docs/overview.md#honest-limits)).
 
@@ -15,7 +15,7 @@ No install needed: the [browser playground](https://sebastianfoerste.github.io/e
 
 ## Install
 
-Python 3.13+, from [PyPI](https://pypi.org/project/eu-ai-act-classifier/):
+Python 3.12+ (0.5.0 needs 3.13+), from [PyPI](https://pypi.org/project/eu-ai-act-classifier/):
 
 ```bash
 pip install eu-ai-act-classifier
@@ -31,7 +31,7 @@ Classify a profile from stdin, offline and deterministically (more profiles in [
 echo '{"name":"CitizenScore","prohibited_practices":["5.1.c"]}' | eu-ai-act-classify -
 ```
 
-Add `--json` for JSON, or `--strict` to exit 1 when the system is prohibited or needs review ([GitHub Action](https://github.com/sebastianfoerste/eu-ai-act-classifier/blob/main/docs/github-action.md)).
+`--json` prints JSON; `--strict` exits 1 when the system is prohibited or needs review ([GitHub Action](https://github.com/sebastianfoerste/eu-ai-act-classifier/blob/main/docs/github-action.md)).
 
 Or from Python:
 

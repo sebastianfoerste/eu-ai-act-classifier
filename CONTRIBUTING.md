@@ -1,6 +1,6 @@
 # Contributing
 
-This is a personal, public-safe prototype. Issues and corrections are welcome.
+This is a personal, public-safe prototype. Issues and corrections are welcome. Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Ground rules
 

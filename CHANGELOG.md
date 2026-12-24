@@ -67,6 +67,21 @@ pull requests.
   `tests/test_issue_forms.py` keeps the options equal to the `RiskTier` and
   `Disposition` enums.
 
+### Python 3.12 support and a Code of Conduct
+
+#### Added
+
+- The package supports Python 3.12: `requires-python` is `>=3.12` (it was
+  `>=3.13`), the classifiers name 3.12 and CI runs the suite on it. The PyPI
+  releases up to 0.5.0 still need Python 3.13. No classifier output changes.
+- `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), linked from
+  `CONTRIBUTING.md` and the docs index.
+
+#### Changed
+
+- The README and `docs/surfaces.md` link `docs/omnibus-coverage.md` where they
+  say that Regulation (EU) 2026/1744 is encoded in part.
+
 ## 0.5.0 (2026-12-23)
 
 #### Upgrade notes

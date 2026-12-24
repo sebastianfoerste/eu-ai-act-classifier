@@ -6,7 +6,7 @@ This allows agentic workflows to perform compliance evaluations on system archit
 
 ## Recommended for Claude: eu-reg-mcp
 
-[eu-reg-mcp](https://github.com/sebastianfoerste/eu-reg-mcp) serves this classifier as its `classify_eu_ai_act_system` tool, next to its MiCAR white paper linter and MiCAR register tools. It is on PyPI and pins a compatible `mcp` itself. The `lint` and `classify` extras install the linter and this classifier in the same environment. All three packages require Python 3.13 or later, so the command passes `--python 3.13`; without it, uvx fails with `No solution found` when the default Python is older:
+[eu-reg-mcp](https://github.com/sebastianfoerste/eu-reg-mcp) serves this classifier as its `classify_eu_ai_act_system` tool, next to its MiCAR white paper linter and MiCAR register tools. It is on PyPI and pins a compatible `mcp` itself. The `lint` and `classify` extras install the linter and this classifier in the same environment. eu-reg-mcp and the linter require Python 3.13 or later, as do the classifier's PyPI releases up to 0.5.0, so the command passes `--python 3.13`; without it, uvx fails with `No solution found` when the default Python is older:
 
 ```bash
 uvx --python 3.13 --from 'eu-reg-mcp[lint,classify]' eu-reg-mcp
@@ -24,7 +24,7 @@ The rest of this guide covers this package's own two-tool server.
 
 ## Prerequisites
 
-1. Python 3.13+ installed.
+1. Python 3.12+ installed (3.13+ for the PyPI releases up to 0.5.0).
 2. The [`eu-ai-act-classifier`](https://pypi.org/project/eu-ai-act-classifier/) package from PyPI with the `[mcp]` extra. Either let [uv](https://docs.astral.sh/uv/) fetch it when the client starts the server, which is what the Claude Desktop example below does:
    ```bash
    uvx --python 3.13 --from "eu-ai-act-classifier[mcp]" --with "mcp<2" eu-ai-act-classifier-mcp

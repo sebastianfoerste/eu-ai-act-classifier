@@ -2,13 +2,13 @@
 
 ## Prerequisites
 
-1. Python 3.13 or newer.
+1. Python 3.12 or newer. The PyPI releases up to 0.5.0 need Python 3.13 or newer.
 2. `uv`.
 3. Node.js and npm only when running the optional web cockpit.
 
 ## Quick Start
 
-The package is on PyPI as [`eu-ai-act-classifier`](https://pypi.org/project/eu-ai-act-classifier/) (Python 3.13+). With [uv](https://docs.astral.sh/uv/), `uvx` fetches it from PyPI and runs it without installing it. Save a profile and classify it:
+The package is on PyPI as [`eu-ai-act-classifier`](https://pypi.org/project/eu-ai-act-classifier/) (Python 3.12+; releases up to 0.5.0 need 3.13+). With [uv](https://docs.astral.sh/uv/), `uvx` fetches it from PyPI and runs it without installing it. Save a profile and classify it:
 
 ```bash
 cat > profile.json <<'JSON'

@@ -50,4 +50,4 @@ Every guide in `docs/` and the main project files. The [README](../README.md) co
 - [CASE_STUDY.md](../CASE_STUDY.md): problem, controls and limitations
 - [docs/surfaces.md](surfaces.md): CLI verification, source statuses, MCP and local API, cockpit, collaboration workspace, eval set, stack
 - [docs/methodology.md](methodology.md), [docs/DESIGN.md](DESIGN.md), [docs/launch-readiness.md](launch-readiness.md)
-- [DEPLOYMENT.md](../DEPLOYMENT.md), [CONTRIBUTING.md](../CONTRIBUTING.md), [SECURITY.md](../SECURITY.md), [PRIVACY.md](../PRIVACY.md)
+- [DEPLOYMENT.md](../DEPLOYMENT.md), [CONTRIBUTING.md](../CONTRIBUTING.md), [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md), [SECURITY.md](../SECURITY.md), [PRIVACY.md](../PRIVACY.md)
