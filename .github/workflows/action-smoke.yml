@@ -25,7 +25,7 @@ jobs:
       - id: passes
         uses: ./
         with:
-          version: "0.4.0"
+          version: "0.5.0"
           profiles: |
             examples/spam_filter.json
             examples/support_chatbot.json
@@ -33,14 +33,14 @@ jobs:
         uses: ./
         continue-on-error: true
         with:
-          version: "0.4.0"
+          version: "0.5.0"
           profiles: examples/social_scoring.json
           artifact-name: blocked
       - id: unreadable
         uses: ./
         continue-on-error: true
         with:
-          version: "0.4.0"
+          version: "0.5.0"
           profiles: examples/no_such_profile.json
           artifact-name: unreadable
       - name: Check that the blocked and the unreadable profile failed their step

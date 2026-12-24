@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - uses: sebastianfoerste/eu-ai-act-classifier@COMMIT_SHA
         with:
-          version: "0.4.0"
+          version: "0.5.0"
           profiles: |
             ai-systems/spam-filter.json
             ai-systems/support-chatbot.json
