@@ -27,6 +27,7 @@ Every guide in `docs/` and the main project files. The [README](../README.md) co
 - [docs/surfaces.md](surfaces.md): every surface in detail, from the CLI to the web cockpit
 - [docs/DESIGN.md](DESIGN.md): goal, data flow, module boundaries and key decisions
 - [docs/mcp-configuration-guide.md](mcp-configuration-guide.md): MCP client configuration for Claude Desktop, Cursor and VS Code
+- [docs/github-action.md](github-action.md): the `--strict` gate as a step in GitHub Actions, and what a pass does not mean
 - [docs/API.md](API.md): local API bridge contracts
 - [docs/COLLABORATION_PROGRAMME.md](COLLABORATION_PROGRAMME.md): the review-workspace programme
 - [docs/TESTING.md](TESTING.md): checks and smoke tests

@@ -5,6 +5,68 @@ pull requests.
 
 ## Unreleased
 
+### The MCP tools tell the agent how to fill a profile
+
+#### Changed
+
+- The descriptions of `classify_ai_system` and `classify_ai_system_text`
+  carry six rules for the calling agent (`mcp_server.PROFILE_RULES`): use only
+  facts the user stated; set `annex_iii_area` to the listed use the system
+  itself performs, and to `III.unsure` when the point is unclear; never assert
+  `prohibited_practices` or a `derogation` fact on the user's behalf; ask the
+  user about each of the twelve booleans that do not allow null, because an
+  omitted one is false; pass null for `is_ai_system`, `eu_nexus`,
+  `used_for_financial_fraud_detection`,
+  `annex_i_component_non_safety_aspects_only` and
+  `annex_i_assessment_solely_non_health_safety` when the user does not know;
+  and relay every entry of `open_questions`. A profile that holds only a name
+  still comes back as minimal risk and `determined`, so the agent has to ask
+  first.
+  The input schema, the engine and the reports do not change. The wording of
+  each question stays in `intake.py` (ADR 0001). The playground wheel is
+  rebuilt.
+- `docs/mcp-configuration-guide.md` lists the rules and says that nothing
+  enforces them.
+- `tests/test_mcp_server.py` checks that every field the descriptions name
+  exists, that each rule gives its instruction, that the list of booleans is
+  complete, and that each value the rules give for "not known" is the one the
+  guided intake writes and goes to review.
+
+### GitHub Action for the `--strict` gate
+
+#### Added
+
+- `action.yml`, a composite action that runs the `--strict` gate over one or
+  more profiles in a GitHub Actions job. It takes the profile paths and one
+  exact package version, which has no default, and runs that release from PyPI
+  through uvx. The job summary shows each text report, or the reason why there
+  is none, and a job artifact keeps the JSON reports. The step exits 1 when a
+  profile is prohibited or requires review, and 2 when a profile, the version
+  or the profile list cannot be used, also where uvx or the CLI itself ends
+  with 1. The actions it uses are pinned by commit, inputs reach the script
+  through environment variables, and the log prints profile text with workflow
+  commands stopped. The action reads only the profiles from the checkout and
+  ignores a virtual environment or uv configuration there.
+- `docs/github-action.md` describes the inputs, the result and what a pass does
+  not mean. The README, the docs index, `docs/SETUP.md`, `docs/surfaces.md`,
+  `docs/FEATURES.md` and `docs/TESTING.md` point to it, and `PRIVACY.md` says
+  who can read the reports.
+- `tests/test_github_action.py` runs the gate step's shell line from
+  `action.yml` without the network, and `.github/workflows/action-smoke.yml`
+  runs the whole action on a hosted runner when a change touches it.
+
+### Tier and disposition in the correction form
+
+#### Added
+
+- The issue form "Citation or classification correction" asks for the observed
+  and the expected tier and disposition, with the values the engine returns or
+  "Not applicable (the report is about a citation or wording)", and requires
+  the reporter to confirm that the profile is synthetic. It says that
+  maintainers may turn accepted reports into examples and tests.
+  `tests/test_issue_forms.py` keeps the options equal to the `RiskTier` and
+  `Disposition` enums.
+
 ### Python 3.12 support and a Code of Conduct
 
 #### Added

@@ -1,0 +1,52 @@
+name: Action smoke test
+
+# Runs the composite action in action.yml on a hosted runner against the released package,
+# when a change touches the action. tests/test_github_action.py covers the rest without
+# the network.
+on:
+  push:
+    branches: [main]
+    paths: [action.yml, scripts/github_action.py, .github/workflows/action-smoke.yml]
+  pull_request:
+    paths: [action.yml, scripts/github_action.py, .github/workflows/action-smoke.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: passes
+        uses: ./
+        with:
+          version: "0.5.0"
+          profiles: |
+            examples/spam_filter.json
+            examples/support_chatbot.json
+      - id: blocked
+        uses: ./
+        continue-on-error: true
+        with:
+          version: "0.5.0"
+          profiles: examples/social_scoring.json
+          artifact-name: blocked
+      - id: unreadable
+        uses: ./
+        continue-on-error: true
+        with:
+          version: "0.5.0"
+          profiles: examples/no_such_profile.json
+          artifact-name: unreadable
+      - name: Check that the blocked and the unreadable profile failed their step
+        env:
+          BLOCKED: ${{ steps.blocked.outcome }}
+          UNREADABLE: ${{ steps.unreadable.outcome }}
+        run: |
+          test "$BLOCKED" = failure
+          test "$UNREADABLE" = failure

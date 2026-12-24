@@ -31,7 +31,7 @@ Classify a profile from stdin, offline and deterministically (more profiles in [
 echo '{"name":"CitizenScore","prohibited_practices":["5.1.c"]}' | eu-ai-act-classify -
 ```
 
-`--json` prints JSON; `--strict` exits 1 in CI when the system is prohibited or needs review.
+`--json` prints JSON; `--strict` exits 1 when the system is prohibited or needs review ([GitHub Action](https://github.com/sebastianfoerste/eu-ai-act-classifier/blob/main/docs/github-action.md)).
 
 Or from Python:
 

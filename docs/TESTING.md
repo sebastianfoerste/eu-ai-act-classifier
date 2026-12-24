@@ -36,6 +36,17 @@ uv run eu-ai-act-classify examples/credit_scoring.json --strict
 uv run eu-ai-act-classify examples/credit_scoring.json --sources
 ```
 
+## GitHub Action
+
+```bash
+uv run pytest tests/test_github_action.py
+```
+
+The tests run the gate step's own shell line from `action.yml` with a stub for uvx, so
+they need no network. `.github/workflows/action-smoke.yml` runs the action itself on a
+hosted runner, with the released package from PyPI, when a change touches `action.yml`,
+`scripts/github_action.py` or that workflow.
+
 ## Artifact Smoke
 
 ```bash

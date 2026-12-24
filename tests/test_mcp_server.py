@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import shlex
 import sys
 import tomllib
@@ -13,7 +14,16 @@ import pydantic
 import pytest
 
 from eu_ai_act_classifier import SystemProfile, classify, mcp_server, render_report
-from eu_ai_act_classifier.models import AnnexIII, ProhibitedPractice, Role
+from eu_ai_act_classifier.intake import BLOCK, QUESTIONS
+from eu_ai_act_classifier.models import (
+    AnnexIII,
+    ClassificationReport,
+    Derogation,
+    Disposition,
+    ProhibitedPractice,
+    RiskTier,
+    Role,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 PIP_COMMAND = "pip install 'eu-ai-act-classifier[mcp]'"
@@ -128,6 +138,167 @@ def test_classify_tool_description_names_the_date_and_section_fields() -> None:
 
     for field in ("annex_i_section", "placing_on_market_date", "gpai_model_placing_on_market_date"):
         assert field in description
+
+
+# The rules both tool descriptions carry on filling a profile, one numbered item each.
+TOOLS = ("classify_ai_system", "classify_ai_system_text")
+SNAKE_CASE = re.compile(r"\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b")
+BACKTICKED = re.compile(r"`([^`]+)`")
+
+
+def _rule(number: int) -> str:
+    match = re.search(rf"^{number}\. (.*?)(?=^\d+\. |\Z)", mcp_server.PROFILE_RULES, re.M | re.S)
+    assert match, f"PROFILE_RULES has no rule {number}"
+    return " ".join(match.group(1).split())
+
+
+def _intake_policy(field: str) -> Any:
+    """What the guided intake does with "I don't know" for the question on `field`."""
+    (question,) = [
+        q
+        for q in QUESTIONS
+        if q.get("field") == field
+        or (q["kind"] == "flags" and field in [option["field"] for option in q["options"]])
+    ]
+    return question["unknown"]
+
+
+def _classify(**facts: Any) -> ClassificationReport:
+    return classify(SystemProfile.model_validate({**PROFILE, **facts}))
+
+
+@pytest.mark.parametrize("tool", TOOLS)
+def test_both_tool_descriptions_carry_the_profile_rules(tool: str) -> None:
+    tools = {t.name: t for t in asyncio.run(_server().list_tools())}
+
+    assert mcp_server.PROFILE_RULES in tools[tool].description
+
+
+@pytest.mark.parametrize(
+    ("number", "instruction"),
+    [
+        (1, "Use only facts the user stated."),
+        (2, "`annex_iii_area` is the listed Annex III use the system itself performs."),
+        (2, 'Set "III.unsure" when the point is unclear'),
+        (3, "Never assert `prohibited_practices` or a `derogation` fact on the user's behalf."),
+        (4, "Before calling, ask the user about each one still open"),
+        (5, "when the user does not know."),
+        (6, "Relay every entry of `open_questions`"),
+    ],
+)
+def test_each_rule_tells_the_agent_what_to_do(number: int, instruction: str) -> None:
+    assert instruction in _rule(number)
+
+
+def test_descriptions_stay_short_enough_to_be_read_whole() -> None:
+    # A client may cut a long description, and the last rule matters as much as the first.
+    for text in (mcp_server.CLASSIFY_DESCRIPTION, mcp_server.CLASSIFY_TEXT_DESCRIPTION):
+        assert len(text) <= 2048, len(text)
+
+
+def test_descriptions_name_only_existing_fields() -> None:
+    known = {
+        *SystemProfile.model_fields,
+        *Derogation.model_fields,
+        *ClassificationReport.model_fields,
+        *[d.value for d in Disposition],
+        *TOOLS,
+    }
+    for text in (mcp_server.CLASSIFY_DESCRIPTION, mcp_server.CLASSIFY_TEXT_DESCRIPTION):
+        named = SNAKE_CASE.findall(text)
+        assert named
+        assert set(named) <= known, sorted(set(named) - known)
+
+
+def test_rule_on_annex_iii_gives_the_value_for_an_unclear_point() -> None:
+    rule = _rule(2)
+    unsure = re.search(r'"(III\.[^"]+)"', rule)
+    assert unsure and "`annex_iii_area`" in rule
+    assert "Working in a listed sector does not by itself meet a point" in rule
+
+    assert AnnexIII(unsure.group(1)) is AnnexIII.UNSURE
+    assert _intake_policy("annex_iii_area") == {"value": unsure.group(1)}
+    report = _classify(annex_iii_area=unsure.group(1))
+    assert "treats the system as high-risk and sends it to review" in rule
+    assert (report.risk_tier, report.disposition) == (RiskTier.HIGH, Disposition.REQUIRES_REVIEW)
+    # Null, by contrast, is read as "no listed use" and raises no question.
+    assert "null means that no listed use applies" in rule
+    assert _classify(annex_iii_area=None).disposition is Disposition.DETERMINED
+
+
+def test_rule_on_prohibited_practices_and_derogation_facts_states_their_defaults() -> None:
+    rule = _rule(3)
+    assert "`prohibited_practices`" in rule and "`derogation`" in rule
+    assert rule.startswith("Never assert") and "Ask the user" in rule
+    assert "an empty list and an omitted fact both mean that none applies" in rule
+    profile = SystemProfile(**PROFILE)
+    assert profile.prohibited_practices == []
+    assert not any(profile.derogation.model_dump().values())
+    # The guided intake does not let "I don't know" pass on these facts either.
+    assert _intake_policy("prohibited_practices") == BLOCK
+    for fact in Derogation.model_fields:
+        assert _intake_policy(f"derogation.{fact}") == BLOCK, fact
+
+
+def test_rule_on_plain_booleans_names_every_one_and_their_value_when_omitted() -> None:
+    rule = _rule(4)
+    named = BACKTICKED.findall(rule)
+    plain = [name for name, field in SystemProfile.model_fields.items() if field.annotation is bool]
+    # ADR 0007 proposes to make some of these nullable. The list then changes with the model.
+    assert sorted(named) == sorted(plain)
+    assert "is false when it is left out" in rule
+    profile = SystemProfile(**PROFILE)
+    for name in named:
+        assert getattr(profile, name) is False, name
+        assert _intake_policy(name) == BLOCK, name
+        with pytest.raises(pydantic.ValidationError):
+            SystemProfile.model_validate({**PROFILE, name: None})
+
+
+def test_rule_on_null_covers_the_nullable_booleans_with_another_default() -> None:
+    rule = _rule(5)
+    named = BACKTICKED.findall(rule)
+    defaults = {
+        name: field.default
+        for name, field in SystemProfile.model_fields.items()
+        if field.annotation == bool | None and field.default is not None
+    }
+    assert sorted(named) == sorted(defaults)
+    assert "the first two are true and the others are false" in rule
+    # The guide gives this rule, the one that names values, in the same words.
+    assert f"- {rule}\n" in (ROOT / "docs/mcp-configuration-guide.md").read_text(encoding="utf-8")
+    assert [defaults[name] for name in named] == [True, True, False, False, False]
+    # An explicit null is the "I don't know" answer of the guided intake, and it goes to review.
+    # The engine reads the last three only on their own route.
+    annex_i_route = {
+        "annex_i_safety_component": True,
+        "annex_i_third_party_assessment": True,
+        "annex_i_legislation": "I.A.11",
+    }
+    routes: list[dict[str, Any]] = [{}, {}, {"annex_iii_area": "III.5.b"}]
+    routes += [annex_i_route, annex_i_route]
+    for name, facts in zip(named, routes, strict=True):
+        assert _intake_policy(name) == {"value": None}, name
+        assert _classify(**facts).disposition is Disposition.DETERMINED
+        assert _classify(**facts, **{name: None}).disposition is Disposition.REQUIRES_REVIEW, name
+
+
+def test_rule_on_the_answer_names_the_open_questions_in_both_outputs() -> None:
+    rule = _rule(6)
+    report = _classify(is_ai_system=None)
+    assert report.open_questions
+    assert "`open_questions`" in rule
+    heading = re.search(r'"([^"]+)"', rule)
+    assert heading and f"{heading.group(1)}:" in render_report(report).splitlines()
+    assert "`requires_review`" in rule and report.disposition.value == "requires_review"
+
+
+def test_profile_rules_repeat_no_question_of_the_guided_intake() -> None:
+    # ADR 0001: the wording of each question stays in intake.py.
+    rules = " ".join(mcp_server.PROFILE_RULES.split())
+    for question in QUESTIONS:
+        assert question["title"] not in rules, question["id"]
+        assert question.get("hint", question["title"]) not in rules, question["id"]
 
 
 def _example(name: str) -> dict[str, Any]:

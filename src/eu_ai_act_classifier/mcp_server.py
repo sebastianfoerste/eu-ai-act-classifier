@@ -39,6 +39,48 @@ MCP_REQUIREMENT = "mcp>=1.21.1,<2"
 # The recommended Claude integration; README.md and the docs give the same command.
 EU_REG_MCP_COMMAND = "uvx --python 3.13 --from 'eu-reg-mcp[lint,classify]' eu-reg-mcp"
 
+# Rules for the calling agent, which both tool descriptions carry because a client may show
+# an agent only one of them. They are general: the wording of each question and its "I don't
+# know" policy stay in intake.py (docs/adr/0001-guided-intake-source-of-truth.md).
+# tests/test_mcp_server.py checks the fields they name and every value they state.
+PROFILE_RULES = """\
+Rules for filling `profile`:
+1. Use only facts the user stated. Do not infer a fact from the system's name, its sector \
+or similar systems. The engine does not check them.
+2. `annex_iii_area` is the listed Annex III use the system itself performs. Working in a \
+listed sector does not by itself meet a point. Set "III.unsure" when the point is unclear: \
+the engine then treats the system as high-risk and sends it to review. null means that no \
+listed use applies.
+3. Never assert `prohibited_practices` or a `derogation` fact on the user's behalf. Ask the \
+user: an empty list and an omitted fact both mean that none applies.
+4. A boolean that does not allow null is false when it is left out. Before calling, ask the \
+user about each one still open: `is_gpai_model`, `gpai_systemic_risk_designated`, \
+`annex_i_safety_component`, `annex_i_third_party_assessment`, `interacts_with_natural_persons`, \
+`generates_synthetic_content`, `deploys_emotion_or_biometric_categorisation`, \
+`generates_deepfakes`, `public_authority_use`, `provider_established_outside_eu`, \
+`substantially_modifies_system`, `puts_name_or_trademark_on_system`.
+5. Pass null for `is_ai_system`, `eu_nexus`, `used_for_financial_fraud_detection`, \
+`annex_i_component_non_safety_aspects_only` or `annex_i_assessment_solely_non_health_safety` \
+when the user does not know. Left out, the first two are true and the others are false.
+6. Relay every entry of `open_questions` ("Open questions for review" in the text report) to \
+the user. `requires_review` means that the classification requires lawyer review before \
+anyone relies on it. Every result is a first pass for legal review."""
+
+CLASSIFY_DESCRIPTION = f"""\
+Classify an AI system under the EU AI Act (Reg (EU) 2024/1689 as amended by Reg (EU) 2026/1744).
+
+The input schema lists the `profile` fields, e.g. `annex_i_section`. Dates are YYYY-MM-DD: \
+`placing_on_market_date` for the AI system, `gpai_model_placing_on_market_date` for the model. \
+Returns risk tier, disposition, obligations with citations, required documentation, open \
+questions and unverified citations.
+
+{PROFILE_RULES}"""
+
+CLASSIFY_TEXT_DESCRIPTION = f"""\
+Classify an AI system as classify_ai_system does, and return the human-readable report text.
+
+{PROFILE_RULES}"""
+
 
 def _installed_mcp_version() -> str | None:
     try:
@@ -89,27 +131,14 @@ def build_server() -> Any:
     # The parameter is typed as the SystemProfile model, so the tool's input schema is
     # the profile's JSON Schema (field names, enums such as prohibited_practices codes,
     # date patterns), and the SDK validates the argument before the tool runs.
-    @server.tool(annotations=read_only)
+    @server.tool(annotations=read_only, description=CLASSIFY_DESCRIPTION)
     def classify_ai_system(
         profile: SystemProfile, include_advisory: bool = False
     ) -> dict[str, Any]:
-        """Classify an AI system under the EU AI Act (Reg (EU) 2024/1689 as amended by
-        Reg (EU) 2026/1744).
-
-        `profile` is a SystemProfile object; its JSON Schema is this tool's input
-        schema (name, roles, annex_iii_area, annex_i_section, prohibited_practices,
-        is_gpai_model, training_flops, transparency screens, …; dates YYYY-MM-DD,
-        e.g. placing_on_market_date "2026-03-01" for the AI system and
-        gpai_model_placing_on_market_date for the model). Returns a
-        ClassificationReport: risk tier, disposition, obligations with article
-        citations, required documentation, open questions for review, and any
-        citations pending verification.
-        """
         return classify(profile, include_advisory=include_advisory).model_dump(mode="json")
 
-    @server.tool(annotations=read_only)
+    @server.tool(annotations=read_only, description=CLASSIFY_TEXT_DESCRIPTION)
     def classify_ai_system_text(profile: SystemProfile, include_advisory: bool = False) -> str:
-        """As classify_ai_system, but returns the human-readable report text."""
         return render_report(classify(profile, include_advisory=include_advisory))
 
     return server

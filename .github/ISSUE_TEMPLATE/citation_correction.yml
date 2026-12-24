@@ -4,7 +4,10 @@ labels: [citation]
 body:
   - type: markdown
     attributes:
-      value: Please use synthetic profiles only; do not paste confidential client facts.
+      value: |
+        Please use synthetic profiles only; do not paste confidential client facts.
+
+        Maintainers may turn accepted reports into examples and tests in this public repository.
   - type: input
     id: provision
     attributes:
@@ -18,10 +21,60 @@ body:
       render: json
     validations:
       required: true
+  - type: dropdown
+    id: observed_tier
+    attributes:
+      label: Observed tier
+      description: The value of risk_tier in the JSON report (--json).
+      options:
+        - outside_scope
+        - prohibited
+        - high_risk
+        - limited_risk
+        - minimal_risk
+        - Not applicable (the report is about a citation or wording)
+    validations:
+      required: true
+  - type: dropdown
+    id: observed_disposition
+    attributes:
+      label: Observed disposition
+      description: The value of disposition in the JSON report (--json).
+      options:
+        - determined
+        - requires_review
+        - Not applicable (the report is about a citation or wording)
+    validations:
+      required: true
   - type: textarea
     id: actual
     attributes:
       label: What the classifier returned
+    validations:
+      required: true
+  - type: dropdown
+    id: expected_tier
+    attributes:
+      label: Expected tier
+      description: The value of risk_tier you expected.
+      options:
+        - outside_scope
+        - prohibited
+        - high_risk
+        - limited_risk
+        - minimal_risk
+        - Not applicable (the report is about a citation or wording)
+    validations:
+      required: true
+  - type: dropdown
+    id: expected_disposition
+    attributes:
+      label: Expected disposition
+      description: The value of disposition you expected.
+      options:
+        - determined
+        - requires_review
+        - Not applicable (the report is about a citation or wording)
     validations:
       required: true
   - type: textarea
@@ -30,3 +83,10 @@ body:
       label: What you expected, and the source (EUR-Lex link, guidance, case law)
     validations:
       required: true
+  - type: checkboxes
+    id: synthetic
+    attributes:
+      label: Synthetic data
+      options:
+        - label: The profile is synthetic, and this report contains no client facts, privileged material or personal data.
+          required: true
