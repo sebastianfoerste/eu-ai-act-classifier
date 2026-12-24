@@ -11,7 +11,7 @@ uv run pytest --cov=eu_ai_act_classifier --cov-report=term --cov-fail-under=97
 
 The DOCX and MCP tests skip without their extras, and the coverage floor counts them, so sync with both extras as CI does.
 
-CI also runs the suite on Python 3.14, at the lowest declared dependency versions
+CI also runs the suite on Python 3.12 and 3.14, at the lowest declared dependency versions
 (`uv run --isolated --resolution lowest-direct --extra dev --extra mcp --extra docx pytest`) and
 from the built wheel installed into a clean environment (`uv build`, then the CLI on
 `examples/spam_filter.json` and, expecting exit 1, `examples/social_scoring.json --strict`).
