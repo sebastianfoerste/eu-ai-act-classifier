@@ -25,6 +25,8 @@ Every guide in `docs/` and the main project files. The [README](../README.md) co
 
 - [docs/FEATURES.md](FEATURES.md): what it checks, and the implementation and tests behind each feature
 - [docs/surfaces.md](surfaces.md): every surface in detail, from the CLI to the web cockpit
+- [docs/inventory-mode.md](inventory-mode.md): the batch mode, from an inventory CSV to a portfolio report with tier, role, obligations and application dates per system
+- [docs/report-options.md](report-options.md): the obligation timeline, the draft readiness file for high-risk systems and the locale option
 - [docs/DESIGN.md](DESIGN.md): goal, data flow, module boundaries and key decisions
 - [docs/mcp-configuration-guide.md](mcp-configuration-guide.md): MCP client configuration for Claude Desktop, Cursor and VS Code
 - [docs/github-action.md](github-action.md): the `--strict` gate as a step in GitHub Actions, and what a pass does not mean

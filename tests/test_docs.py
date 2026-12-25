@@ -57,6 +57,8 @@ README_CONTENT_DOCS = [
     Path("docs/sample-output.md"),
     Path("docs/surfaces.md"),
     Path("docs/github-action.md"),
+    Path("docs/inventory-mode.md"),
+    Path("docs/report-options.md"),
 ]
 PUBLIC_MARKDOWN = [
     README,

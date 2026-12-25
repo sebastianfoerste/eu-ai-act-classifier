@@ -307,6 +307,13 @@ def _next_action(report: ClassificationReport) -> str:
     return "Record the determination and monitor source updates."
 
 
+def inventory_row(profile: SystemProfile, report: ClassificationReport) -> AISystemInventoryRow:
+    """The inventory row of one classified profile: what the cockpit lists for the system
+    and what the CSV batch mode (:mod:`.inventory_csv`) reports."""
+
+    return _inventory_row(profile, report)
+
+
 def _inventory_row(profile: SystemProfile, report: ClassificationReport) -> AISystemInventoryRow:
     obligations = [
         *[f"{item.article}: {item.title}" for item in report.obligations],

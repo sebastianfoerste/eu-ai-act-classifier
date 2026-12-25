@@ -51,6 +51,35 @@ Implementation:
 1. `src/eu_ai_act_classifier/obligation_graph.py`
 2. `tests/test_obligations_and_artifacts.py`
 
+## Obligation Timeline
+
+Lists the obligation graph items under the application date the report carries for each, in the text report (`--timeline`), the portfolio report and the readiness file. Items whose date turns on a missing fact go to an open group, and only the engine says whether an item applies on the assessment date. No date is computed or added. [report-options.md](report-options.md#obligation-timeline) describes it.
+
+Implementation:
+
+1. `src/eu_ai_act_classifier/obligation_timeline.py`
+2. `docs/playground/timeline.mjs`
+3. `tests/test_obligation_timeline.py` and `tests/playground/timeline.test.mjs`
+
+## Inventory Mode
+
+Reads an inventory CSV with one AI system per row, classifies each row and writes one portfolio report as Markdown, JSON and CSV. Rows that are prohibited, require review, cannot be classified or repeat an id are marked for review. [inventory-mode.md](inventory-mode.md) describes the columns, the output and the limits.
+
+Implementation:
+
+1. `src/eu_ai_act_classifier/inventory_csv.py`
+2. `examples/inventory/systems.csv`
+3. `tests/test_inventory_csv.py`
+
+## Readiness File
+
+Exports a draft, review-gated file for a high-risk system from data the report already holds: the evidence tracker with no saved record, the obligation timeline and, for a provider with the Art. 11 item, the Annex IV checklist. It is not written for another risk tier. [report-options.md](report-options.md#readiness-file) describes it.
+
+Implementation:
+
+1. `src/eu_ai_act_classifier/readiness.py`
+2. `tests/test_readiness.py`
+
 ## AI Systems Inventory And Review Table
 
 Aggregates example profiles into reviewer-facing inventory rows. Each row carries role, risk tier, disposition, source-manifest status, open facts, obligations, draft artifacts, review status and next action, with the Python classifier as the source of truth.
@@ -86,6 +115,15 @@ Implementation:
 1. `src/eu_ai_act_classifier/labels.py`
 2. `web/lib/labels.ts`
 3. `tests/test_labels.py`
+
+## Report Locale
+
+The text report's own headings and labels sit in one table per locale. English is the only one; German waits for reviewed terminology ([report-options.md](report-options.md#locale)).
+
+Implementation:
+
+1. `src/eu_ai_act_classifier/report_labels.py`
+2. `tests/test_report_locale.py`
 
 ## Draft Review Artifacts
 
