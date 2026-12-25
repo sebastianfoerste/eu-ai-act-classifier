@@ -57,7 +57,7 @@ def test_compliance_checker_comparison_is_nonbinding_review_evidence() -> None:
 
     assert report["compliance_checker_comparison"]
     assert "nonbinding" in report["notice"]
-    # The notice covers the synthetic benchmark and says it awaits counsel.
+    # The notice covers the synthetic benchmark and quotes its review status.
     assert "synthetic Annex III benchmark" in report["notice"]
     assert f"'{BENCHMARK_REVIEW_STATUS}'" in report["notice"]
     assert all(
