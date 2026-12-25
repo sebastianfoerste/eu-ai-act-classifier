@@ -56,7 +56,7 @@ def test_compliance_checker_comparison_is_nonbinding_review_evidence() -> None:
     assert "nonbinding" in report["notice"]
     # The notice covers the synthetic benchmark and says it awaits counsel.
     assert "synthetic Annex III benchmark" in report["notice"]
-    assert "'PENDING counsel'" in report["notice"]
+    assert "'confirmed by the owner on 25 December 2026'" in report["notice"]
     assert all(
         item["checker_status"] == "nonbinding_beta" and item["manual_review_note"]
         for item in report["compliance_checker_comparison"]
@@ -84,7 +84,7 @@ def test_annex_iii_benchmark_loads_with_basis_and_review_status() -> None:
 
     assert benchmark["source_status"] == "synthetic"
     assert "not from the classifier" in benchmark["expected_basis"]
-    assert benchmark["review_status"] == "PENDING counsel"
+    assert benchmark["review_status"] == "confirmed by the owner on 25 December 2026"
     assert benchmark["entries"]
     for entry in benchmark["entries"]:
         assert entry["source_status"] == "synthetic"
@@ -300,7 +300,7 @@ def test_annex_iii_benchmark_agreement_is_reported_per_source_and_field() -> Non
     assert [row["id"] for row in report["annex_iii_benchmark"]["results"]] == [
         row["id"] for row in rows
     ]
-    assert report["annex_iii_benchmark"]["review_status"] == "PENDING counsel"
+    assert report["annex_iii_benchmark"]["review_status"] == "confirmed by the owner on 25 December 2026"
     assert report["agreement"]["synthetic"] == {
         "entries": 20,
         "agree": 20,

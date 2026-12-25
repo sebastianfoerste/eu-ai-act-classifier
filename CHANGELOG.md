@@ -5,6 +5,25 @@ pull requests.
 
 ## Unreleased
 
+### Owner confirmation of 25 December 2026
+
+#### Changed
+
+- The owner confirmed and verified the open points of the 0.5.0 work on
+  25 December 2026. The claim ledger records it in a note of that date: the
+  rows added or changed on 23 December 2026 (Art. 6(1a) to (1c), Arts. 3(14),
+  4a(1) with 10, 25(2) and (4), 27(4) and (5), 42(3), 43(3), and the SME and
+  SMC rows), including the literal readings they record. Their review notes,
+  and owner decisions 7 (token convergence) and 10 (SME and SMC) in
+  `docs/research/adaptation-plan.md`, no longer say that the owner has not
+  reviewed the detail.
+- `examples/guidance/annex_iii_synthetic_benchmark.json`: `review_status` is
+  `confirmed by the owner on 25 December 2026` instead of `PENDING counsel`.
+  The `guidance_eval` report's `annex_iii_benchmark.review_status` and its
+  notice show the new value; nothing else in any output changes. The
+  classifier's findings, items and intake hints still say "confirm with
+  counsel", because they address every user of the report.
+
 ### The MCP tools tell the agent how to fill a profile
 
 #### Changed
