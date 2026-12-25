@@ -33,6 +33,21 @@ function bundledReports() {
 
 const reports = bundledReports();
 
+// The Python obligation timeline for the same examples: what the text report prints
+// with --timeline and what the portfolio report and the readiness file list.
+function pythonTimelines() {
+  const script = [
+    "import json, pathlib",
+    "from eu_ai_act_classifier import SystemProfile, classify",
+    "from eu_ai_act_classifier.obligation_timeline import obligation_timeline",
+    "samples = json.loads(pathlib.Path('docs/playground/samples.json').read_text(encoding='utf-8'))",
+    "print(json.dumps({key: [group.model_dump(mode='json') for group in obligation_timeline(classify(SystemProfile.model_validate(profile)))]",
+    "                  for key, profile in samples['profiles'].items()}))",
+  ].join("\n");
+  const out = execFileSync("uv", ["run", "--no-sync", "python", "-c", script], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  return JSON.parse(out);
+}
+
 test("covers every bundled example", () => {
   const samples = JSON.parse(readFileSync(new URL("../../docs/playground/samples.json", import.meta.url), "utf8"));
   assert.deepEqual(Object.keys(reports).sort(), Object.keys(samples.profiles).sort());
@@ -164,6 +179,32 @@ test("keeps a value that is not an ISO date after the ISO dates, in report order
   assert.deepEqual(shownDates(model), ["2025-02-02", "2027-12-02", "on notification"]);
   assert.equal(model.open.length, 1);
   assert.deepEqual(timelineModel({}), { columns: [], open: [] });
+});
+
+test("the Python obligation timeline places every item as this timeline does", () => {
+  const python = pythonTimelines();
+  assert.deepEqual(Object.keys(python).sort(), Object.keys(reports).sort());
+  const view = item => ({
+    obligation_id: item.id,
+    article: item.article,
+    actor: item.actor,
+    review_status: item.reviewStatus,
+    has_date_note: item.hasDateNote,
+    applies_on_assessment_date: item.appliesOnAssessmentDate,
+  });
+  let groups = 0;
+  for (const [key, report] of Object.entries(reports)) {
+    const model = timelineModel(report);
+    // The Python timeline holds obligation graph items only, so a date that carries
+    // nothing but a milestone of the binding timeline has no group there.
+    const expected = [
+      ...model.columns.filter(c => c.items.length).map(c => ({ application_date: c.date, items: c.items.map(view) })),
+      ...(model.open.length ? [{ application_date: null, items: model.open.map(view) }] : []),
+    ];
+    assert.deepEqual(python[key], expected, key);
+    groups += expected.length;
+  }
+  assert.ok(groups > 0, "no bundled example has an obligation graph item");
 });
 
 test("words the engine's assessment-date answer and adds none of its own", () => {

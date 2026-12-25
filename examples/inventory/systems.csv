@@ -1,0 +1,7 @@
+system_id,profile,name,roles,interacts_with_natural_persons
+sys-001,../credit_scoring.json,,,
+sys-002,../credit_scoring_deployer.json,,,
+sys-003,../support_chatbot.json,,,
+sys-004,../social_scoring.json,,,
+sys-005,../ambiguous_use_case.json,,,
+sys-006,,Sample X,provider,true

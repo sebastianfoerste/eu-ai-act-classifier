@@ -5,6 +5,39 @@ pull requests.
 
 ## Unreleased
 
+### Inventory mode, obligation timeline and readiness file
+
+#### Added
+
+- `eu-ai-act-classify --inventory systems.csv` classifies an inventory CSV with
+  one AI system per row, given as a profile path or as profile columns, and
+  prints a portfolio report with tier, role, obligations and application dates
+  per system. Rows that are prohibited, require review, cannot be classified or
+  repeat an id are marked, and `--strict` exits 1 for them. `--portfolio-dir`
+  writes `portfolio.md`, `portfolio.json` and `portfolio.csv`. The output has no
+  timestamp. `docs/inventory-mode.md` describes the columns and the limits, and
+  `examples/inventory/systems.csv` is a synthetic sample.
+- `--timeline` adds the obligation timeline to the text report: each obligation
+  graph item under the application date the report already carries for it, and
+  the items without one in an open group. No date is new.
+- `--readiness-dir` writes a draft readiness file for a high-risk system: the
+  evidence tracker with no saved record, the obligation timeline and, for a
+  provider with the Art. 11 item, the existing Annex IV checklist. It is
+  review-gated, adds no requirement and is not written for another risk tier.
+- `--locale` and `report_labels.py`: the text report's own headings and labels
+  come from a table per locale. English is the only one, and another value ends
+  with exit code 2. German needs reviewed terminology first (ADR 0002).
+- `tests/test_surface_parity.py` runs every example, with and without the
+  advisory notes, through the CLI, the committed playground wheel, the MCP tools
+  and the local API and compares the results, and checks that all of them refuse
+  an invalid profile for the same fields. `tests/playground/timeline.test.mjs`
+  compares the Python timeline with the playground's.
+
+#### Changed
+
+- The playground wheel is rebuilt with the new modules. Classification rules,
+  the JSON report and the default text report do not change.
+
 ### Owner confirmation of 25 December 2026
 
 #### Changed

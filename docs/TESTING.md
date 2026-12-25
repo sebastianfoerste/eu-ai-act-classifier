@@ -29,11 +29,27 @@ requires (format in `tests/legal/fixtures/README.md`). A failure there means the
 engine and the source-derived expectation disagree: check the fixture against
 the snapshot before changing either.
 
+## Surface Parity
+
+```bash
+uv run pytest tests/test_surface_parity.py
+```
+
+The profiles in `examples/` are the shared fixtures of every surface. For each one,
+with and without the advisory notes, the test compares what the CLI prints with the
+playground (the committed wheel and `docs/playground/classify.py`, in a process of
+their own), the two MCP tools and the local API: the same JSON report and, where the
+surface has one, the same text. Invalid profiles must be refused by all of them for the
+same fields. The MCP cases skip without the `mcp` extra. A playground failure after a
+rule change means that the wheel is stale: run `scripts/build_playground.py`.
+
 ## CLI Smoke
 
 ```bash
 uv run eu-ai-act-classify examples/credit_scoring.json --strict
 uv run eu-ai-act-classify examples/credit_scoring.json --sources
+uv run eu-ai-act-classify examples/credit_scoring.json --timeline
+uv run eu-ai-act-classify --inventory examples/inventory/systems.csv
 ```
 
 ## GitHub Action

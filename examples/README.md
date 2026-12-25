@@ -72,6 +72,12 @@ The determined GPAI examples give the model's own placing date
 (`gpai_model_placing_on_market_date`). Without one the Art. 111(3) AIA date of
 the Chapter V duties is open and the report goes to review.
 
+## Sample Inventory
+
+`inventory/systems.csv` is an AI system inventory for `--inventory`: five rows
+name a profile of the eval set and one gives its profile in columns. See
+[inventory-mode.md](../docs/inventory-mode.md).
+
 ## Guidance Corpus
 
 `guidance/commission_guidance_examples.json` stores Commission-derived guidance
@@ -86,5 +92,6 @@ comparisons as nonbinding evidence with manual-review notes.
 ```bash
 eu-ai-act-classify examples/cv_screening.json
 eu-ai-act-classify examples/foundation_model_systemic.json --json
+eu-ai-act-classify --inventory examples/inventory/systems.csv
 python -m eu_ai_act_classifier.guidance_eval
 ```

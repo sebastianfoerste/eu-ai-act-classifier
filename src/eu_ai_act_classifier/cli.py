@@ -5,6 +5,9 @@
     cat profile.json | eu-ai-act-classify -    # read from stdin
     eu-ai-act-classify profile.json --strict   # exit 1 if prohibited or requires_review
     eu-ai-act-classify profile.json --dossier-dir out --format docx   # needs the [docx] extra
+    eu-ai-act-classify profile.json --timeline # add the obligation timeline to the text report
+    eu-ai-act-classify profile.json --readiness-dir out   # draft readiness file, high-risk only
+    eu-ai-act-classify --inventory systems.csv # batch mode: a portfolio report for a CSV
     eu-ai-act-classify --version               # print the classifier version
 
 ``--strict`` lets the classifier sit in a CI step or an intake pipeline as a
@@ -26,6 +29,18 @@ from .dossier import write_review_dossier
 from .engine import classify
 from .models import Disposition, RiskTier, SystemProfile
 from .report import render_report
+from .report_labels import DEFAULT_LOCALE, UnsupportedLocaleError, report_text
+
+# What --inventory cannot be combined with: each belongs to the report of one system.
+_SINGLE_SYSTEM_FLAGS = (
+    ("advisory", "--advisory"),
+    ("sources", "--sources"),
+    ("timeline", "--timeline"),
+    ("artifact", "--artifact"),
+    ("artifacts_dir", "--artifacts-dir"),
+    ("dossier_dir", "--dossier-dir"),
+    ("readiness_dir", "--readiness-dir"),
+)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -86,6 +101,42 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     parser.add_argument(
+        "--timeline",
+        action="store_true",
+        help=(
+            "Add the obligation timeline to the text report: the obligation graph items "
+            "under the application date the report carries for each."
+        ),
+    )
+    parser.add_argument(
+        "--locale",
+        default=DEFAULT_LOCALE,
+        help=(
+            "Locale of the text report's own headings and labels (default en, the only "
+            "one with reviewed wording)."
+        ),
+    )
+    parser.add_argument(
+        "--readiness-dir",
+        help=(
+            "Directory for the draft readiness file of a high-risk system: evidence "
+            "tracker, obligation timeline and Annex IV checklist. Not written for "
+            "another risk tier."
+        ),
+    )
+    parser.add_argument(
+        "--inventory",
+        metavar="CSV",
+        help=(
+            "Batch mode: classify every AI system in an inventory CSV (one system per "
+            "row, a profile path or profile columns) and print a portfolio report."
+        ),
+    )
+    parser.add_argument(
+        "--portfolio-dir",
+        help="With --inventory: directory for portfolio.md, portfolio.json and portfolio.csv.",
+    )
+    parser.add_argument(
         "--schema",
         choices=["profile", "report"],
         help="Print the JSON Schema of the input profile or the output report.",
@@ -123,9 +174,30 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: {exc}", file=sys.stderr)
             return 2
 
+    try:
+        report_text(args.locale)
+    except UnsupportedLocaleError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    if args.portfolio_dir and not args.inventory:
+        print("error: --portfolio-dir requires --inventory", file=sys.stderr)
+        return 2
+
+    if args.inventory:
+        return _inventory_mode(args)
+
     if not args.profile:
         print("error: the following arguments are required: profile", file=sys.stderr)
         parser.print_help()
+        return 2
+
+    if args.timeline and (args.json or args.sources):
+        print(
+            "error: --timeline adds a section to the text report; the JSON report carries "
+            "application_date on every obligation graph item",
+            file=sys.stderr,
+        )
         return 2
 
     if args.artifact and not args.artifacts_dir:
@@ -168,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.json:
         print(report.model_dump_json(indent=2))
     else:
-        print(render_report(report))
+        print(render_report(report, locale=args.locale, timeline=args.timeline))
 
     if args.artifact and args.artifacts_dir:
         try:
@@ -207,9 +279,87 @@ def main(argv: list[str] | None = None) -> int:
             output = sys.stderr if args.json or args.sources else sys.stdout
             print(f"dossier: {path}", file=output)
 
+    if args.readiness_dir:
+        from .readiness import NotHighRiskError, write_readiness_file
+
+        output = sys.stderr if args.json or args.sources else sys.stdout
+        try:
+            paths = write_readiness_file(Path(args.readiness_dir), report)
+        except NotHighRiskError as exc:
+            # Not an error of the run: the file is for a high-risk system only.
+            print(f"readiness: not written, {exc}", file=sys.stderr)
+        except OSError as exc:
+            print(f"error: cannot write readiness file: {exc}", file=sys.stderr)
+            return 2
+        else:
+            for path in paths:
+                print(f"readiness: {path}", file=output)
+
     if args.strict and (
         report.risk_tier is RiskTier.PROHIBITED or report.disposition is Disposition.REQUIRES_REVIEW
     ):
+        return 1
+    return 0
+
+
+def _inventory_mode(args: argparse.Namespace) -> int:
+    """``--inventory``: a portfolio report for an inventory CSV.
+
+    Exit 2 where the CSV as a whole cannot be used or the flags do not fit. A row that
+    cannot be classified does not stop the run: the portfolio marks it for review, a
+    warning names it on stderr, and ``--strict`` exits 1 for it as for a prohibited
+    system or one that requires review.
+    """
+
+    from .inventory_csv import (
+        InventoryCsvError,
+        build_portfolio_report,
+        render_portfolio_markdown,
+        write_portfolio,
+    )
+
+    if args.profile:
+        print(
+            "error: --inventory takes the systems from the CSV; do not give a profile as well",
+            file=sys.stderr,
+        )
+        return 2
+    used = [flag for name, flag in _SINGLE_SYSTEM_FLAGS if getattr(args, name)]
+    if args.format != "md":
+        used.append("--format")
+    if used:
+        print(f"error: --inventory cannot be combined with {', '.join(used)}", file=sys.stderr)
+        return 2
+
+    try:
+        portfolio = build_portfolio_report(Path(args.inventory))
+    except InventoryCsvError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    for system in portfolio.systems:
+        if system.status != "classified":
+            print(
+                f"warning: {portfolio.inventory} line {system.csv_line} not classified: "
+                f"{system.error}",
+                file=sys.stderr,
+            )
+
+    if args.json:
+        print(portfolio.model_dump_json(indent=2, by_alias=True))
+    else:
+        print(render_portfolio_markdown(portfolio), end="")
+
+    if args.portfolio_dir:
+        try:
+            paths = write_portfolio(Path(args.portfolio_dir), portfolio)
+        except OSError as exc:
+            print(f"error: cannot write portfolio: {exc}", file=sys.stderr)
+            return 2
+        for path in paths:
+            print(f"portfolio: {path}", file=sys.stderr if args.json else sys.stdout)
+
+    if args.strict and portfolio.summary.needs_review:
         return 1
     return 0
 

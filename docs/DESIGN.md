@@ -41,6 +41,19 @@ and derives the report's obligations list from those items.
 
 `artifacts.py` renders draft work products from the report.
 
+`obligation_timeline.py` arranges the obligation graph items by the application
+date each one carries. It computes no date and reads no clock.
+
+`report_labels.py` holds the text report's own wording by locale. English is the
+only table.
+
+`inventory_csv.py` is the CLI's batch mode: it classifies the rows of an
+inventory CSV and renders the portfolio report from the inventory projection in
+`inventory.py`.
+
+`readiness.py` exports the draft readiness file of a high-risk system from the
+evidence tracker, the timeline and the Annex IV checklist.
+
 `advisory.py` adds optional nonbinding guidance notes.
 
 `intake.py` defines the guided intake: questions, order, skip conditions and
