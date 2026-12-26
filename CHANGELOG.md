@@ -134,6 +134,17 @@ pull requests.
 - The README and `docs/surfaces.md` link `docs/omnibus-coverage.md` where they
   say that Regulation (EU) 2026/1744 is encoded in part.
 
+### Python 3.15
+
+No classifier output changes, and Python 3.12 stays the minimum.
+
+#### Changed
+
+- CI runs the suite on Python 3.15 too, and the package classifiers name it
+  (#111). The package and cockpit jobs use 3.15; the lowest-direct job stays
+  on 3.13.
+- The release workflow builds and smoke-tests the package on Python 3.15.
+
 ## 0.5.0 (2026-12-23)
 
 #### Upgrade notes
